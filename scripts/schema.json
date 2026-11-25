@@ -237,12 +237,5 @@
       {"name": "get_object", "sig": "get_object(name)", "desc": "look up a single transient by TNS name; returns the raw TNS reply dict"},
       {"name": "search_coord", "sig": "search_coord(ra, dec, radius=3.0)", "desc": "cone search on TNS (use sparingly per TNS guidelines); returns list of matches"}
     ]
-  },
-  "build_investigation_notebooks.py": {
-    "purpose": "programmatically build and execute the 3 phase-5 investigation notebooks (emission/ism/spikes) so outputs render inline",
-    "run": "python scripts/build_investigation_notebooks.py [emission|ism|spikes]",
-    "functions": [
-      {"name": "build", "sig": "build(path, cells)", "desc": "write a new notebook from a list of nbformat cells and execute it in-place via nbconvert ExecutePreprocessor"}
-    ]
   }
 }

@@ -1,10 +1,11 @@
 {
   "sn": "SN2026AYT",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
     "emission",
     "absorption_ism",
-    "lya_nhi"
+    "lya_nhi",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -51,8 +52,10 @@
       ]
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "SN2026AYT/SN2026AYT_naid_ebv.json",
+      "plots": [
+        "SN2026AYT/reddening/SN2026AYT_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "SN2026AYT/SN2026AYT_manifest.json",

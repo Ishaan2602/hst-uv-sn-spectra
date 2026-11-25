@@ -1,0 +1,19 @@
+{
+  "sn": "2025WHV",
+  "z": 0.11,
+  "status": "upper+highz_uncertain",
+  "ew_a": -0.324,
+  "ew_err": 0.547,
+  "ebv": -0.0815,
+  "ebv_err": 0.1377,
+  "n_epochs": 3,
+  "n_clean": 3,
+  "flags": [
+    "highz_uncertain"
+  ],
+  "tel_inst": "NOT / ALFOSC",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "2025WHV/reddening/2025WHV_naid_ew.png"
+}

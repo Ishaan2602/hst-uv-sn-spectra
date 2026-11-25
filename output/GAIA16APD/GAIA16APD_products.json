@@ -1,10 +1,11 @@
 {
   "sn": "GAIA16APD",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
     "emission",
     "absorption_ism",
-    "lya_nhi"
+    "lya_nhi",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -43,8 +44,10 @@
       ]
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "GAIA16APD/GAIA16APD_naid_ebv.json",
+      "plots": [
+        "GAIA16APD/reddening/GAIA16APD_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "GAIA16APD/GAIA16APD_manifest.json",

@@ -1,8 +1,9 @@
 {
   "sn": "ASASSN-15LH",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -20,7 +21,7 @@
       ]
     },
     "absorption_ism": {
-      "json": null,
+      "json": "ASASSN-15LH/ASASSN-15LH_absorption.json",
       "cog_csv": [],
       "line_csv": [],
       "plots": []

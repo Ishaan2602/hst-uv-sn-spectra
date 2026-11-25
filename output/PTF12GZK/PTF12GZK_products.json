@@ -1,8 +1,9 @@
 {
   "sn": "PTF12GZK",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -56,8 +57,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "PTF12GZK/PTF12GZK_naid_ebv.json",
+      "plots": [
+        "PTF12GZK/reddening/PTF12GZK_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "PTF12GZK/PTF12GZK_manifest.json",

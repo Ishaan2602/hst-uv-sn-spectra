@@ -1,8 +1,9 @@
 {
   "sn": "SN2013DY",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -38,7 +39,7 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN2013DY/SN2013DY_absorption.json",
       "cog_csv": [
         "SN2013DY/absorption/SN2013DY_G230L_day39_cog.csv"
       ],

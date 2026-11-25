@@ -1,8 +1,9 @@
 {
   "sn": "ASASSN14LP",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -56,7 +57,7 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": null,
+      "json": "ASASSN14LP/ASASSN14LP_absorption.json",
       "cog_csv": [
         "ASASSN14LP/absorption/ASASSN14LP_G230L_day20_cog.csv",
         "ASASSN14LP/absorption/ASASSN14LP_G230L_day6_cog.csv"

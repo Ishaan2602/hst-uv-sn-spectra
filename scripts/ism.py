@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import plotstyle; plotstyle.apply()
 
-# ism equivalent-width -> curve-of-growth -> column density, ported from ism_ew_cog_sandbox.ipynb.
+# ism equivalent-width -> curve-of-growth -> column density.
 # reads the observed-frame products in output, applies z from the catalog, measures deblended EWs,
 # anchors the doppler b on the Fe II series, reads off per-ion column densities.
 
@@ -84,21 +84,29 @@ def load_curated_sns():
 
 
 def load_nhi():
-    # per-SN (logN_HI, source): curated ism_columns.csv preferred, else the automated lya_nhi_summary.csv.
+    # per-SN (logN_HI, logN_HI_err, source): curated ism_columns.csv preferred, else lya_nhi_summary.
     # same single source of truth the emission thread's F_ismcorr uses.
+    # error: lya_nhi_summary gives logN_HI_syst_vabs (dominant systematic); curated gives row[3].
     m = {}
     if os.path.exists(NHI_SUM):
         with open(NHI_SUM) as fh:
             for r in csv.DictReader(fh):
                 try:
-                    m[r["sn"].upper()] = (float(r["logN_HI"]), "lya_nhi_summary (automated)")
+                    logn = float(r["logN_HI"])
+                    # total uncertainty: quadrature of photon err + velocity-abs systematic
+                    err_ph = float(r.get("logN_HI_err") or 0.0)
+                    err_sv = float(r.get("logN_HI_syst_vabs") or 0.0)
+                    err = float(np.hypot(err_ph, err_sv)) if (err_ph > 0 or err_sv > 0) else np.nan
+                    m[r["sn"].upper()] = (logn, err, "lya_nhi_summary (automated)")
                 except (ValueError, KeyError, TypeError):
                     pass
     with open(ABS_TAB) as fh:
         for row in csv.reader(fh):
             if len(row) >= 3 and not row[0].startswith("#") and row[1].strip() == "logN(HI)":
                 try:
-                    m[row[0].strip().upper()] = (float(row[2]), "ism_columns (curated)")
+                    logn = float(row[2])
+                    err = float(row[3]) if len(row) >= 4 and row[3].strip() else np.nan
+                    m[row[0].strip().upper()] = (logn, err, "ism_columns (curated)")
                 except ValueError:
                     pass
     return m
@@ -551,7 +559,8 @@ def _write_ism_csv(sn, g, ph, r, ismdir, cat=None, curated_sns=None):
             wri.writerow([ion, f"{ln:.3f}", f"{lnerr:.3f}" if np.isfinite(lnerr) else "", nl, ">" if lim else "", ec, rc])
         hi = _nhi_map().get(sn.upper())          # sightline N(HI) from damped Lya (same every epoch); the H the cog output was always supposed to carry
         if hi:
-            wri.writerow(["H I", f"{hi[0]:.3f}", "", "", "", "", ""])
+            hi_err = f"{hi[1]:.3f}" if len(hi) > 1 and np.isfinite(hi[1]) else ""
+            wri.writerow(["H I", f"{hi[0]:.3f}", hi_err, "", "", "", ""])
     deb, cerr, b = r["deb"], r["cerr"], r["b"]
     ioncol = {ion: v[0] for ion, v in r["Ncol"].items()}
     with open(os.path.join(ismdir, f"{sn}_{g}_day{ph:.0f}_lines.csv"), "w", newline="") as fh:
@@ -814,11 +823,42 @@ if __name__ == "__main__":
     ap.add_argument("--min-fe", type=int, default=3)
     ap.add_argument("--sn", default=None, help="run a single SN (uppercase dir name)")
     ap.add_argument("--finalize", action="store_true", help="re-derive the adopted flag + N(HI) join from the existing summary CSV (no CoG rerun)")
+    ap.add_argument("--update-hi", action="store_true", dest="update_hi", help="refresh H I rows in all existing per-epoch *_cog.csv from the current lya_nhi_summary (no CoG rerun)")
     ap.add_argument("--fuv", action="store_true", help="run the resolved COS FUV AOD pass + Fe II 1608 cross-check vs the NUV CoG")
     a = ap.parse_args()
     if a.finalize:
         finalize_and_write(_load_summ_csv(), load_catalog())
         print(f"re-finalized -> {ISM_SUMMARY}")
+    elif a.update_hi:
+        # scan every existing per-epoch *_cog.csv and add/refresh the H I row from the
+        # current lya_nhi_summary without redoing the (slow) CoG analysis
+        nhi = load_nhi()
+        n_updated = 0
+        for sn_dir in sorted(os.listdir(OUT)):
+            absdir = os.path.join(OUT, sn_dir, "absorption")
+            if not os.path.isdir(absdir):
+                continue
+            hi = nhi.get(sn_dir.upper())
+            if not hi:
+                continue
+            hi_err = f"{hi[1]:.3f}" if np.isfinite(hi[1]) else ""
+            for cog_path in sorted(glob.glob(os.path.join(absdir, f"{sn_dir}_*_cog.csv"))):
+                rows = []
+                hi_present = False
+                with open(cog_path, newline="") as fh:
+                    for row in csv.reader(fh):
+                        if row and row[0] == "H I":
+                            # refresh the row (add error if missing)
+                            rows.append(["H I", f"{hi[0]:.3f}", hi_err, "", "", "", ""])
+                            hi_present = True
+                        else:
+                            rows.append(row)
+                if not hi_present:
+                    rows.append(["H I", f"{hi[0]:.3f}", hi_err, "", "", "", ""])
+                with open(cog_path, "w", newline="") as fh:
+                    csv.writer(fh).writerows(rows)
+                n_updated += 1
+        print(f"H I rows refreshed in {n_updated} *_cog.csv files")
     elif a.fuv:
         run_fuv()
     elif a.sn:

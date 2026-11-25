@@ -1,8 +1,9 @@
 {
   "sn": "LSQ15ABL",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -28,7 +29,7 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": null,
+      "json": "LSQ15ABL/LSQ15ABL_absorption.json",
       "cog_csv": [],
       "line_csv": [],
       "plots": []

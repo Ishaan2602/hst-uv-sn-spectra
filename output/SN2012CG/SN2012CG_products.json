@@ -1,8 +1,9 @@
 {
   "sn": "SN2012CG",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -20,7 +21,7 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN2012CG/SN2012CG_absorption.json",
       "cog_csv": [
         "SN2012CG/absorption/SN2012CG_G230LB_day18_cog.csv",
         "SN2012CG/absorption/SN2012CG_G230LB_day32_cog.csv"

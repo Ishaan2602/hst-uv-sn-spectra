@@ -1,9 +1,11 @@
 {
   "sn": "SN2025AFCR",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
     "emission",
-    "lya_nhi"
+    "absorption_ism",
+    "lya_nhi",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -30,7 +32,7 @@
       ]
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN2025AFCR/SN2025AFCR_absorption.json",
       "cog_csv": [],
       "line_csv": [],
       "plots": []
@@ -48,8 +50,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "SN2025AFCR/SN2025AFCR_naid_ebv.json",
+      "plots": [
+        "SN2025AFCR/reddening/SN2025AFCR_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "SN2025AFCR/SN2025AFCR_manifest.json",

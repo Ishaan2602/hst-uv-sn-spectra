@@ -1,8 +1,9 @@
 {
   "sn": "AT2021J",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -20,7 +21,7 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": null,
+      "json": "AT2021J/AT2021J_absorption.json",
       "cog_csv": [
         "AT2021J/absorption/AT2021J_G230L_day19_cog.csv"
       ],

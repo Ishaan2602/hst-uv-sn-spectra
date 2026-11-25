@@ -1,8 +1,9 @@
 {
   "sn": "PTF12ENA",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -22,7 +23,7 @@
       ]
     },
     "absorption_ism": {
-      "json": null,
+      "json": "PTF12ENA/PTF12ENA_absorption.json",
       "cog_csv": [
         "PTF12ENA/absorption/PTF12ENA_G230LB_day26_cog.csv"
       ],

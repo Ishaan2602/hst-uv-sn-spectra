@@ -141,13 +141,14 @@ def _curated_block(rows):
 
 # --- main assembler --------------------------------------------------------------------------------
 
-def build_absorption(sn_dir, cog_row, cog_ions, curated_rows, nhi_row=None):
+def build_absorption(sn_dir, cog_row, cog_ions, curated_rows, nhi_row=None, has_diag_only=False):
     """
-    sn_dir       -- exact SN directory name in output/ (used for paths + provenance)
-    cog_row      -- adopted row from ism_cog_summary.csv, or None
-    cog_ions     -- {ion: ...} from per-epoch *_cog.csv, or {}
-    curated_rows -- list of rows from ism_columns.csv for this SN, or []
-    nhi_row      -- row from lya_nhi_summary.csv, or None
+    sn_dir         -- exact SN directory name in output/ (used for paths + provenance)
+    cog_row        -- adopted row from ism_cog_summary.csv, or None
+    cog_ions       -- {ion: ...} from per-epoch *_cog.csv, or {}
+    curated_rows   -- list of rows from ism_columns.csv for this SN, or []
+    nhi_row        -- row from lya_nhi_summary.csv, or None
+    has_diag_only  -- True if the absorption/ dir has per-epoch cog/aod files but nothing was adopted
     """
     has_cog     = cog_row is not None
     curated     = _curated_block(curated_rows) if curated_rows else None
@@ -155,7 +156,23 @@ def build_absorption(sn_dir, cog_row, cog_ions, curated_rows, nhi_row=None):
     has_nhi_auto = nhi_row is not None
 
     if not has_cog and not has_curated and not has_nhi_auto:
-        return None, None
+        if not has_diag_only:
+            return None, None
+        # diagnostic-only: per-epoch cog.csv or aod.csv products exist but nothing passed the adoption
+        # gate -- write a minimal json so the output tree is consistent (dir always matches a json)
+        block = {"note": "per-epoch diagnostic products in absorption/ dir; no adopted column",
+                 "columns": None, "b_kms": None}
+        prov = {"z": zof(sn_dir), "data_tier": "diagnostic_only",
+                "method": "per-epoch CoG/AOD products in absorption/ dir; see individual *_cog.csv or *_aod.csv",
+                "screen": "foreground ISM diagnostics available but adoption gate not met"}
+        prod = {"sn": sn_dir.upper(), "sn_type": tnstype(sn_dir),
+                "generated": datetime.date.today().isoformat(),
+                "provenance": prov, "absorption": block}
+        dst = os.path.join(OUT, sn_dir, f"{sn_dir}_absorption.json")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, "w") as fh:
+            json.dump(prod, fh, indent=2)
+        return prod, dst
 
     block = {"note": "foreground MW+host ISM screen, blended at low-res"}
 
@@ -313,7 +330,15 @@ def main(names):
         cog_keys = set(cog_summary.keys())
         cur_keys = {dir_map[k] for k in tab      if k in dir_map}
         nhi_keys = {dir_map[k] for k in nhi_summary if k in dir_map}
-        candidates_dirs = sorted(cog_keys | cur_keys | nhi_keys)
+        # also include SNe whose absorption/ dir has per-epoch cog.csv or aod.csv products but no
+        # adopted column yet -- ism.py created those diagnostics and they should appear in the tree
+        abs_keys = set()
+        for d_upper, d in dir_map.items():
+            absdir = os.path.join(OUT, d, "absorption")
+            if os.path.isdir(absdir):
+                if any(f.endswith(("_cog.csv", "_aod.csv")) for f in os.listdir(absdir)):
+                    abs_keys.add(d)
+        candidates_dirs = sorted(cog_keys | cur_keys | nhi_keys | abs_keys)
     else:
         candidates_dirs = []
         for n in names:
@@ -333,7 +358,13 @@ def main(names):
         cur_rows = tab.get(sn_dir.upper(), [])
         nhi_row  = nhi_summary.get(sn_dir.upper())
 
-        prod, dst = build_absorption(sn_dir, cog_row, cog_ions, cur_rows, nhi_row)
+        # check whether the absorption/ dir has per-epoch diagnostics even with no adopted column
+        absdir = os.path.join(OUT, sn_dir, "absorption")
+        has_diag = (os.path.isdir(absdir) and
+                    any(f.endswith(("_cog.csv", "_aod.csv")) for f in os.listdir(absdir))
+                    if os.path.isdir(absdir) else False)
+
+        prod, dst = build_absorption(sn_dir, cog_row, cog_ions, cur_rows, nhi_row, has_diag_only=has_diag)
         if prod is None:
             print(f"  skip {sn_dir}: no absorption data"); continue
 

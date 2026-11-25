@@ -1,8 +1,9 @@
 {
   "sn": "SN2017CBV",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -24,7 +25,7 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN2017CBV/SN2017CBV_absorption.json",
       "cog_csv": [
         "SN2017CBV/absorption/SN2017CBV_G230L_day20_cog.csv"
       ],

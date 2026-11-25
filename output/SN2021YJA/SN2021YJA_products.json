@@ -1,8 +1,9 @@
 {
   "sn": "SN2021YJA",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -26,7 +27,7 @@
       ]
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN2021YJA/SN2021YJA_absorption.json",
       "cog_csv": [
         "SN2021YJA/absorption/SN2021YJA_G230LB_day13_cog.csv"
       ],

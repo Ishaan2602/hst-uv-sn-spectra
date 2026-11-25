@@ -1,8 +1,9 @@
 {
   "sn": "TESS-SN",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
     "emission",
+    "absorption_ism",
     "fuv_aod"
   ],
   "products": {
@@ -27,7 +28,7 @@
       ]
     },
     "absorption_ism": {
-      "json": null,
+      "json": "TESS-SN/TESS-SN_absorption.json",
       "cog_csv": [],
       "line_csv": [],
       "plots": []

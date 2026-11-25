@@ -5,6 +5,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import cm, colors
 import matplotlib as mpl
+import matplotlib.ticker
 import plotstyle; plotstyle.apply()
 from astropy.time import Time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +15,7 @@ import paths
 EARLY_PHASE = {'1st': 3.25, '2nd': 4.25, '3rd': 5.25, '4th': 8.25, '5th': 11.25}
 
 # SN-level product assembly: read every per-epoch coadd in the tree and build the time-series
-# waterfall, a merged manifest, and a flattened scaling.csv.
+# figure, a merged manifest, and a flattened scaling.csv.
 # --early-skip-dir: dir of pre-reduced 1D ascii files (e.g. data/earlytime_2023ixf/) whose
 #   spectra should be included in the timeseries without being re-reduced.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -92,7 +93,7 @@ def cluster_epochs(specs, sndir, tier, expl_mjd=None, protect=False):
     # contemporaneous stis + cos visit, collapses to ONE epoch line (like the gold standard).
     # cross-instrument merge each cluster onto its OWN union grid (no coarsening, no scaling - the
     # reference trims + median-combines) and save epochs/<label>_<tier>.txt. also stash a COMMON_AXIS
-    # realign per epoch for the display-only time-series waterfall. returns epochs earliest-first.
+    # realign per epoch for the display-only time-series figure. returns epochs earliest-first.
     for s in specs:
         if s['date']:
             try:
@@ -142,7 +143,7 @@ def cluster_epochs(specs, sndir, tier, expl_mjd=None, protect=False):
             np.savetxt(f"{epdir}/{rep['date']}{tag}_{tier}.txt",
                        np.column_stack([gwm, mgm, mem]),
                        header=f'obs_wvl flux error  |  merged epoch ({tier}): {",".join(insts)}', comments='# ')
-        # the waterfall (time series) is the one place the coarse COMMON_AXIS still lives: realign there.
+        # the time series figure is the one place the coarse COMMON_AXIS still lives: realign there.
         fcommon = co.resample_fcr(gwm, mgm, co.COMMON_AXIS)[0] if mm.sum() > 2 else np.full_like(co.COMMON_AXIS, np.nan)
         out.append({'date': rep['date'], 'phase': rep['phase'], 'phase_num': rep['phase_num'],
                     'insts': insts, 'merged_common': fcommon})
@@ -150,64 +151,63 @@ def cluster_epochs(specs, sndir, tier, expl_mjd=None, protect=False):
     return out
 
 
-def waterfall(sn, epochs, out, z=0.0):
-    # one line per global epoch (merged across detectors/instruments), earliest on top. log10(f/med)
-    # like the gold standard; nan coverage gaps break the line (no connectors). the vertical offset
-    # is DYNAMIC: each epoch gets room proportional to its own clipped spread, so noisy late epochs
-    # stop bleeding into the next one (the fixed 1.6 gap was too small for the noisy uv legs).
-    # products are stored observed-frame; convert the axis to rest here (the single z-application).
+def panels(sn, epochs, out, z=0.0):
+    # time series = one panel per epoch, shared rest-wavelength axis, each panel normalized by its own
+    # median and auto-scaled to its own range. no cross-epoch transform (a log/asinh stack breaks on the
+    # negative background-subtracted flux of faint epochs). display-only; shipped products are observed
+    # frame and untouched. coverage gaps (dq-masked columns, instrument joins) stay as line breaks.
     if not epochs:
         return
     n = len(epochs)
-    have_phase = [e['phase_num'] for e in epochs if e['phase_num'] is not None]
-    use_phase = len(have_phase) == n and n > 1
-    if use_phase:
-        cnorm = colors.LogNorm(vmin=max(1.0, min(have_phase)), vmax=max(have_phase) * 1.1)
-
     axc = co.COMMON_AXIS / (1 + z)
-    ys, extents = [], []
-    for e in epochs:
-        f = np.asarray(e['merged_common'], float)
-        with np.errstate(invalid='ignore', divide='ignore'):
-            norm = np.nanmedian(f[np.isfinite(f) & (f > 0)]) or 1.0
-            y = np.log10(f / norm)
-        ys.append(y)
-        fin = np.isfinite(y)
-        ext = (np.nanpercentile(y[fin], 98) - np.nanpercentile(y[fin], 2)) if fin.any() else 1.0
-        extents.append(float(np.clip(ext, 0.6, 2.5)))
-    pad = 0.7
-    base = [0.0] * n
-    for i in range(1, n):
-        base[i] = base[i - 1] - (extents[i - 1] / 2 + pad + extents[i] / 2)
+    # few epochs: qualitative colors, each panel carries its own label. many epochs: turbo mapped to
+    # phase with a colorbar.
+    have_phase = [e['phase_num'] for e in epochs if e['phase_num'] is not None]
+    use_phase = len(have_phase) == n and n > 10
+    if use_phase:
+        ph = [e['phase_num'] for e in epochs]
+        cnorm = colors.LogNorm(vmin=max(1.0, min(ph)), vmax=max(ph) * 1.1)
 
-    fig, ax = plt.subplots(figsize=(12, max(4, 0.5 * (sum(extents) + pad * n) + 1.5)))
-    ally = []
-    for i, e in enumerate(epochs):
-        y = ys[i] + base[i]
-        c = cm.turbo(cnorm(e['phase_num'])) if use_phase else cm.turbo(i / max(1, n - 1))
-        ax.plot(axc, y, color=c, lw=0.5)          # nan in y breaks the line at coverage gaps
+    fig, axes = plt.subplots(n, 1, sharex=True, figsize=(12, max(3.5, 0.62 * n + 1.0)))
+    if n == 1:
+        axes = [axes]
+    for i, (ax, e) in enumerate(zip(axes, epochs)):
+        f = np.asarray(e['merged_common'], float)
+        ok = np.isfinite(f)
+        med = np.nanmedian(f[ok & (f > 0)]) if (ok & (f > 0)).any() else 1.0
+        med = med if (med and np.isfinite(med)) else 1.0
+        y = f / med
+        c = cm.turbo(cnorm(e['phase_num'])) if use_phase else (
+            plt.get_cmap('tab10')(i / 10) if n <= 10 else cm.turbo(i / max(1, n - 1)))
+        ax.plot(axc, y, color=c, lw=0.5)
         fin = np.isfinite(y)
-        if not fin.any():
-            continue
+        if fin.any():
+            lo, hi = np.nanpercentile(y[fin], [1, 99])
+            rng = (hi - lo) if hi > lo else 1.0
+            # headroom above the peak so the epoch label never sits on the line
+            ax.set_ylim(lo - 0.10 * rng, hi + 0.55 * rng)
+        ax.axhline(0, color='0.8', lw=0.4, zorder=0)
         lab = e['date'] or (f"day {e['phase']}" if e['phase'] else '?')
         if e['phase'] and e['date']:
             lab += f" (d{e['phase']})"
         lab += f" [{'+'.join(e['insts'])}]"
-        idx = np.where(fin)[0][-1]
-        ax.text(axc[idx] * 1.01, y[idx], f'  {lab}', fontsize=7, va='center', color=c)
-        ally.append(y[fin])
+        ax.text(0.008, 0.95, lab, transform=ax.transAxes, ha='left', va='top', fontsize=6.5, color=c)
+        ax.tick_params(labelsize=6)
+        ax.locator_params(axis='y', nbins=3)
+        ax.margins(x=0)
 
-    if ally:
-        ally = np.concatenate(ally)
-        ax.set_ylim(np.nanmin(ally) - 0.6, np.nanmax(ally) + 0.6)
-    ax.set_xlabel('rest wavelength (A)')
-    ax.set_ylabel('log(normalized flux) - offset')
-    ax.set_title(f'{sn} UV time series ({n} epochs)')
+    fig.subplots_adjust(hspace=0)
+    axes[-1].set_xlabel(r'rest wavelength ($\AA$)')
+    fig.supylabel(r'$F/F_{\rm med}$', fontsize=10)
+    axes[0].set_title(sn, fontsize=10)
     if use_phase:
         sm = mpl.cm.ScalarMappable(cmap='turbo', norm=cnorm); sm.set_array([])
-        cb = fig.colorbar(sm, ax=ax, pad=0.01, fraction=0.02)
-        cb.set_label('phase (days)', fontsize=9)
-    fig.tight_layout(); fig.savefig(out, dpi=130, bbox_inches='tight'); plt.close(fig)
+        cb = fig.colorbar(sm, ax=axes, pad=0.01, fraction=0.015)
+        cb.set_label('phase [day]', fontsize=9)
+        cb.ax.tick_params(labelsize=7)
+        cb.ax.yaxis.set_minor_formatter(mpl.ticker.NullFormatter())
+    fig.savefig(out, dpi=130, bbox_inches='tight')
+    plt.close(fig)
 
 
 def _narrow_line_object(sn):
@@ -228,9 +228,9 @@ def main():
         print(f'no products dir for {a.sn}'); return
     protect = _narrow_line_object(a.sn)                # IIn/Ibn/remnant: skip the 1d despike (keeps real narrow lines)
     specs_n = gather_epochs(sndir, 'native', a.early_skip_dir)
-    epochs = cluster_epochs(specs_n, sndir, 'native', a.expl_mjd, protect=protect)   # native drives the time-series waterfall
+    epochs = cluster_epochs(specs_n, sndir, 'native', a.expl_mjd, protect=protect)   # native drives the time-series figure
     cluster_epochs(gather_epochs(sndir, 'resel', a.early_skip_dir), sndir, 'resel', a.expl_mjd, protect=protect)
-    waterfall(a.sn, epochs, f'{sndir}/{a.sn}_timeseries.png', a.z)
+    panels(a.sn, epochs, f'{sndir}/{a.sn}_timeseries.png', a.z)
     # master_coadd removed: coadding epochs of an evolving SN is not physically meaningful.
 
     # merge the stis + cos manifests

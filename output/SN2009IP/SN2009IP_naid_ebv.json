@@ -1,0 +1,17 @@
+{
+  "sn": "SN2009IP",
+  "z": 0.006,
+  "status": "upper",
+  "ew_a": -0.433,
+  "ew_err": 0.437,
+  "ebv": -0.109,
+  "ebv_err": 0.11,
+  "n_epochs": 50,
+  "n_clean": 6,
+  "flags": [],
+  "tel_inst": "FTS / FLOYDS-S",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "SN2009IP/reddening/SN2009IP_naid_ew.png"
+}

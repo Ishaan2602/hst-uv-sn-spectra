@@ -1,0 +1,17 @@
+{
+  "sn": "SN-2005IP",
+  "z": 0.007,
+  "status": "marginal",
+  "ew_a": 0.033,
+  "ew_err": 0.141,
+  "ebv": 0.0083,
+  "ebv_err": 0.0355,
+  "n_epochs": 15,
+  "n_clean": 4,
+  "flags": [],
+  "tel_inst": "LCO-duPont / Mod-spec",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "SN-2005IP/reddening/SN-2005IP_naid_ew.png"
+}

@@ -1,0 +1,17 @@
+{
+  "sn": "SN2024BCH",
+  "z": 0.003839,
+  "status": "marginal",
+  "ew_a": 0.114,
+  "ew_err": 0.12,
+  "ebv": 0.0287,
+  "ebv_err": 0.0303,
+  "n_epochs": 13,
+  "n_clean": 7,
+  "flags": [],
+  "tel_inst": "OHP-1.93m / MISTRAL",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "SN2024BCH/reddening/SN2024BCH_naid_ew.png"
+}

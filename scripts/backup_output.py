@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # snapshot the current output tree into output_backups/ with a dated, phase-tagged name.
 # run anytime: python scripts/backup_output.py   (optionally pass a source dir + a note)
-# name format: output_<mon><dd>-<yy>_<function>_phase<N>   e.g. output_sep14-26_analysis_phase5
+# name format: output_<mon><dd>-<yy>_<function>_phase<N>
 
 import os
 import sys

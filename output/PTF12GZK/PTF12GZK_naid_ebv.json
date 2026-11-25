@@ -1,0 +1,17 @@
+{
+  "sn": "PTF12GZK",
+  "z": 0.014,
+  "status": "marginal",
+  "ew_a": 0.051,
+  "ew_err": 0.258,
+  "ebv": 0.0129,
+  "ebv_err": 0.065,
+  "n_epochs": 41,
+  "n_clean": 18,
+  "flags": [],
+  "tel_inst": "Keck1 / LRIS",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "PTF12GZK/reddening/PTF12GZK_naid_ew.png"
+}

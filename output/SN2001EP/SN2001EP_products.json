@@ -1,8 +1,9 @@
 {
   "sn": "SN2001EP",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -39,8 +40,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "SN2001EP/SN2001EP_naid_ebv.json",
+      "plots": [
+        "SN2001EP/reddening/SN2001EP_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "SN2001EP/SN2001EP_manifest.json",

@@ -1,8 +1,9 @@
 {
   "sn": "2025WHV",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -33,8 +34,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "2025WHV/2025WHV_naid_ebv.json",
+      "plots": [
+        "2025WHV/reddening/2025WHV_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "2025WHV/2025WHV_manifest.json",

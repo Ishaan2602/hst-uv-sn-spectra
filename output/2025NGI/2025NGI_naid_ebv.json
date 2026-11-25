@@ -1,0 +1,20 @@
+{
+  "sn": "2025NGI",
+  "z": 0.01116,
+  "status": "detected+single_epoch,saturated",
+  "ew_a": 2.712,
+  "ew_err": 0.0,
+  "ebv": 0.6825,
+  "ebv_err": 0.0,
+  "n_epochs": 2,
+  "n_clean": 1,
+  "flags": [
+    "single_epoch",
+    "saturated"
+  ],
+  "tel_inst": "ANU-2.3m / WiFeS",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "2025NGI/reddening/2025NGI_naid_ew.png"
+}

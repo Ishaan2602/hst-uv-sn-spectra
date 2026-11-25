@@ -1,7 +1,7 @@
 {
   "sn": "SN1999EM",
   "sn_type": "SN II",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "provenance": {
     "z": 0.002,
     "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",

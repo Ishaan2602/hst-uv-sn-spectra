@@ -77,14 +77,16 @@ def main():
         return
 
     py = sys.executable
-    # order matters: lya_nhi writes lya_nhi_summary, which emission_products reads for F_ismcorr and
-    # absorption_products joins alongside the ism CoG -- so ism (NUV) + lya_nhi run before emission and
-    # absorption. ism --fuv reads the NUV ism_cog_summary for the Fe II 1608 cross-check so it runs after
-    # the NUV ism pass. product_index runs LAST (scans every SN dir + sweeps stale orphans once all products
-    # exist). host-sync is network-free.
+    # order matters: lya_nhi writes lya_nhi_summary.csv, which ism.py reads to add the H I row
+    # to each per-epoch *_cog.csv. so lya_nhi must run BEFORE ism (NUV). ism --finalize then
+    # refreshes the adopted summary from the per-epoch csvs. emission_products and absorption_products
+    # both read lya_nhi_summary (F_ismcorr and N(HI) respectively) so they run after.
+    # ism --fuv reads the NUV ism_cog_summary for Fe II 1608 cross-check so it runs after the NUV pass.
+    # product_index runs LAST. host-sync is network-free.
     analysis = [
-        ('ism.py',                       [py, os.path.join(HERE, 'ism.py')]),
         ('lya_nhi.py',                   [py, os.path.join(HERE, 'lya_nhi.py')]),
+        ('ism.py',                       [py, os.path.join(HERE, 'ism.py')]),
+        ('ism.py --update-hi',           [py, os.path.join(HERE, 'ism.py'), '--update-hi']),
         ('emission_products.py',         [py, os.path.join(HERE, 'emission_products.py')]),
         ('absorption_products.py',       [py, os.path.join(HERE, 'absorption_products.py')]),
         ('ism.py --fuv',                 [py, os.path.join(HERE, 'ism.py'), '--fuv']),

@@ -1,0 +1,17 @@
+{
+  "sn": "SN2011HT",
+  "z": 0.004,
+  "status": "marginal",
+  "ew_a": 0.117,
+  "ew_err": 0.061,
+  "ebv": 0.0295,
+  "ebv_err": 0.0155,
+  "n_epochs": 15,
+  "n_clean": 6,
+  "flags": [],
+  "tel_inst": "LBT / MODS1",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "SN2011HT/reddening/SN2011HT_naid_ew.png"
+}

@@ -1,9 +1,10 @@
 {
   "sn": "SN2022WSP",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
     "emission",
-    "absorption_ism"
+    "absorption_ism",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -51,8 +52,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "SN2022WSP/SN2022WSP_naid_ebv.json",
+      "plots": [
+        "SN2022WSP/reddening/SN2022WSP_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "SN2022WSP/SN2022WSP_manifest.json",

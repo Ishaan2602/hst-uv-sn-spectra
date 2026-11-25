@@ -1,0 +1,19 @@
+{
+  "sn": "SN2026AYT",
+  "z": 0.0036,
+  "status": "detected+saturated",
+  "ew_a": 1.202,
+  "ew_err": 0.338,
+  "ebv": 0.3024,
+  "ebv_err": 0.085,
+  "n_epochs": 4,
+  "n_clean": 2,
+  "flags": [
+    "saturated"
+  ],
+  "tel_inst": "Lesedi / Mookodi",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "SN2026AYT/reddening/SN2026AYT_naid_ew.png"
+}

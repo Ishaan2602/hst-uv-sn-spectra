@@ -1,0 +1,21 @@
+{
+  "sn": "ZTF21AAKILYD",
+  "z": 0.084,
+  "status": "detected+single_epoch,saturated,highz_uncertain",
+  "ew_a": 1.596,
+  "ew_err": 0.0,
+  "ebv": 0.4014,
+  "ebv_err": 0.0,
+  "n_epochs": 3,
+  "n_clean": 1,
+  "flags": [
+    "single_epoch",
+    "saturated",
+    "highz_uncertain"
+  ],
+  "tel_inst": "FTN / FLOYDS-N",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "ZTF21AAKILYD/reddening/ZTF21AAKILYD_naid_ew.png"
+}

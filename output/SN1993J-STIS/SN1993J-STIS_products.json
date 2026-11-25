@@ -1,8 +1,9 @@
 {
   "sn": "SN1993J-STIS",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -37,7 +38,7 @@
       ]
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN1993J-STIS/SN1993J-STIS_absorption.json",
       "cog_csv": [
         "SN1993J-STIS/absorption/SN1993J-STIS_G230L_day1792_cog.csv"
       ],

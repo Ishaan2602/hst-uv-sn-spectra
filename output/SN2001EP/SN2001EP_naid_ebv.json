@@ -1,0 +1,17 @@
+{
+  "sn": "SN2001EP",
+  "z": 0.013,
+  "status": "marginal",
+  "ew_a": 0.092,
+  "ew_err": 0.809,
+  "ebv": 0.0231,
+  "ebv_err": 0.2035,
+  "n_epochs": 37,
+  "n_clean": 18,
+  "flags": [],
+  "tel_inst": "Keck2 / ESI",
+  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
+  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
+  "generated": "2026-09-29",
+  "diag_plot": "SN2001EP/reddening/SN2001EP_naid_ew.png"
+}

@@ -1,8 +1,9 @@
 {
   "sn": "SN2022HRS-HV",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -30,7 +31,7 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN2022HRS-HV/SN2022HRS-HV_absorption.json",
       "cog_csv": [
         "SN2022HRS-HV/absorption/SN2022HRS-HV_G230L_day21_cog.csv"
       ],

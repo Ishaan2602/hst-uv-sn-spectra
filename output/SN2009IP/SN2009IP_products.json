@@ -1,9 +1,11 @@
 {
   "sn": "SN2009IP",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
     "emission",
-    "fuv_aod"
+    "absorption_ism",
+    "fuv_aod",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -26,7 +28,7 @@
       ]
     },
     "absorption_ism": {
-      "json": null,
+      "json": "SN2009IP/SN2009IP_absorption.json",
       "cog_csv": [],
       "line_csv": [],
       "plots": []
@@ -47,8 +49,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "SN2009IP/SN2009IP_naid_ebv.json",
+      "plots": [
+        "SN2009IP/reddening/SN2009IP_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "SN2009IP/SN2009IP_manifest.json",

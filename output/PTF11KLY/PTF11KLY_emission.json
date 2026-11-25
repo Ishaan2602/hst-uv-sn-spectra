@@ -1,7 +1,7 @@
 {
   "sn": "PTF11KLY",
   "sn_type": "SN Ia",
-  "generated": "2026-09-28",
+  "generated": "2026-10-30",
   "flags": [],
   "provenance": {
     "z": 0.000804,
@@ -19,7 +19,7 @@
     "lya_airglow": "geocoronal Lya airglow (observed 1215.67 A = v approx -cz in the SN frame) is removed at product-build time: for STIS low-resolution the sibling x1d BACKGROUND array localizes it (redshift-independent) and a local poly2 + alpha*background decomposition subtracts only the airglow while preserving the real SN line; COS/flat-background epochs fall back to a narrow velocity notch. the damped foreground ISM Lya absorption trough (0..+1000 km/s for 2023ixf, N(HI)~1e21) is NOT filled: `flux` is the Lya that reaches us after H I absorption, minus airglow.",
     "lya_window": "the Ly-a integration window is (-10000, +5000) km/s. The wider blue edge follows the same shell wing seen in Mg II and does not pick up a separate C III 1176 feature; the red edge stays at +5000 to avoid N V 1238/1242. Narrow host-ISM absorption can still carve structure into the broad line, so the direct-integral flux is measured as seen while the shape models remain approximate over those notches.",
     "lya_ismcorr": "F_ismcorr is a SECONDARY, model-dependent Lya flux: the INTRINSIC SN Lya before the foreground H I absorbed it, obtained by dividing the airglow-subtracted continuum-subtracted profile by the ISM transmission exp(-tau) from the measured N(HI) (b=25 km/s, host frame) where transmission > 0.3, bridging the opaque core. `flux` stays primary (what reaches us). F_ismcorr swings ~0.9-1.6x over logN(HI) +-0.3 because the damping wings multiply the whole blue peak, so F_ismcorr_err is the logN-propagated half-range and logN_HI_source records whether N(HI) is curated (ism_columns.csv) or the automated damped-Lya fit (lya_nhi_summary.csv). lya_core_halfwidth_kms is the bridged (T<=0.3) core half-width. present only when an N(HI) exists for the SN, and only for non-P-Cygni epochs (the bridge cuts the peak of a core-peaked profile).",
-    "window_diagnostics": "v_blue99/v_red99 are the velocities enclosing 99% of the smoothed continuum-subtracted flux, reported only as a comparison metric. spill_frac compares the default window to one widened by 3000 km/s on each side; values near 1 mean the default window already captures the line.",
+    "window_diagnostics": "v_blue99/v_red99 are the velocities enclosing 99% of the 1000 km/s boxcar-smoothed continuum-subtracted flux after flooring it at 3 sigma_res (evaluated on the smoothed continuum flanks), so the outer 1% neither lands in wing noise nor clips broad moderate-S/N wings. they trace the CDS blue/red edge and match Bostroem+2026 Table 5 and Fransson+2005 to within the quoted uncertainty where a clean broad line is present; they still read high when an unexcluded blue-wing contaminant is present (e.g. SN2023ixf beyond ~300 d). spill_frac compares the default window to one widened by 3000 km/s on each side; values near 1 mean the default window already captures the line.",
     "gratings": "measured on low/medium-resolution first-order gratings only (STIS G230L/G230LB/G140L/G230M/G230MB, COS G130M/G160M/G185M/G225M/G285M). Echelle modes (E230M/E140M/E230H/E140H) are excluded because narrow orders do not define a stable continuum over a +-10000 km/s window, and in cases like SN1998S they isolate narrow ISM absorption rather than the broad emission component.",
     "shell_model": "clean-emission epochs are fit with four models (gaussian, lorentzian, skew-normal, kwok off-center-hole shell), each on O(1)-normalized flux. models{} stores each fit's params, BIC, AICc, redchi2, and any `pegged` shape parameters. best_model is chosen from the unpegged fits, with simpler k=3 models preferred unless a higher-parameter model wins by dBIC>=6; if every model pegs, best_model=null and shape_note explains why. The flux itself is always the direct integral, so these models describe shape only."
   },
@@ -27,12 +27,12 @@
     "mg2": [
       {
         "phase": 38.0,
-        "flux": 28.4,
+        "flux": 26.9,
         "flux_err": 113.7,
         "flux_err_photon": 3.1,
         "instr": "G230L",
         "flux_reliable": false,
-        "flux_reliable_reason": "pcygni: deep central absorption, continuum-placement dominated; low syst-SNR: F/flux_err=0.3<3",
+        "flux_reliable_reason": "pcygni: deep central absorption, continuum-placement dominated; low syst-SNR: F/flux_err=0.2<3",
         "edge_flux_frac": 1.02,
         "pcygni": true,
         "pcygni_reason": "photospheric",
@@ -47,13 +47,13 @@
       },
       {
         "phase": 44.0,
-        "flux": 61.5,
-        "flux_err": 80.0,
+        "flux": 60.5,
+        "flux_err": 79.7,
         "flux_err_photon": 2.5,
         "instr": "G230L",
         "flux_reliable": false,
         "flux_reliable_reason": "pcygni: deep central absorption, continuum-placement dominated; low syst-SNR: F/flux_err=0.8<3",
-        "edge_flux_frac": 1.07,
+        "edge_flux_frac": 1.08,
         "pcygni": true,
         "pcygni_reason": "photospheric",
         "coherence": 28.3,
@@ -61,14 +61,14 @@
         "best_model": null,
         "shape_note": null,
         "models": null,
-        "v_blue99": -10703,
-        "v_red99": -10041,
+        "v_blue99": null,
+        "v_red99": null,
         "spill_frac": null
       },
       {
         "phase": 58.0,
-        "flux": 51.6,
-        "flux_err": 53.4,
+        "flux": 51.0,
+        "flux_err": 53.2,
         "flux_err_photon": 1.4,
         "instr": "G230L",
         "flux_reliable": false,
@@ -81,9 +81,9 @@
         "best_model": null,
         "shape_note": null,
         "models": null,
-        "v_blue99": -10596,
-        "v_red99": -9271,
-        "spill_frac": 0.017
+        "v_blue99": null,
+        "v_red99": null,
+        "spill_frac": 0.002
       },
       {
         "phase": 394.0,
@@ -101,9 +101,9 @@
         "best_model": null,
         "shape_note": null,
         "models": null,
-        "v_blue99": -6079,
-        "v_red99": 8992,
-        "spill_frac": 0.96
+        "v_blue99": -4092,
+        "v_red99": -780,
+        "spill_frac": 0.959
       },
       {
         "phase": 395.0,
@@ -124,37 +124,37 @@
           "gaussian": {
             "params": [
               0.0,
-              772.86,
-              7157.89
+              778.25,
+              7159.55
             ],
             "k": 3,
-            "bic": -7378.3,
-            "aicc": -7385.7,
+            "bic": -7378.9,
+            "aicc": -7386.3,
             "redchi2": 1.29,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              1593.94,
-              10490.35
+              1603.11,
+              10493.21
             ],
             "k": 3,
-            "bic": -7377.5,
-            "aicc": -7384.9,
+            "bic": -7378.0,
+            "aicc": -7385.5,
             "redchi2": 1.3,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -6751.45,
+              -6749.85,
               12000.0,
-              9.09
+              9.1
             ],
             "k": 4,
-            "bic": -7376.8,
-            "aicc": -7386.6,
+            "bic": -7377.4,
+            "aicc": -7387.2,
             "redchi2": 1.26,
             "pegged": [
               "sig@hi"
@@ -163,21 +163,21 @@
           "kwok": {
             "params": [
               0.0,
-              -903.72,
-              7556.25,
-              -285.04,
-              5382.17
+              -903.14,
+              7554.84,
+              -285.52,
+              5382.08
             ],
             "k": 5,
-            "bic": -7375.1,
-            "aicc": -7387.3,
+            "bic": -7375.7,
+            "aicc": -7387.8,
             "redchi2": 1.24,
             "pegged": [],
             "inner_v": -6571
           }
         },
-        "v_blue99": -6572,
-        "v_red99": 8996,
+        "v_blue99": -4916,
+        "v_red99": 4359,
         "spill_frac": 0.958
       }
     ],

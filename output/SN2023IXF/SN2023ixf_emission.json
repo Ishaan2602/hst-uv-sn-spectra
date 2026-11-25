@@ -1,7 +1,7 @@
 {
   "sn": "SN2023IXF",
   "sn_type": "SN II",
-  "generated": "2026-09-28",
+  "generated": "2026-10-30",
   "flags": [],
   "provenance": {
     "z": 0.00087,
@@ -19,7 +19,7 @@
     "lya_airglow": "geocoronal Lya airglow (observed 1215.67 A = v approx -cz in the SN frame) is removed at product-build time: for STIS low-resolution the sibling x1d BACKGROUND array localizes it (redshift-independent) and a local poly2 + alpha*background decomposition subtracts only the airglow while preserving the real SN line; COS/flat-background epochs fall back to a narrow velocity notch. the damped foreground ISM Lya absorption trough (0..+1000 km/s for 2023ixf, N(HI)~1e21) is NOT filled: `flux` is the Lya that reaches us after H I absorption, minus airglow.",
     "lya_window": "the Ly-a integration window is (-10000, +5000) km/s. The wider blue edge follows the same shell wing seen in Mg II and does not pick up a separate C III 1176 feature; the red edge stays at +5000 to avoid N V 1238/1242. Narrow host-ISM absorption can still carve structure into the broad line, so the direct-integral flux is measured as seen while the shape models remain approximate over those notches.",
     "lya_ismcorr": "F_ismcorr is a SECONDARY, model-dependent Lya flux: the INTRINSIC SN Lya before the foreground H I absorbed it, obtained by dividing the airglow-subtracted continuum-subtracted profile by the ISM transmission exp(-tau) from the measured N(HI) (b=25 km/s, host frame) where transmission > 0.3, bridging the opaque core. `flux` stays primary (what reaches us). F_ismcorr swings ~0.9-1.6x over logN(HI) +-0.3 because the damping wings multiply the whole blue peak, so F_ismcorr_err is the logN-propagated half-range and logN_HI_source records whether N(HI) is curated (ism_columns.csv) or the automated damped-Lya fit (lya_nhi_summary.csv). lya_core_halfwidth_kms is the bridged (T<=0.3) core half-width. present only when an N(HI) exists for the SN, and only for non-P-Cygni epochs (the bridge cuts the peak of a core-peaked profile).",
-    "window_diagnostics": "v_blue99/v_red99 are the velocities enclosing 99% of the smoothed continuum-subtracted flux, reported only as a comparison metric. spill_frac compares the default window to one widened by 3000 km/s on each side; values near 1 mean the default window already captures the line.",
+    "window_diagnostics": "v_blue99/v_red99 are the velocities enclosing 99% of the 1000 km/s boxcar-smoothed continuum-subtracted flux after flooring it at 3 sigma_res (evaluated on the smoothed continuum flanks), so the outer 1% neither lands in wing noise nor clips broad moderate-S/N wings. they trace the CDS blue/red edge and match Bostroem+2026 Table 5 and Fransson+2005 to within the quoted uncertainty where a clean broad line is present; they still read high when an unexcluded blue-wing contaminant is present (e.g. SN2023ixf beyond ~300 d). spill_frac compares the default window to one widened by 3000 km/s on each side; values near 1 mean the default window already captures the line.",
     "gratings": "measured on low/medium-resolution first-order gratings only (STIS G230L/G230LB/G140L/G230M/G230MB, COS G130M/G160M/G185M/G225M/G285M). Echelle modes (E230M/E140M/E230H/E140H) are excluded because narrow orders do not define a stable continuum over a +-10000 km/s window, and in cases like SN1998S they isolate narrow ISM absorption rather than the broad emission component.",
     "shell_model": "clean-emission epochs are fit with four models (gaussian, lorentzian, skew-normal, kwok off-center-hole shell), each on O(1)-normalized flux. models{} stores each fit's params, BIC, AICc, redchi2, and any `pegged` shape parameters. best_model is chosen from the unpegged fits, with simpler k=3 models preferred unless a higher-parameter model wins by dBIC>=6; if every model pegs, best_model=null and shape_note explains why. The flux itself is always the direct integral, so these models describe shape only."
   },
@@ -27,8 +27,8 @@
     "mg2": [
       {
         "phase": 66.0,
-        "flux": 464.5,
-        "flux_err": 35.3,
+        "flux": 461.7,
+        "flux_err": 35.0,
         "flux_err_photon": 3.9,
         "instr": "G230LB",
         "flux_reliable": true,
@@ -44,64 +44,64 @@
           "gaussian": {
             "params": [
               0.0,
-              -4310.16,
-              3877.98
+              -4309.12,
+              3878.08
             ],
             "k": 3,
-            "bic": -6733.6,
-            "aicc": -6741.1,
+            "bic": -6734.8,
+            "aicc": -6742.3,
             "redchi2": 1.64,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4786.64,
-              3830.83
+              -4785.7,
+              3831.04
             ],
             "k": 3,
-            "bic": -6744.8,
-            "aicc": -6752.3,
+            "bic": -6745.9,
+            "aicc": -6753.4,
             "redchi2": 1.46,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -8190.44,
-              6423.04,
+              -8189.93,
+              6423.39,
               6.09
             ],
             "k": 4,
-            "bic": -6865.1,
-            "aicc": -6875.0,
+            "bic": -6866.2,
+            "aicc": -6876.1,
             "redchi2": 0.41,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2904.72,
-              7092.88,
-              1186.44,
-              4727.53
+              -2904.2,
+              7092.12,
+              1185.77,
+              4727.33
             ],
             "k": 5,
-            "bic": -6828.7,
-            "aicc": -6840.9,
+            "bic": -6829.8,
+            "aicc": -6842.1,
             "redchi2": 0.57,
             "pegged": [],
             "inner_v": -6446
           }
         },
-        "v_blue99": -12181,
-        "v_red99": 7645,
+        "v_blue99": -8950,
+        "v_red99": 3239,
         "spill_frac": 1.09
       },
       {
         "phase": 214.0,
-        "flux": 215.4,
-        "flux_err": 9.0,
+        "flux": 214.2,
+        "flux_err": 8.9,
         "flux_err_photon": 2.1,
         "instr": "G230L",
         "flux_reliable": true,
@@ -117,64 +117,64 @@
           "gaussian": {
             "params": [
               0.0,
-              -4350.04,
-              3429.2
+              -4348.75,
+              3429.96
             ],
             "k": 3,
-            "bic": -24683.7,
-            "aicc": -24695.2,
-            "redchi2": 5.23,
+            "bic": -24687.8,
+            "aicc": -24699.3,
+            "redchi2": 5.22,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4880.1,
-              3330.48
+              -4879.01,
+              3331.39
             ],
             "k": 3,
-            "bic": -24689.4,
-            "aicc": -24700.9,
+            "bic": -24693.4,
+            "aicc": -24704.9,
             "redchi2": 5.14,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -7793.85,
-              5709.7,
+              -7793.58,
+              5710.76,
               7.79
             ],
             "k": 4,
-            "bic": -25046.8,
-            "aicc": -25062.2,
+            "bic": -25050.8,
+            "aicc": -25066.2,
             "redchi2": 1.83,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2864.88,
-              5665.03,
-              827.75,
-              4582.83
+              -2864.54,
+              5665.15,
+              827.34,
+              4582.65
             ],
             "k": 5,
-            "bic": -25128.6,
-            "aicc": -25147.7,
+            "bic": -25132.6,
+            "aicc": -25151.7,
             "redchi2": 1.43,
             "pegged": [],
             "inner_v": -6620
           }
         },
-        "v_blue99": -9969,
-        "v_red99": 4732,
+        "v_blue99": -9134,
+        "v_red99": 3521,
         "spill_frac": 1.05
       },
       {
         "phase": 311.0,
-        "flux": 175.5,
-        "flux_err": 8.0,
+        "flux": 174.5,
+        "flux_err": 7.9,
         "flux_err_photon": 0.8,
         "instr": "G230L",
         "flux_reliable": true,
@@ -190,64 +190,64 @@
           "gaussian": {
             "params": [
               0.0,
-              -4388.99,
-              2375.84
+              -4388.18,
+              2376.36
             ],
             "k": 3,
-            "bic": -5878.7,
-            "aicc": -5885.6,
-            "redchi2": 28.46,
+            "bic": -5879.6,
+            "aicc": -5886.6,
+            "redchi2": 28.5,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4575.89,
-              2489.15
+              -4575.21,
+              2489.58
             ],
             "k": 3,
-            "bic": -5879.0,
-            "aicc": -5886.0,
-            "redchi2": 28.34,
+            "bic": -5880.0,
+            "aicc": -5886.9,
+            "redchi2": 28.39,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -7005.62,
-              4851.56,
+              -7005.38,
+              4852.3,
               6.83
             ],
             "k": 4,
-            "bic": -6039.5,
-            "aicc": -6048.7,
-            "redchi2": 3.93,
+            "bic": -6040.5,
+            "aicc": -6049.7,
+            "redchi2": 3.94,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2633.73,
-              5234.6,
-              875.91,
-              4084.37
+              -2633.47,
+              5234.7,
+              875.56,
+              4084.16
             ],
             "k": 5,
-            "bic": -6098.4,
-            "aicc": -6109.7,
+            "bic": -6099.3,
+            "aicc": -6110.6,
             "redchi2": 1.86,
             "pegged": [],
             "inner_v": -5842
           }
         },
-        "v_blue99": -10854,
-        "v_red99": 3887,
+        "v_blue99": -8370,
+        "v_red99": 3390,
         "spill_frac": 1.075
       },
       {
         "phase": 314.0,
-        "flux": 173.2,
-        "flux_err": 5.2,
+        "flux": 172.2,
+        "flux_err": 5.1,
         "flux_err_photon": 0.8,
         "instr": "G230L",
         "flux_reliable": true,
@@ -263,63 +263,63 @@
           "gaussian": {
             "params": [
               0.0,
-              -4262.11,
-              2455.95
+              -4261.1,
+              2456.71
             ],
             "k": 3,
-            "bic": -5954.0,
-            "aicc": -5961.0,
-            "redchi2": 33.33,
+            "bic": -5954.9,
+            "aicc": -5961.9,
+            "redchi2": 33.37,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4484.78,
-              2512.41
+              -4484.08,
+              2512.85
             ],
             "k": 3,
-            "bic": -5956.5,
-            "aicc": -5963.5,
-            "redchi2": 32.34,
+            "bic": -5957.4,
+            "aicc": -5964.4,
+            "redchi2": 32.38,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -6953.25,
-              4893.21,
-              6.39
+              -6952.99,
+              4893.92,
+              6.4
             ],
             "k": 4,
-            "bic": -6119.6,
-            "aicc": -6128.8,
+            "bic": -6120.6,
+            "aicc": -6129.8,
             "redchi2": 4.46,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2554.33,
-              5446.36,
-              995.95,
-              4096.11
+              -2553.87,
+              5446.04,
+              995.44,
+              4096.05
             ],
             "k": 5,
-            "bic": -6145.8,
-            "aicc": -6157.1,
+            "bic": -6146.7,
+            "aicc": -6158.1,
             "redchi2": 3.14,
             "pegged": [],
             "inner_v": -5654
           }
         },
-        "v_blue99": -10852,
-        "v_red99": 4055,
+        "v_blue99": -8367,
+        "v_red99": 3724,
         "spill_frac": 1.057
       },
       {
         "phase": 619.0,
-        "flux": 73.3,
+        "flux": 72.9,
         "flux_err": 1.8,
         "flux_err_photon": 0.5,
         "instr": "G230L",
@@ -336,63 +336,63 @@
           "gaussian": {
             "params": [
               0.0,
-              -2592.74,
-              3233.71
+              -2591.64,
+              3233.88
             ],
             "k": 3,
-            "bic": -6279.8,
-            "aicc": -6286.8,
+            "bic": -6280.8,
+            "aicc": -6287.8,
             "redchi2": 7.79,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -3076.58,
-              3011.81
+              -3075.55,
+              3012.22
             ],
             "k": 3,
-            "bic": -6249.2,
-            "aicc": -6256.2,
+            "bic": -6250.1,
+            "aicc": -6257.1,
             "redchi2": 11.17,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -5974.78,
-              5146.96,
+              -5974.14,
+              5147.47,
               3.0
             ],
             "k": 4,
-            "bic": -6381.0,
-            "aicc": -6390.2,
+            "bic": -6381.9,
+            "aicc": -6391.1,
             "redchi2": 2.28,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2180.17,
-              7151.35,
-              1640.77,
-              2928.63
+              -2179.27,
+              7151.13,
+              1639.83,
+              2928.56
             ],
             "k": 5,
-            "bic": -6373.4,
-            "aicc": -6384.8,
+            "bic": -6374.4,
+            "aicc": -6385.8,
             "redchi2": 2.39,
             "pegged": [],
             "inner_v": -3468
           }
         },
-        "v_blue99": -10637,
-        "v_red99": 4932,
+        "v_blue99": -8484,
+        "v_red99": 4600,
         "spill_frac": 1.04
       },
       {
         "phase": 723.0,
-        "flux": 63.5,
+        "flux": 63.1,
         "flux_err": 1.8,
         "flux_err_photon": 0.3,
         "instr": "G230L",
@@ -409,63 +409,63 @@
           "gaussian": {
             "params": [
               0.0,
-              -2587.15,
-              3143.5
+              -2586.11,
+              3143.63
             ],
             "k": 3,
-            "bic": -6176.3,
-            "aicc": -6183.2,
+            "bic": -6177.2,
+            "aicc": -6184.2,
             "redchi2": 8.43,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -3057.3,
-              2935.99
+              -3056.3,
+              2936.35
             ],
             "k": 3,
-            "bic": -6133.7,
-            "aicc": -6140.7,
-            "redchi2": 14.06,
+            "bic": -6134.6,
+            "aicc": -6141.6,
+            "redchi2": 14.09,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -5841.77,
-              4920.29,
+              -5841.11,
+              4920.71,
               2.74
             ],
             "k": 4,
-            "bic": -6284.7,
-            "aicc": -6293.9,
+            "bic": -6285.6,
+            "aicc": -6294.8,
             "redchi2": 2.19,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2239.27,
-              7059.21,
-              1698.71,
-              2791.27
+              -2238.39,
+              7059.06,
+              1697.84,
+              2791.22
             ],
             "k": 5,
-            "bic": -6249.5,
-            "aicc": -6260.8,
-            "redchi2": 3.21,
+            "bic": -6250.5,
+            "aicc": -6261.8,
+            "redchi2": 3.22,
             "pegged": [],
             "inner_v": -3332
           }
         },
-        "v_blue99": -10525,
-        "v_red99": 5043,
+        "v_blue99": -8703,
+        "v_red99": 4381,
         "spill_frac": 1.05
       },
       {
         "phase": 913.0,
-        "flux": 68.8,
+        "flux": 68.4,
         "flux_err": 2.1,
         "flux_err_photon": 0.7,
         "instr": "G230L",
@@ -482,63 +482,63 @@
           "gaussian": {
             "params": [
               0.0,
-              -2809.09,
-              2973.38
+              -2808.09,
+              2973.69
             ],
             "k": 3,
-            "bic": -6476.4,
-            "aicc": -6483.5,
-            "redchi2": 7.39,
+            "bic": -6477.4,
+            "aicc": -6484.5,
+            "redchi2": 7.38,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -3184.07,
-              2790.47
+              -3183.16,
+              2790.87
             ],
             "k": 3,
-            "bic": -6463.9,
-            "aicc": -6471.1,
-            "redchi2": 8.51,
+            "bic": -6464.9,
+            "aicc": -6472.0,
+            "redchi2": 8.5,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -5956.65,
-              4896.86,
+              -5956.21,
+              4897.55,
               3.53
             ],
             "k": 4,
-            "bic": -6580.4,
-            "aicc": -6589.8,
+            "bic": -6581.4,
+            "aicc": -6590.8,
             "redchi2": 2.18,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2083.92,
-              6765.64,
-              1718.57,
-              3338.45
+              -2083.1,
+              6765.61,
+              1717.87,
+              3338.48
             ],
             "k": 5,
-            "bic": -6527.7,
-            "aicc": -6539.3,
-            "redchi2": 3.82,
+            "bic": -6528.7,
+            "aicc": -6540.3,
+            "redchi2": 3.81,
             "pegged": [],
             "inner_v": -3704
           }
         },
-        "v_blue99": -10478,
-        "v_red99": 4925,
+        "v_blue99": -8656,
+        "v_red99": 4759,
         "spill_frac": 1.038
       },
       {
         "phase": 924.0,
-        "flux": 69.6,
+        "flux": 69.2,
         "flux_err": 6.0,
         "flux_err_photon": 0.8,
         "instr": "G230L",
@@ -555,63 +555,63 @@
           "gaussian": {
             "params": [
               0.0,
-              -2945.1,
-              3046.56
+              -2944.05,
+              3046.83
             ],
             "k": 3,
-            "bic": -6109.6,
-            "aicc": -6116.6,
-            "redchi2": 5.73,
+            "bic": -6110.6,
+            "aicc": -6117.5,
+            "redchi2": 5.72,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -3503.17,
-              2679.09
+              -3502.37,
+              2679.41
             ],
             "k": 3,
-            "bic": -6096.3,
-            "aicc": -6103.2,
+            "bic": -6097.2,
+            "aicc": -6104.1,
             "redchi2": 6.73,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -6156.3,
-              4873.24,
+              -6155.8,
+              4873.75,
               3.34
             ],
             "k": 4,
-            "bic": -6199.9,
-            "aicc": -6209.1,
+            "bic": -6200.8,
+            "aicc": -6210.0,
             "redchi2": 1.85,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2380.95,
-              6558.14,
-              1394.26,
+              -2380.19,
+              6557.98,
+              1393.56,
               3137.28
             ],
             "k": 5,
-            "bic": -6177.1,
-            "aicc": -6188.4,
+            "bic": -6178.0,
+            "aicc": -6189.3,
             "redchi2": 2.34,
             "pegged": [],
             "inner_v": -4124
           }
         },
-        "v_blue99": -10807,
-        "v_red99": 4265,
+        "v_blue99": -8654,
+        "v_red99": 3768,
         "spill_frac": 1.045
       },
       {
         "phase": 1094.0,
-        "flux": 57.9,
+        "flux": 57.6,
         "flux_err": 2.1,
         "flux_err_photon": 0.6,
         "instr": "G230L",
@@ -628,57 +628,57 @@
           "gaussian": {
             "params": [
               0.0,
-              -2628.34,
-              2932.86
+              -2627.3,
+              2933.22
             ],
             "k": 3,
-            "bic": -6254.7,
-            "aicc": -6261.8,
-            "redchi2": 11.35,
+            "bic": -6255.7,
+            "aicc": -6262.7,
+            "redchi2": 11.34,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -3137.84,
-              2624.44
+              -3136.99,
+              2624.91
             ],
             "k": 3,
-            "bic": -6256.1,
-            "aicc": -6263.1,
-            "redchi2": 11.18,
+            "bic": -6257.0,
+            "aicc": -6264.0,
+            "redchi2": 11.17,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -5793.87,
-              4955.86,
+              -5793.52,
+              4956.69,
               4.43
             ],
             "k": 4,
-            "bic": -6385.6,
-            "aicc": -6394.9,
+            "bic": -6386.6,
+            "aicc": -6395.9,
             "redchi2": 2.34,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -1701.84,
-              6239.01,
-              1363.13,
+              -1701.14,
+              6238.83,
+              1362.48,
               3679.73
             ],
             "k": 5,
-            "bic": -6344.6,
-            "aicc": -6356.1,
+            "bic": -6345.6,
+            "aicc": -6357.1,
             "redchi2": 3.64,
             "pegged": [],
             "inner_v": -4018
           }
         },
-        "v_blue99": -9862,
+        "v_blue99": -9034,
         "v_red99": 5209,
         "spill_frac": 1.039
       }
@@ -686,8 +686,8 @@
     "lya": [
       {
         "phase": 183.0,
-        "flux": 267.2,
-        "flux_err": 15.3,
+        "flux": 264.8,
+        "flux_err": 15.1,
         "flux_err_photon": 1.1,
         "instr": "G140L",
         "flux_reliable": true,
@@ -695,7 +695,7 @@
         "edge_flux_frac": 0.11,
         "pcygni": false,
         "pcygni_reason": null,
-        "coherence": 64.3,
+        "coherence": 64.4,
         "v_phot_kms": null,
         "best_model": "kwok",
         "shape_note": null,
@@ -703,69 +703,69 @@
           "gaussian": {
             "params": [
               0.0,
-              -5226.13,
-              2264.2
+              -5227.94,
+              2264.1
             ],
             "k": 3,
-            "bic": -7074.1,
-            "aicc": -7081.8,
-            "redchi2": 23.43,
+            "bic": -7076.2,
+            "aicc": -7083.9,
+            "redchi2": 23.52,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -5262.76,
-              2415.64
+              -5264.81,
+              2415.59
             ],
             "k": 3,
-            "bic": -7065.8,
-            "aicc": -7073.5,
-            "redchi2": 25.39,
+            "bic": -7067.7,
+            "aicc": -7075.4,
+            "redchi2": 25.51,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -7681.48,
-              3855.54,
-              3.08
+              -7684.47,
+              3857.07,
+              3.09
             ],
             "k": 4,
-            "bic": -7080.5,
-            "aicc": -7090.6,
-            "redchi2": 21.3,
+            "bic": -7082.5,
+            "aicc": -7092.7,
+            "redchi2": 21.38,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -5193.91,
-              4120.39,
-              120.69,
-              2098.46
+              -5194.98,
+              4119.49,
+              121.59,
+              2098.88
             ],
             "k": 5,
-            "bic": -7081.1,
-            "aicc": -7093.7,
-            "redchi2": 20.44,
+            "bic": -7083.2,
+            "aicc": -7095.8,
+            "redchi2": 20.51,
             "pegged": [],
             "inner_v": -7172
           }
         },
-        "v_blue99": -8482,
-        "v_red99": 6886,
+        "v_blue99": -8769,
+        "v_red99": 4301,
         "spill_frac": 1.071,
-        "F_ismcorr": 355.3,
-        "F_ismcorr_err": 41.3,
+        "F_ismcorr": 351.9,
+        "F_ismcorr_err": 40.9,
         "lya_core_halfwidth_kms": 1149,
         "logN_HI_used": 20.83,
         "logN_HI_source": "ism_columns (curated)"
       },
       {
         "phase": 308.0,
-        "flux": 320.3,
-        "flux_err": 15.2,
+        "flux": 317.3,
+        "flux_err": 15.0,
         "flux_err_photon": 2.0,
         "instr": "G140L",
         "flux_reliable": true,
@@ -781,69 +781,69 @@
           "gaussian": {
             "params": [
               0.0,
-              -4596.26,
-              1803.4
+              -4597.36,
+              1803.35
             ],
             "k": 3,
-            "bic": -7039.6,
-            "aicc": -7047.3,
-            "redchi2": 30.79,
+            "bic": -7041.7,
+            "aicc": -7049.4,
+            "redchi2": 30.86,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4700.31,
-              1682.37
+              -4701.28,
+              1681.96
             ],
             "k": 3,
-            "bic": -7042.3,
-            "aicc": -7050.0,
-            "redchi2": 30.01,
+            "bic": -7044.4,
+            "aicc": -7052.0,
+            "redchi2": 30.08,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -6220.1,
-              2621.66,
+              -6220.55,
+              2620.84,
               1.85
             ],
             "k": 4,
-            "bic": -7042.5,
-            "aicc": -7052.7,
-            "redchi2": 28.92,
+            "bic": -7044.5,
+            "aicc": -7054.7,
+            "redchi2": 28.99,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -2029.39,
-              6045.03,
-              2795.26,
-              5652.84
+              -2031.07,
+              6045.75,
+              2797.76,
+              5653.65
             ],
             "k": 5,
-            "bic": -7068.2,
-            "aicc": -7080.8,
-            "redchi2": 21.83,
+            "bic": -7070.2,
+            "aicc": -7082.8,
+            "redchi2": 21.88,
             "pegged": [],
             "inner_v": -4887
           }
         },
-        "v_blue99": -7904,
-        "v_red99": 6463,
+        "v_blue99": -8191,
+        "v_red99": 4452,
         "spill_frac": 1.051,
-        "F_ismcorr": 439.4,
-        "F_ismcorr_err": 52.9,
+        "F_ismcorr": 435.2,
+        "F_ismcorr_err": 52.4,
         "lya_core_halfwidth_kms": 1149,
         "logN_HI_used": 20.83,
         "logN_HI_source": "ism_columns (curated)"
       },
       {
         "phase": 311.0,
-        "flux": 317.0,
-        "flux_err": 15.8,
+        "flux": 314.0,
+        "flux_err": 15.7,
         "flux_err_photon": 1.6,
         "instr": "G140L",
         "flux_reliable": true,
@@ -859,69 +859,69 @@
           "gaussian": {
             "params": [
               0.0,
-              -4542.52,
-              1820.69
+              -4543.64,
+              1820.7
             ],
             "k": 3,
-            "bic": -7045.8,
-            "aicc": -7053.4,
-            "redchi2": 35.02,
+            "bic": -7047.8,
+            "aicc": -7055.5,
+            "redchi2": 35.1,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4626.59,
-              1742.87
+              -4627.65,
+              1742.48
             ],
             "k": 3,
-            "bic": -7041.0,
-            "aicc": -7048.7,
-            "redchi2": 36.65,
+            "bic": -7043.1,
+            "aicc": -7050.8,
+            "redchi2": 36.73,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -6078.76,
-              2527.72,
+              -6079.21,
+              2527.0,
               1.56
             ],
             "k": 4,
-            "bic": -7045.0,
-            "aicc": -7055.1,
-            "redchi2": 34.08,
+            "bic": -7047.0,
+            "aicc": -7057.2,
+            "redchi2": 34.16,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -1527.88,
-              6457.48,
-              3124.2,
-              6445.72
+              -1532.95,
+              6456.31,
+              3125.13,
+              6441.52
             ],
             "k": 5,
-            "bic": -7059.2,
-            "aicc": -7071.8,
-            "redchi2": 28.7,
+            "bic": -7061.3,
+            "aicc": -7073.9,
+            "redchi2": 28.77,
             "pegged": [],
             "inner_v": -4849
           }
         },
-        "v_blue99": -7904,
-        "v_red99": 6607,
+        "v_blue99": -8191,
+        "v_red99": 4452,
         "spill_frac": 1.05,
-        "F_ismcorr": 436.6,
-        "F_ismcorr_err": 51.6,
+        "F_ismcorr": 432.5,
+        "F_ismcorr_err": 51.1,
         "lya_core_halfwidth_kms": 1149,
         "logN_HI_used": 20.83,
         "logN_HI_source": "ism_columns (curated)"
       },
       {
         "phase": 312.0,
-        "flux": 313.2,
-        "flux_err": 15.8,
+        "flux": 310.3,
+        "flux_err": 15.6,
         "flux_err_photon": 1.8,
         "instr": "G140L",
         "flux_reliable": true,
@@ -937,69 +937,69 @@
           "gaussian": {
             "params": [
               0.0,
-              -4542.24,
-              1838.25
+              -4543.38,
+              1838.23
             ],
             "k": 3,
-            "bic": -7043.7,
-            "aicc": -7051.4,
-            "redchi2": 30.33,
+            "bic": -7045.8,
+            "aicc": -7053.5,
+            "redchi2": 30.39,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4633.3,
-              1747.86
+              -4634.36,
+              1747.45
             ],
             "k": 3,
-            "bic": -7042.8,
-            "aicc": -7050.4,
-            "redchi2": 30.63,
+            "bic": -7044.8,
+            "aicc": -7052.5,
+            "redchi2": 30.68,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -6152.2,
-              2620.39,
+              -6152.66,
+              2619.59,
               1.7
             ],
             "k": 4,
-            "bic": -7044.4,
-            "aicc": -7054.5,
-            "redchi2": 29.13,
+            "bic": -7046.4,
+            "aicc": -7056.6,
+            "redchi2": 29.18,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -1606.3,
-              6344.58,
-              2943.35,
-              6224.24
+              -1605.28,
+              6347.57,
+              2948.08,
+              6229.99
             ],
             "k": 5,
-            "bic": -7064.1,
-            "aicc": -7076.7,
-            "redchi2": 23.27,
+            "bic": -7066.2,
+            "aicc": -7078.8,
+            "redchi2": 23.31,
             "pegged": [],
             "inner_v": -4887
           }
         },
-        "v_blue99": -7904,
-        "v_red99": 6463,
+        "v_blue99": -8048,
+        "v_red99": 4595,
         "spill_frac": 1.058,
-        "F_ismcorr": 435.9,
-        "F_ismcorr_err": 51.1,
+        "F_ismcorr": 431.7,
+        "F_ismcorr_err": 50.6,
         "lya_core_halfwidth_kms": 1149,
         "logN_HI_used": 20.83,
         "logN_HI_source": "ism_columns (curated)"
       },
       {
         "phase": 619.0,
-        "flux": 165.4,
-        "flux_err": 13.2,
+        "flux": 163.8,
+        "flux_err": 13.0,
         "flux_err_photon": 2.4,
         "instr": "G140L",
         "flux_reliable": true,
@@ -1015,69 +1015,69 @@
           "gaussian": {
             "params": [
               0.0,
-              -3964.98,
-              1856.24
+              -3966.09,
+              1856.35
             ],
             "k": 3,
-            "bic": -7144.5,
-            "aicc": -7152.2,
-            "redchi2": 24.33,
+            "bic": -7146.6,
+            "aicc": -7154.3,
+            "redchi2": 24.35,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4006.34,
-              1944.98
+              -4007.69,
+              1944.63
             ],
             "k": 3,
-            "bic": -7145.9,
-            "aicc": -7153.6,
-            "redchi2": 24.0,
+            "bic": -7148.1,
+            "aicc": -7155.8,
+            "redchi2": 24.02,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -5650.76,
-              2731.82,
+              -5650.51,
+              2730.03,
               1.82
             ],
             "k": 4,
-            "bic": -7141.9,
-            "aicc": -7152.1,
-            "redchi2": 24.1,
+            "bic": -7144.1,
+            "aicc": -7154.2,
+            "redchi2": 24.11,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -1021.34,
-              5944.81,
-              1965.64,
-              5697.21
+              -3753.99,
+              3677.27,
+              451.34,
+              1574.84
             ],
             "k": 5,
-            "bic": -7150.3,
-            "aicc": -7162.9,
-            "redchi2": 21.46,
+            "bic": -7152.5,
+            "aicc": -7165.1,
+            "redchi2": 21.47,
             "pegged": [],
-            "inner_v": -4753
+            "inner_v": -4877
           }
         },
-        "v_blue99": -7618,
-        "v_red99": 6748,
+        "v_blue99": -8049,
+        "v_red99": 4737,
         "spill_frac": 1.074,
-        "F_ismcorr": 277.6,
-        "F_ismcorr_err": 53.5,
+        "F_ismcorr": 274.8,
+        "F_ismcorr_err": 52.9,
         "lya_core_halfwidth_kms": 1149,
         "logN_HI_used": 20.83,
         "logN_HI_source": "ism_columns (curated)"
       },
       {
         "phase": 724.0,
-        "flux": 162.4,
-        "flux_err": 10.8,
+        "flux": 160.8,
+        "flux_err": 10.6,
         "flux_err_photon": 1.0,
         "instr": "G140L",
         "flux_reliable": true,
@@ -1093,69 +1093,69 @@
           "gaussian": {
             "params": [
               0.0,
-              -3670.06,
-              1848.71
+              -3671.16,
+              1848.66
             ],
             "k": 3,
-            "bic": -7169.1,
-            "aicc": -7176.8,
-            "redchi2": 29.25,
+            "bic": -7171.2,
+            "aicc": -7178.9,
+            "redchi2": 29.32,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -3687.89,
-              1909.6
+              -3689.22,
+              1909.37
             ],
             "k": 3,
-            "bic": -7163.4,
-            "aicc": -7171.1,
-            "redchi2": 30.9,
+            "bic": -7165.5,
+            "aicc": -7173.2,
+            "redchi2": 30.99,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -5515.97,
-              2968.71,
+              -5516.12,
+              2967.02,
               2.39
             ],
             "k": 4,
-            "bic": -7173.3,
-            "aicc": -7183.5,
-            "redchi2": 27.12,
+            "bic": -7175.5,
+            "aicc": -7185.6,
+            "redchi2": 27.19,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -1301.69,
-              5302.52,
-              1541.73,
-              4814.41
+              -1299.67,
+              5305.57,
+              1544.67,
+              4819.43
             ],
             "k": 5,
-            "bic": -7174.5,
-            "aicc": -7187.1,
-            "redchi2": 25.92,
+            "bic": -7176.6,
+            "aicc": -7189.2,
+            "redchi2": 25.99,
             "pegged": [],
             "inner_v": -4574
           }
         },
-        "v_blue99": -7185,
-        "v_red99": 6609,
+        "v_blue99": -7472,
+        "v_red99": 4741,
         "spill_frac": 1.08,
-        "F_ismcorr": 255.5,
-        "F_ismcorr_err": 42.9,
+        "F_ismcorr": 253.0,
+        "F_ismcorr_err": 42.5,
         "lya_core_halfwidth_kms": 1149,
         "logN_HI_used": 20.83,
         "logN_HI_source": "ism_columns (curated)"
       },
       {
         "phase": 913.0,
-        "flux": 172.6,
-        "flux_err": 12.1,
+        "flux": 171.0,
+        "flux_err": 12.0,
         "flux_err_photon": 4.9,
         "instr": "G140L",
         "flux_reliable": false,
@@ -1168,15 +1168,15 @@
         "best_model": null,
         "shape_note": null,
         "models": null,
-        "v_blue99": -6898,
-        "v_red99": 6751,
+        "v_blue99": -7329,
+        "v_red99": 4308,
         "spill_frac": 1.08
       },
       {
         "phase": 924.0,
-        "flux": 184.3,
-        "flux_err": 10.9,
-        "flux_err_photon": 5.0,
+        "flux": 182.6,
+        "flux_err": 10.7,
+        "flux_err_photon": 4.9,
         "instr": "G140L",
         "flux_reliable": true,
         "flux_reliable_reason": null,
@@ -1191,62 +1191,62 @@
           "gaussian": {
             "params": [
               0.0,
-              -4250.02,
-              1595.85
+              -4250.84,
+              1595.96
             ],
             "k": 3,
-            "bic": -7107.0,
-            "aicc": -7114.7,
-            "redchi2": 32.73,
+            "bic": -7109.2,
+            "aicc": -7116.9,
+            "redchi2": 32.68,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -4222.61,
-              1623.18
+              -4223.58,
+              1623.26
             ],
             "k": 3,
-            "bic": -7094.7,
-            "aicc": -7102.4,
-            "redchi2": 36.86,
+            "bic": -7096.8,
+            "aicc": -7104.5,
+            "redchi2": 36.81,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -3508.3,
-              1770.42,
+              -3509.44,
+              1770.38,
               -0.64
             ],
             "k": 4,
-            "bic": -7102.5,
-            "aicc": -7112.6,
-            "redchi2": 33.04,
+            "bic": -7104.6,
+            "aicc": -7114.8,
+            "redchi2": 32.99,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -4281.28,
-              3433.65,
-              -168.96,
+              -4281.93,
+              3433.78,
+              -168.06,
               1000.0
             ],
             "k": 5,
-            "bic": -7105.3,
-            "aicc": -7117.9,
-            "redchi2": 31.05,
+            "bic": -7107.5,
+            "aicc": -7120.1,
+            "redchi2": 30.99,
             "pegged": [
               "vin@lo"
             ],
             "inner_v": -5450
           }
         },
-        "v_blue99": -7903,
-        "v_red99": 6177,
+        "v_blue99": -8047,
+        "v_red99": 4740,
         "spill_frac": 1.075,
-        "F_ismcorr": 292.9,
+        "F_ismcorr": 290.0,
         "F_ismcorr_err": 6.1,
         "lya_core_halfwidth_kms": 1149,
         "logN_HI_used": 20.83,
@@ -1254,8 +1254,8 @@
       },
       {
         "phase": 1094.0,
-        "flux": 163.8,
-        "flux_err": 9.3,
+        "flux": 162.2,
+        "flux_err": 9.2,
         "flux_err_photon": 1.3,
         "instr": "G140L",
         "flux_reliable": true,
@@ -1271,61 +1271,61 @@
           "gaussian": {
             "params": [
               0.0,
-              -3849.78,
-              1648.05
+              -3850.68,
+              1647.85
             ],
             "k": 3,
-            "bic": -7153.8,
-            "aicc": -7161.5,
-            "redchi2": 39.01,
+            "bic": -7155.9,
+            "aicc": -7163.6,
+            "redchi2": 39.08,
             "pegged": []
           },
           "lorentzian": {
             "params": [
               0.0,
-              -3898.86,
-              1699.03
+              -3899.98,
+              1698.67
             ],
             "k": 3,
-            "bic": -7140.2,
-            "aicc": -7147.8,
-            "redchi2": 44.47,
+            "bic": -7142.2,
+            "aicc": -7149.9,
+            "redchi2": 44.56,
             "pegged": []
           },
           "skew": {
             "params": [
               0.0,
-              -5640.07,
-              2893.36,
-              4.09
+              -5640.36,
+              2892.11,
+              4.08
             ],
             "k": 4,
-            "bic": -7173.7,
-            "aicc": -7183.9,
-            "redchi2": 31.1,
+            "bic": -7175.8,
+            "aicc": -7186.0,
+            "redchi2": 31.16,
             "pegged": []
           },
           "kwok": {
             "params": [
               0.0,
-              -1766.24,
-              4694.74,
-              1355.81,
-              4290.9
+              -1766.94,
+              4693.97,
+              1356.38,
+              4291.03
             ],
             "k": 5,
-            "bic": -7172.6,
-            "aicc": -7185.3,
-            "redchi2": 30.36,
+            "bic": -7174.8,
+            "aicc": -7187.4,
+            "redchi2": 30.41,
             "pegged": [],
-            "inner_v": -4701
+            "inner_v": -4702
           }
         },
-        "v_blue99": -6753,
-        "v_red99": 6180,
+        "v_blue99": -6897,
+        "v_red99": 5030,
         "spill_frac": 1.063,
-        "F_ismcorr": 252.6,
-        "F_ismcorr_err": 41.1,
+        "F_ismcorr": 250.1,
+        "F_ismcorr_err": 40.7,
         "lya_core_halfwidth_kms": 1150,
         "logN_HI_used": 20.83,
         "logN_HI_source": "ism_columns (curated)"

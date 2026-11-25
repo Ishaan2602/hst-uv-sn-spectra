@@ -1,8 +1,9 @@
 {
   "sn": "SN-2005IP",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -41,8 +42,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "SN-2005IP/SN-2005IP_naid_ebv.json",
+      "plots": [
+        "SN-2005IP/reddening/SN-2005IP_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "SN-2005IP/SN-2005IP_manifest.json",

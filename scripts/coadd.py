@@ -238,7 +238,7 @@ def resel_step(grating):
 
 
 def resample_fcr(w, f, grid, e=None):
-    # the PI's flux-conserving resample (specutils FluxConservingResampler, nan_fill), per exposure.
+    # flux-conserving resample (specutils FluxConservingResampler, nan_fill), per exposure.
     # w must be monotonic increasing (clean_wf guarantees it) - that avoids the splice-edge failure
     # that required the np.interp fallback. lazy import so non-coadd scripts don't pay for it.
     import astropy.units as u
@@ -335,7 +335,7 @@ def coadd_resel(specs, grating, cos=False, protect=False):
 
 
 def coadd_exposures(specs, axis=COMMON_AXIS):
-    # specs: list of (w, f, e, dq). per-exposure flux-conserving resample (the PI's FCR, like the cos
+    # specs: list of (w, f, e, dq). per-exposure flux-conserving resample (FCR, like the cos
     # path) onto the axis, then inverse-variance combine. FCR conserves flux + propagates error right
     # (np.interp interpolated the error array, wrong); no-op on native low-res, cleans the 1.7x G140L.
     fl, er = [], []

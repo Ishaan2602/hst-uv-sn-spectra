@@ -1,7 +1,7 @@
 {
   "sn": "GAIA16APD",
   "sn_type": "SLSN-I",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "provenance": {
     "z": 0.1013,
     "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",

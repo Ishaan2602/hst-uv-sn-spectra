@@ -105,7 +105,7 @@ _NHI = _build_nhi()
 nhiof = lambda sn: _NHI.get(sn.upper())                        # (logN, logN_err, source) or None
 
 
-# --- emission machinery (ported verbatim from emission_investigation2.ipynb) ------------------------
+# --- emission machinery ----------------------------------------------------------------------------
 _f19 = F19(Rv=3.1)
 _F19_CACHE = {3.1: _f19}
 def _f19_for(rv):
@@ -423,22 +423,33 @@ EMIS_GRATINGS = ("G230LB", "G230L", "G140L", "G230M", "G130M", "G160M", "G185M",
 ECHELLE_GRATINGS = ("E230M", "E140M", "E230H", "E140H")
 
 # Lya blue edge -8000 -> -10000, shared with Mg II (bostroem fig 5, cool dense shell radiates both). the
-# C III 1176 scale-check (emission_investigation3 A8/A9) found no distinct C III feature in -11000..-9000 for any
+# C III 1176 scale-check found no distinct C III feature in -11000..-9000 for any
 # science epoch; the wider edge adds real Lya blue-wing toe (spill 1.00-1.13) and de-inflates the window-perturbation
 # systematic (the -8000 edge sat on the steep toe, which had flagged the strong 2023ixf d183 line unreliable). red
 # edge stays +5000 (N V 1238/1242 walk in beyond that).
 _LYA_DEFAULT = (-10000, 5000)
 
 
-def _edges99(v, fc, wide, frac=0.99, win_px=5):
-    # bostroem table-5 method: smooth the cont-sub profile, integrate over a generous window, step inward from each
-    # side to the velocities enclosing `frac` of that flux. DIAGNOSTIC ONLY - A3 showed these edges are set by the
-    # outer manual window (the last 0.5%/side sits in noise), not stable; reported for comparison, not used for flux.
+def _edges99(v, fc, wide, contfit=None, frac=0.99, win_kms=1000.0, kfloor=3.0):
+    # bostroem table-5 method with resolution-matched continuum noise floor: Savitzky-Golay smooth the
+    # continuum-subtracted profile over a fixed velocity window `win_kms` (1000 km/s) and evaluate sigma_sm
+    # directly on the smoothed continuum flanks (`contfit`). flooring at kfloor*sigma_sm prevents wing noise
+    # from pinning the 99% edges at the window boundary while avoiding the low-S/N wing-clipping bias of an
+    # unsmoothed single-pixel sigma floor.
     m = (v > wide[0]) & (v < wide[1]) & np.isfinite(fc)
-    vv, ff = v[m], fc[m]
-    if len(ff) <= win_px:
+    vv, ff_raw = v[m], fc[m]
+    if len(ff_raw) <= 7:
         return None, None
-    ff = savgol_filter(ff, win_px, 2)
+    dv_med = float(np.median(np.abs(np.diff(vv)))) or 100.0
+    win_px = max(5, int(round(win_kms / dv_med)) | 1)
+    win_px = min(win_px, (len(ff_raw) // 2) * 2 - 1)
+    ff = savgol_filter(ff_raw, win_px, 2)
+    if contfit is not None and np.sum(contfit) > win_px:
+        fc_clean = np.where(np.isfinite(fc), fc, 0.0)
+        fc_sm = savgol_filter(fc_clean, win_px, 2)
+        sigma_sm = float(np.nanstd(fc_sm[contfit]))
+        if sigma_sm > 0:
+            ff = np.where(ff > kfloor * sigma_sm, ff, 0.0)
     dv = np.gradient(vv); tot = float(np.sum(ff * dv))
     if tot <= 0:
         return None, None
@@ -449,10 +460,10 @@ def _edges99(v, fc, wide, frac=0.99, win_px=5):
 
 
 def _diag_keys(bf, w, f, lam0, win, deg, z, wide):
-    # per-epoch window diagnostics, DIAGNOSTIC ONLY: the 99%-enclosed-flux edges (bostroem table 5 method)
-    # and the spill = F(default widened 3000 km/s each side) / F(default). spill is the cleaner one: ~1 means the
+    # per-epoch window diagnostics: the noise-floored 99%-enclosed-flux edges (CDS blue/red velocity, bostroem
+    # table 5 method) and the spill = F(default widened 3000 km/s each side) / F(default). spill ~1 means the
     # default window captures the line, >> 1 means real flux sits outside it.
-    vb, vr = _edges99(bf["v"], bf["fc"], wide)
+    vb, vr = _edges99(bf["v"], bf["fc"], wide, bf["contfit"])
     outer = (win[0] - 3000, win[1] + 3000)
     vc = (min(-16000, outer[0] - 3000), max(16000, outer[1] + 3000))
     Fo = bostroem_flux(w, f, lam0=lam0, vline=outer, vcont=vc, deg=deg, z=z)["F"]
@@ -826,7 +837,7 @@ def build_emission(sn):
             "lya_airglow": "geocoronal Lya airglow (observed 1215.67 A = v approx -cz in the SN frame) is removed at product-build time: for STIS low-resolution the sibling x1d BACKGROUND array localizes it (redshift-independent) and a local poly2 + alpha*background decomposition subtracts only the airglow while preserving the real SN line; COS/flat-background epochs fall back to a narrow velocity notch. the damped foreground ISM Lya absorption trough (0..+1000 km/s for 2023ixf, N(HI)~1e21) is NOT filled: `flux` is the Lya that reaches us after H I absorption, minus airglow.",
             "lya_window": "the Ly-a integration window is (-10000, +5000) km/s. The wider blue edge follows the same shell wing seen in Mg II and does not pick up a separate C III 1176 feature; the red edge stays at +5000 to avoid N V 1238/1242. Narrow host-ISM absorption can still carve structure into the broad line, so the direct-integral flux is measured as seen while the shape models remain approximate over those notches.",
             "lya_ismcorr": "F_ismcorr is a SECONDARY, model-dependent Lya flux: the INTRINSIC SN Lya before the foreground H I absorbed it, obtained by dividing the airglow-subtracted continuum-subtracted profile by the ISM transmission exp(-tau) from the measured N(HI) (b=25 km/s, host frame) where transmission > 0.3, bridging the opaque core. `flux` stays primary (what reaches us). F_ismcorr swings ~0.9-1.6x over logN(HI) +-0.3 because the damping wings multiply the whole blue peak, so F_ismcorr_err is the logN-propagated half-range and logN_HI_source records whether N(HI) is curated (ism_columns.csv) or the automated damped-Lya fit (lya_nhi_summary.csv). lya_core_halfwidth_kms is the bridged (T<=0.3) core half-width. present only when an N(HI) exists for the SN, and only for non-P-Cygni epochs (the bridge cuts the peak of a core-peaked profile).",
-            "window_diagnostics": "v_blue99/v_red99 are the velocities enclosing 99% of the smoothed continuum-subtracted flux, reported only as a comparison metric. spill_frac compares the default window to one widened by 3000 km/s on each side; values near 1 mean the default window already captures the line.",
+            "window_diagnostics": "v_blue99/v_red99 are the velocities enclosing 99% of the 1000 km/s boxcar-smoothed continuum-subtracted flux after flooring it at 3 sigma_res (evaluated on the smoothed continuum flanks), so the outer 1% neither lands in wing noise nor clips broad moderate-S/N wings. they trace the CDS blue/red edge and match Bostroem+2026 Table 5 and Fransson+2005 to within the quoted uncertainty where a clean broad line is present; they still read high when an unexcluded blue-wing contaminant is present (e.g. SN2023ixf beyond ~300 d). spill_frac compares the default window to one widened by 3000 km/s on each side; values near 1 mean the default window already captures the line.",
             "gratings": "measured on low/medium-resolution first-order gratings only (STIS G230L/G230LB/G140L/G230M/G230MB, COS G130M/G160M/G185M/G225M/G285M). Echelle modes (E230M/E140M/E230H/E140H) are excluded because narrow orders do not define a stable continuum over a +-10000 km/s window, and in cases like SN1998S they isolate narrow ISM absorption rather than the broad emission component.",
             "shell_model": "clean-emission epochs are fit with four models (gaussian, lorentzian, skew-normal, kwok off-center-hole shell), each on O(1)-normalized flux. models{} stores each fit's params, BIC, AICc, redchi2, and any `pegged` shape parameters. best_model is chosen from the unpegged fits, with simpler k=3 models preferred unless a higher-parameter model wins by dBIC>=6; if every model pegs, best_model=null and shape_note explains why. The flux itself is always the direct integral, so these models describe shape only.",
         },
@@ -834,6 +845,8 @@ def build_emission(sn):
     }
     dst = os.path.join(OUT, sn, f"{sn}_emission.json")
     os.makedirs(os.path.dirname(dst), exist_ok=True)
+    # also create the emission/ dir so json <-> dir correspondence is always 1:1
+    os.makedirs(os.path.join(OUT, sn, "emission"), exist_ok=True)
     with open(dst, "w") as fh:
         json.dump(prod, fh, indent=2)
     return prod, dst

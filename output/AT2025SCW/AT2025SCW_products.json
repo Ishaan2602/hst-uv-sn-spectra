@@ -1,8 +1,9 @@
 {
   "sn": "AT2025SCW",
-  "generated": "2026-09-28",
+  "generated": "2026-10-13",
   "available_threads": [
-    "emission"
+    "emission",
+    "naid_reddening"
   ],
   "products": {
     "reduced_spectra": {
@@ -35,8 +36,10 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": null,
-      "plots": []
+      "json": "AT2025SCW/AT2025SCW_naid_ebv.json",
+      "plots": [
+        "AT2025SCW/reddening/AT2025SCW_naid_ew.png"
+      ]
     },
     "manifest": {
       "combined": "AT2025SCW/AT2025SCW_manifest.json",

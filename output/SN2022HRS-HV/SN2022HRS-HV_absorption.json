@@ -1,0 +1,16 @@
+{
+  "sn": "SN2022HRS-HV",
+  "sn_type": "SN Ia",
+  "generated": "2026-10-13",
+  "provenance": {
+    "z": 0.0047,
+    "data_tier": "diagnostic_only",
+    "method": "per-epoch CoG/AOD products in absorption/ dir; see individual *_cog.csv or *_aod.csv",
+    "screen": "foreground ISM diagnostics available but adoption gate not met"
+  },
+  "absorption": {
+    "note": "per-epoch diagnostic products in absorption/ dir; no adopted column",
+    "columns": null,
+    "b_kms": null
+  }
+}
