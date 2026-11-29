@@ -77,3 +77,11 @@ pipeline_rerun*.log
 *.html
 
 SN2024ggi-HA-20240416_ap1.flm
+
+# web/ static data-release site is public and must ship despite the broad data/ and *.html rules above
+!web/data/
+!web/data/**
+!web/**/*.html
+
+# root redirect landing page for GitHub Pages (whole-repo serving)
+!/index.html

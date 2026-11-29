@@ -364,8 +364,13 @@ async function updatePlot() {
         else { up.push(f + e); lo.push(f - e); }
       }
       const U = sampleBy(up, dec), L = sampleBy(lo, dec);
-      traces.push({ x: X.concat([...X].reverse()), y: U.concat([...L].reverse()),
-        fill: 'toself', fillcolor: rgbA(color, 0.2), line: { width: 0 }, hoverinfo: 'skip', showlegend: false, connectgaps: false });
+      // Build one closed polygon per contiguous gap-free run (top edge out, bottom edge back),
+      // separated by nulls. A single concat(reverse) loop would be fragmented by the internal NaN
+      // gaps of merged spectra and fill:'toself' would then close each fragment with a straight
+      // chord, drawing a spurious triangle across the gap instead of a thin band on the line.
+      const { bx, by } = bandPolys(X, U, L);
+      if (bx.length) traces.push({ x: bx, y: by,
+        fill: 'toself', fillcolor: rgbA(color, 0.2), line: { width: 0 }, hoverinfo: 'skip', showlegend: false });
     }
     traces.push({ x: X, y: F, mode: 'lines', name: s.e.label,
       line: { width: 1, color }, connectgaps: false,
@@ -418,6 +423,28 @@ function decimateIdx(y, maxPts) {
   return idx;
 }
 const sampleBy = (arr, idx) => idx ? idx.map(o => o.nul ? null : arr[o.i]) : arr;
+
+// Build filled-band polygons from aligned wavelength / upper / lower arrays (any of which may carry
+// nulls at gaps or decimation breaks). Each maximal run of pixels where all three are finite becomes
+// one closed polygon: the upper edge forward then the lower edge back. Runs are separated by a null
+// so fill:'toself' closes each run on itself and never bridges a gap.
+function bandPolys(X, U, L) {
+  const bx = [], by = [];
+  const flush = (a, b) => {
+    if (a > b) return;
+    for (let j = a; j <= b; j++) { bx.push(X[j]); by.push(U[j]); }
+    for (let j = b; j >= a; j--) { bx.push(X[j]); by.push(L[j]); }
+    bx.push(null); by.push(null);
+  };
+  let a = -1;
+  for (let j = 0; j < X.length; j++) {
+    const ok = X[j] != null && U[j] != null && L[j] != null;
+    if (ok && a < 0) a = j;
+    else if (!ok && a >= 0) { flush(a, j - 1); a = -1; }
+  }
+  if (a >= 0) flush(a, X.length - 1);
+  return { bx, by };
+}
 
 const VIRIDIS = ['#440154', '#414487', '#2a788e', '#22a884', '#7ad151', '#fde725'];
 function viridis(t) {
