@@ -124,7 +124,7 @@ function applyFilters() {
   const fcsm = $('#f-csm').checked, fdata = $('#f-data').checked;
 
   let rows = STATE.all.filter(s => {
-    if (q && !norm(s.name).includes(q) && !norm(s.display).includes(q)) return false;
+    if (q && !norm(s.name).includes(q) && !norm(s.display).includes(q) && !norm(s.alias).includes(q)) return false;
     if (ftype && s.type !== ftype) return false;
     if (finstr && !s.instruments.includes(finstr)) return false;
     if (fgrat && !s.gratings.includes(fgrat)) return false;

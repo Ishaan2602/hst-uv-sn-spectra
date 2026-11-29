@@ -70,7 +70,7 @@ def main():
         dname = out_dirs.get(key)
         rec = {
             "name": dname or row.get("name") or key,
-            "display": (row.get("canonical") or row.get("tns_name") or dname or key).strip(),
+            "display": (row.get("tns_name") or row.get("canonical") or dname or key).strip(),
             "type": clean_type(row.get("tns_type"), row.get("classification")),
             "ra": fnum(row.get("ra")),
             "dec": fnum(row.get("dec")),
@@ -87,6 +87,10 @@ def main():
             "threads": [], "n_epochs": 0, "has_data": False, "csm_detected": False,
             "has_raw": False,
         }
+        # keep the host-galaxy / archive designation searchable when the SN name is the headline
+        canon = (row.get("canonical") or "").strip()
+        if canon and canon != rec["display"]:
+            rec["alias"] = canon
 
         if dname:
             pj = os.path.join(OUT, dname, f"{dname}_products.json")
@@ -118,7 +122,6 @@ def main():
             rec["mg2_peak_e15"] = fnum(em.get("mg2_peak_e15"))
 
         sne.append(rec)
-
     payload = {
         "generated": datetime.date.today().isoformat(),
         "n_sn": len(sne),
