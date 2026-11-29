@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HST UV Supernova Spectra</title>
+<meta name="description" content="Uniformly re-reduced UV spectra of supernovae observed by HST (STIS and COS): searchable catalog, data products, and in-browser spectrum viewer.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/plotly-basic-2.35.2.min.js"></script>
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <h1>HST UV Supernova Spectra</h1>
+    <p class="tagline">A uniformly re-reduced archive of ultraviolet supernova spectra from the Hubble Space Telescope (STIS and COS). Browse the catalogue, view and download calibrated spectra across every epoch, and explore the derived products: circumstellar emission, interstellar absorption columns, and host-galaxy reddening.</p>
+    <nav class="head-links">
+      <a href="walkthrough.html">Pipeline walkthrough</a>
+      <a id="link-repo" href="#"><svg class="gh-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>Source repository</a>
+      <a id="link-readme" href="#">README</a>
+      <a href="#format">Data format</a>
+    </nav>
+    <div id="stats" class="stats"></div>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filters">
+    <div class="ctrl-row">
+      <input id="search" class="search" type="search" placeholder="Search name (e.g. 2023ixf, SN2010JL)" autocomplete="off">
+      <span id="result-count" class="result-count"></span>
+      <button id="reset" class="btn-reset" type="button">Reset</button>
+    </div>
+    <div class="ctrl-row filters">
+      <label>Type <select id="f-type"><option value="">All</option></select></label>
+      <label>Instrument <select id="f-instr"><option value="">All</option></select></label>
+      <label>Grating <select id="f-grating"><option value="">All</option></select></label>
+      <label>Product <select id="f-thread"><option value="">All</option></select></label>
+      <label class="zrange">z
+        <input id="f-zmin" type="number" step="0.001" min="0" placeholder="min" inputmode="decimal">
+        <span>&ndash;</span>
+        <input id="f-zmax" type="number" step="0.001" min="0" placeholder="max" inputmode="decimal">
+      </label>
+      <label class="chk"><input id="f-csm" type="checkbox"> CSM detected</label>
+      <label class="chk"><input id="f-data" type="checkbox"> Has data</label>
+    </div>
+  </section>
+
+  <section class="tablewrap">
+    <table id="sn-table">
+      <thead>
+        <tr>
+          <th data-sort="display" class="sortable">Name</th>
+          <th data-sort="type" class="sortable">Type</th>
+          <th data-sort="z" class="sortable num">z</th>
+          <th data-sort="instruments">Instr.</th>
+          <th data-sort="gratings">Gratings</th>
+          <th data-sort="n_epochs" class="sortable num">Epochs</th>
+          <th data-sort="n_spec" class="sortable num">Exp.</th>
+          <th>Products</th>
+        </tr>
+      </thead>
+      <tbody id="sn-tbody"></tbody>
+    </table>
+    <p id="empty" class="empty hidden">No supernovae match the current filters.</p>
+  </section>
+
+  <section id="format" class="format-note">
+    <h2>Data format</h2>
+    <ul>
+      <li><b>Epoch spectra</b> (<code>*_native.txt</code>, <code>*_resel.txt</code>): 3-column ASCII &mdash; observer-frame vacuum wavelength (&#8491;), flux, and 1&sigma; error (erg s<sup>&minus;1</sup> cm<sup>&minus;2</sup> &#8491;<sup>&minus;1</sup>, not dereddened). <code>native</code> keeps instrument pixel sampling; <code>resel</code> is resolution-element binned. Masked airglow/detector gaps carry explicit NaN rows.</li>
+      <li><b>Science products</b> (per SN JSON): emission (Mg II 2796 + Ly&alpha; 1216, CSM gate, CDS velocity), ISM absorption columns, FUV apparent optical depth, damped Ly&alpha; N(H&nbsp;I), and optical Na&nbsp;I&nbsp;D reddening.</li>
+      <li><b>Raw per-detector reduction</b> (FITS, under each SN): the per-exposure STIS/COS calibration tree, for users who want to start from the instrument products.</li>
+    </ul>
+  </section>
+</main>
+
+<div id="detail" class="detail-overlay hidden" role="dialog" aria-modal="true" aria-label="Supernova detail">
+  <div class="detail-card">
+    <button id="detail-close" class="detail-close" type="button" aria-label="Close">&times;</button>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <p>Ishaan Gurazada, Wynn Jacobson-Galan, Mansi Kasliwal. BSD 3-Clause license. Unofficial data release; products are updated as the survey expands.</p>
+  <p id="generated" class="muted"></p>
+</footer>
+</body>
+</html>

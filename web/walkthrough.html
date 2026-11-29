@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-source pipeline walkthrough | HST UV Supernova Spectra</title>
+<meta name="description" content="A single-source walkthrough of the HST UV supernova pipeline, following SN 2023ixf from a raw exposure through reduction, foreground gas, and circumstellar emission to a pre-explosion mass-loss rate.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/plotly-basic-2.35.2.min.js"></script>
+<script defer src="config.js"></script>
+<script defer src="walkthrough.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <h1>Single-source pipeline walkthrough</h1>
+    <p class="tagline">The pipeline followed on a single source. We take one well-observed supernova, SN 2023ixf, and trace it from a raw Hubble exposure to a measurement of its progenitor's pre-explosion mass-loss rate. Each stage provides the input for the next.</p>
+    <nav class="head-links">
+      <a href="index.html">Spectra catalogue</a>
+      <a id="link-repo" href="#"><svg class="gh-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>Source repository</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wt-intro">
+  <p>SN 2023ixf was discovered in May 2023 in the nearby spiral galaxy M101, the closest core-collapse supernova in a decade. Hubble observed it 22 times in the ultraviolet, from three days after explosion to beyond day 1000. That cadence constrains the material the progenitor shed in the centuries before core collapse. The stages below use SN 2023ixf throughout; each interactive demo uses synthetic data to isolate one effect.</p>
+</div>
+
+<nav class="wt-toc" aria-label="Walk stages">
+  <div class="wt-toc-inner">
+    <a href="#stage-1" data-step="stage-1">1 &middot; Target properties</a>
+    <a href="#stage-2" data-step="stage-2">2 &middot; Raw frame to spectrum</a>
+    <a href="#stage-3" data-step="stage-3">3 &middot; Foreground gas</a>
+    <a href="#stage-4" data-step="stage-4">4 &middot; Circumstellar emission</a>
+    <a href="#stage-5" data-step="stage-5">5 &middot; Mass-loss rate</a>
+    <a href="#archive" data-step="archive">In context</a>
+  </div>
+</nav>
+
+<main class="wt-main">
+
+  <section id="stage-1" class="wt-module">
+    <h2>Stage 1. Target properties: position, distance, and reddening</h2>
+    <p class="wt-lead">Four quantities, fixed before any spectrum is extracted, determine how every later measurement is interpreted. They set the rest frame, the extinction correction, and the conversion from observed flux to luminosity.</p>
+    <ul class="wt-kv">
+      <li>Type <b>II</b>, in M101 (NGC 5457)</li>
+      <li>Redshift <b>z = 0.00087</b></li>
+      <li>Galactic <b>E(B&minus;V) = 0.0077</b> (SF11)</li>
+      <li>Host <b>E(B&minus;V) = 0.031</b>, R<sub>V</sub> = 3.1</li>
+      <li>Distance <b>6.90 &plusmn; 0.10 Mpc</b> (Cepheid)</li>
+    </ul>
+    <ul class="wt-points">
+      <li><b>Redshift</b> shifts the whole spectrum redward by the host's recession; dividing wavelengths by (1 + z) puts the supernova back in its own rest frame.</li>
+      <li><b>Galactic reddening</b> is taken on the Schlafly &amp; Finkbeiner (2011) scale, <span class="wt-f">E(B&minus;V)<sub>SF11</sub> = 0.86 &times; E(B&minus;V)<sub>SFD98</sub></span>, which drops a roughly 14% overestimate baked into the older dust maps.</li>
+      <li><b>Host reddening</b> is curated per object from the literature rather than guessed, with the adopted <span class="wt-f">R<sub>V</sub></span> recorded next to it.</li>
+      <li><b>Distance</b> uses the most precise estimate available. For SN 2023ixf that is the Cepheid distance to M101, 6.90 Mpc, so the luminosities are anchored directly rather than inferred from redshift.</li>
+    </ul>
+    <p class="wt-example"><b>For SN 2023ixf.</b> The source is nearby and lightly reddened, so the extinction correction is small (about 1.2&times; at 2800 A) and the Cepheid distance is well constrained. These four values are carried through every stage below.</p>
+  </section>
+
+  <section id="stage-2" class="wt-module">
+    <h2>Stage 2. From a raw 2D frame to a 1D spectrum</h2>
+    <p class="wt-lead">Each UV epoch comprises several raw STIS or COS exposures. For a supernova located in a bright, extended host, the archive default extraction can misplace the spectral trace and the background region, so every exposure is re-extracted with both set explicitly, then coadded.</p>
+    <ul class="wt-points">
+      <li><b>Trace placement.</b> The extraction row is anchored near where the target should land, <span class="wt-f">CRPIX2 + POSTARG2 / platescale</span>, so along-slit dither offsets of up to about 130 px are followed instead of lost to blank sky or detector glow. Geocoronal Lyman-alpha and O I 1304 columns are masked while the trace is found on MAMA frames.</li>
+      <li><b>Per-detector steps.</b> STIS CCD exposures get cosmic-ray rejection before extraction; MAMA frames are photon-counting and extracted directly; the G750L grating is defringed with the contemporaneous flat from the same visit.</li>
+      <li><b>Data quality.</b> Pixels flagged bad reference, large blemish, or hot are dropped (DQ bits 512, 256, 4). The high-dark-rate bit 16 is kept, because that is real signal, not a defect.</li>
+      <li><b>Coadding.</b> Low-count UV frames are combined by exposure time, not by inverse variance, which would bias the result downward (the demo shows why). Aborted visits shorter than 5 s are dropped first.</li>
+      <li><b>Gratings merged.</b> The per-grating spectra from one visit (near-UV, optical, and the far-UV where present) are stitched onto one wavelength grid, giving a continuous spectrum per epoch.</li>
+    </ul>
+
+    <div class="wt-widget" id="widget-reduction">
+      <div class="wt-widget-head">
+        <h3>Why low-count UV frames are coadded by exposure time</h3>
+        <p>On faint UV exposures of a few counts per pixel, the Poisson error scales as the square root of the counts. A pixel that fluctuates <i>down</i> reports a smaller error, so inverse-variance weighting assigns it more weight than an equal upward fluctuation, biasing the coadd below the true level. Weighting by exposure time removes this bias. Vary the sliders: the red curve falls below the dotted true level while the green curve remains on it.</p>
+      </div>
+      <div class="wt-widget-grid">
+        <div class="wt-controls">
+          <label class="wt-slider">
+            <span class="wt-slabel">Mean counts per exposure <output id="val-red-counts">2.3</output> cts/px</span>
+            <input type="range" id="sl-red-counts" min="0.8" max="25" step="0.5" value="2.3">
+          </label>
+          <label class="wt-slider">
+            <span class="wt-slabel">Sub-exposures combined <output id="val-red-nexp">6</output></span>
+            <input type="range" id="sl-red-nexp" min="2" max="16" step="1" value="6">
+          </label>
+          <label class="wt-check"><input type="checkbox" id="chk-red-fail" checked> Inject an aborted 1.2 s visit and apply the 5 s gate</label>
+          <div class="wt-stats">
+            <div class="wt-stat"><span class="wt-stat-k">True continuum</span><span class="wt-stat-v">1.000</span></div>
+            <div class="wt-stat good"><span class="wt-stat-k">exptime_combine</span><span class="wt-stat-v" id="stat-red-et">1.000</span><span class="wt-stat-s" id="stat-red-etbias">bias 0.0%</span></div>
+            <div class="wt-stat bad"><span class="wt-stat-k">1/err&sup2; combine</span><span class="wt-stat-v" id="stat-red-ivar">0.712</span><span class="wt-stat-s" id="stat-red-ivarbias">downward bias</span></div>
+          </div>
+        </div>
+        <div class="wt-plots">
+          <div id="plot-red-poisson" class="wt-plot"></div>
+          <div id="plot-red-cos" class="wt-plot"></div>
+        </div>
+      </div>
+      <p class="wt-note">Illustrative synthetic data, not a measured spectrum. The lower panel shows COS sampling: six native pixels span one resolution element, so binning to that scale raises the per-bin signal-to-noise at fixed resolving power.</p>
+    </div>
+
+    <p class="wt-example"><b>For SN 2023ixf.</b> Each early epoch merges a near-UV, an optical, and a defringed red grating into one spectrum. The early UV continuum is bright and smooth, providing the continuum against which the next stage measures foreground absorption.</p>
+  </section>
+
+  <section id="stage-3" class="wt-module">
+    <h2>Stage 3. Foreground gas from an early epoch</h2>
+    <p class="wt-lead">The early, bright, smooth UV continuum backlights the gas in the Milky Way and in M101. The absorption imprinted on those first epochs measures the neutral hydrogen column, the metal columns, and the fraction of metals depleted onto dust, before the supernova's own emission becomes significant.</p>
+    <ul class="wt-points">
+      <li><b>Damped Lyman-alpha.</b> The broad H I absorption is fit with two screens, a Galactic one at z = 0 and a host one at the supernova redshift, with geocoronal airglow and the N V doublet masked. That yields the neutral hydrogen column N(H I) along the sightline.</li>
+      <li><b>Curve of growth.</b> The near-UV metal lines (a multi-line Fe II anchor spanning two decades in oscillator strength, with saturated lines held as lower bounds) pin the columns and the Doppler width at once. Dividing by N(H I) gives abundances; comparing depleted Fe to undepleted Zn measures dust lockup.</li>
+      <li><b>Other sightline probes.</b> Where a spectrum resolves them, two independent checks are added: apparent optical depth on resolved COS far-UV lines, and the optical Na I D doublet on spectra above about R = 2500.</li>
+    </ul>
+    <div class="wt-widget" id="widget-lya">
+      <div class="wt-widget-head">
+        <h3>Two-screen damped Lyman-alpha</h3>
+        <p>Two foreground H I screens, a Galactic one at zero velocity and a host one at the supernova velocity, produce a damped trough in the intrinsic Lyman-alpha. Dividing the observed flux by the transmission diverges where the core is opaque, so the pipeline instead interpolates across the opaque core between the clean shoulders, keeping the corrected flux a lower bound on the true emission. Raise the column to widen the trough.</p>
+      </div>
+      <div class="wt-widget-grid">
+        <div class="wt-controls">
+          <label class="wt-slider"><span class="wt-slabel">Host log N(H I) <output id="val-lya-nhi">20.8</output></span><input type="range" id="sl-lya-nhi" min="19.2" max="21.5" step="0.1" value="20.8"></label>
+          <label class="wt-slider"><span class="wt-slabel">Host velocity <output id="val-lya-z">260</output> km/s</span><input type="range" id="sl-lya-z" min="150" max="3200" step="50" value="260"></label>
+          <label class="wt-slider"><span class="wt-slabel">P-Cygni absorption depth <output id="val-lya-pcyg">0.0</output></span><input type="range" id="sl-lya-pcyg" min="0" max="1.2" step="0.1" value="0"></label>
+          <div class="wt-stats">
+            <div class="wt-stat"><span class="wt-stat-k">F_obs / F_intrinsic</span><span class="wt-stat-v" id="stat-lya-obs">1.00</span></div>
+            <div class="wt-stat good"><span class="wt-stat-k">F_ismcorr / F_intrinsic</span><span class="wt-stat-v" id="stat-lya-corr">1.00</span></div>
+            <div class="wt-stat" id="stat-lya-gatecard"><span class="wt-stat-k">csm_candidate</span><span class="wt-stat-v" id="stat-lya-gate">True</span><span class="wt-stat-s" id="stat-lya-pcygflag">pcygni: false</span></div>
+          </div>
+        </div>
+        <div class="wt-plots"><div id="plot-lya" class="wt-plot wt-plot-tall"></div></div>
+      </div>
+      <p class="wt-note">Illustrative synthetic data, not a measured spectrum.</p>
+    </div>
+
+    <div class="wt-widget" id="widget-cog">
+      <div class="wt-widget-head">
+        <h3>Near-UV interstellar curve of growth</h3>
+        <p>A line's equivalent width grows with column density until the line saturates. A multi-line Fe II anchor that spans two decades in oscillator strength constrains the column and the Doppler width together: the weak lines remain on the linear branch while the strong Mg II doublet saturates early and sets only a lower bound. Vary the column and the Doppler width to move the points along the curve.</p>
+      </div>
+      <div class="wt-widget-grid">
+        <div class="wt-controls">
+          <label class="wt-slider"><span class="wt-slabel">Column log N <output id="val-mod-logn">15.0</output></span><input type="range" id="sl-mod-logn" min="12.5" max="16.5" step="0.1" value="15.0"></label>
+          <label class="wt-slider"><span class="wt-slabel">Doppler width b <output id="val-mod-b">45</output> km/s</span><input type="range" id="sl-mod-b" min="8" max="75" step="1" value="45"></label>
+          <div class="wt-stats">
+            <div class="wt-stat good" id="stat-cog-fecard"><span class="wt-stat-k">Fe II 2249 &tau;&#8320;</span><span class="wt-stat-v" id="stat-mod-taufe">0.0</span><span class="wt-stat-s" id="stat-mod-festate">unsaturated</span></div>
+            <div class="wt-stat" id="stat-cog-mgcard"><span class="wt-stat-k">Mg II 2796 &tau;&#8320;</span><span class="wt-stat-v" id="stat-mod-taumg">0.0</span><span class="wt-stat-s" id="stat-mod-mgstate"></span></div>
+          </div>
+        </div>
+        <div class="wt-plots"><div id="plot-cog" class="wt-plot wt-plot-tall"></div></div>
+      </div>
+      <p class="wt-note">Illustrative synthetic data, not a measured spectrum.</p>
+    </div>
+    <p class="wt-example"><b>For SN 2023ixf.</b> The two-screen fit gives log N(H I) = 20.83 &plusmn; 0.15 along the sightline. The Fe II curve of growth (Doppler width b = 65 km/s) gives a near-solar gas metallicity from undepleted zinc, [Zn/H] = &minus;0.07, while iron sits about a decade lower, [Fe/H] = &minus;1.12, indicating that about 90% of the iron is depleted onto dust grains.</p>
+  </section>
+
+  <section id="stage-4" class="wt-module">
+    <h2>Stage 4. Circumstellar emission and shell velocity</h2>
+    <p class="wt-lead">With the foreground constrained, the supernova's circumstellar emission can be measured. When the shock interacts with dense material shed before the explosion, it produces broad UV emission lines, chiefly Mg II 2796 and Lyman-alpha 1216. Their flux and width encode the mass and velocity of the swept-up shell.</p>
+    <ul class="wt-points">
+      <li><b>Deredden and shift.</b> Each epoch is corrected for Galactic then host dust with the Fitzpatrick (1999) law and shifted to the rest frame before anything is measured.</li>
+      <li><b>Line flux.</b> Mg II and Lyman-alpha are continuum-subtracted integrals, referenced to the vacuum rest wavelength 2796.352 for Mg II so the bluest approaching gas sits at the true expansion speed.</li>
+      <li><b>Origin gate.</b> A classification step separates genuine circumstellar interaction from ordinary photospheric emission, so a hot early plateau is not mistaken for a shell.</li>
+      <li><b>Shell velocity.</b> The cold dense shell speed is read from the steep blue wall of the line (its tangent footpoint), with a noise-gated outer-wing estimate as a low signal-to-noise fallback. A flag marks profiles broadened by electron scattering.</li>
+    </ul>
+
+    <div class="wt-widget" id="widget-velocity">
+      <div class="wt-widget-head">
+        <h3>Blue wall versus outer wing</h3>
+        <p>Two estimators measure the shell velocity. v_blue_wall extrapolates the steep blue edge to the point where its tangent reaches zero; v_blue99 integrates inward from a noise-gated outer shelf. Select an archetype and lower the signal-to-noise: above a threshold the pipeline adopts the steep wall, and below it, the integral. A disagreement larger than 1500 km/s flags electron-scattering wings.</p>
+      </div>
+      <div class="wt-btns" id="vel-preset-btns">
+        <button type="button" class="wt-btn active" data-preset="23ixf619">2023ixf d619 (boxy)</button>
+        <button type="button" class="wt-btn" data-preset="ggi41">2024ggi d41 (toe)</button>
+        <button type="button" class="wt-btn" data-preset="98s488">1998S d488 (Fe II shelf)</button>
+        <button type="button" class="wt-btn" data-preset="10jl107">2010jl d107 (e-scat)</button>
+      </div>
+      <div class="wt-widget-grid">
+        <div class="wt-controls">
+          <label class="wt-slider"><span class="wt-slabel">Peak S/N <output id="val-vel-snr">24</output></span><input type="range" id="sl-vel-snr" min="5" max="70" step="1" value="24"></label>
+          <label class="wt-slider"><span class="wt-slabel">Fe II shelf amplitude <output id="val-vel-shelf">0.06</output></span><input type="range" id="sl-vel-shelf" min="0" max="0.35" step="0.02" value="0.06"></label>
+          <label class="wt-check"><input type="checkbox" id="chk-vel-ism" checked> Mask the narrow Mg II ISM doublets</label>
+          <div class="wt-stats">
+            <div class="wt-stat"><span class="wt-stat-k">True V_CDS</span><span class="wt-stat-v" id="stat-vel-true">&minus;6960 km/s</span><span class="wt-stat-s" id="stat-vel-note"></span></div>
+            <div class="wt-stat"><span class="wt-stat-k">v_blue_wall</span><span class="wt-stat-v" id="stat-vel-wall">&mdash;</span><span class="wt-stat-s" id="stat-vel-wallmc"></span></div>
+            <div class="wt-stat"><span class="wt-stat-k">v_blue99</span><span class="wt-stat-v" id="stat-vel-99">&mdash;</span><span class="wt-stat-s" id="stat-vel-99mc"></span></div>
+            <div class="wt-stat good"><span class="wt-stat-k">pipeline primary</span><span class="wt-stat-v" id="stat-vel-escat">&mdash;</span><span class="wt-stat-s" id="stat-vel-ratio"></span></div>
+          </div>
+        </div>
+        <div class="wt-plots">
+          <div id="plot-velocity-main" class="wt-plot wt-plot-tall"></div>
+          <div id="plot-velocity-mc" class="wt-plot"></div>
+        </div>
+      </div>
+      <p class="wt-note">Illustrative synthetic data, not a measured spectrum. The lower panel is a Monte Carlo over signal-to-noise: the wall estimate is precise at high S/N, and the integral is adopted once noise degrades the wall.</p>
+    </div>
+
+    <details class="wt-collapse">
+      <summary>Measurement details: per-pixel noise and smoothing</summary>
+      <div class="wt-collapse-body">
+        <p>Two routines run before the velocity is read: a per-pixel noise estimate that determines whether a feature is significant, and a smoothing filter that reduces noise while preserving the peak. Expand to see how each works; neither changes the results above.</p>
+
+        <div class="wt-widget" id="widget-dersnr">
+          <div class="wt-widget-head">
+            <h3>Measuring the per-pixel noise (DER_SNR)</h3>
+            <p>Distinguishing a real feature from noise requires the local scatter. The DER_SNR estimator takes a three-point second difference, 2 f(i) &minus; f(i&minus;2) &minus; f(i+2), which cancels smooth curvature, then takes the median, which is insensitive to occasional cosmic-ray spikes. An estimate from the plain scatter of a continuum window is biased by both. Add curvature and spikes to see the continuum-scatter value rise while DER_SNR stays near the true noise.</p>
+          </div>
+          <div class="wt-widget-grid">
+            <div class="wt-controls">
+              <label class="wt-slider"><span class="wt-slabel">True noise &sigma; <output id="val-der-noise">0.18</output></span><input type="range" id="sl-der-noise" min="0.04" max="0.60" step="0.02" value="0.18"></label>
+              <label class="wt-slider"><span class="wt-slabel">Continuum curvature <output id="val-der-curv">0.75</output></span><input type="range" id="sl-der-curv" min="0" max="1.60" step="0.05" value="0.75"></label>
+              <label class="wt-slider"><span class="wt-slabel">Cosmic-ray spikes <output id="val-der-spikes">4</output></span><input type="range" id="sl-der-spikes" min="0" max="12" step="1" value="4"></label>
+              <label class="wt-slider"><span class="wt-slabel">Stencil pixel <output id="val-der-idx">px 36</output></span><input type="range" id="sl-der-idx" min="4" max="175" step="1" value="36"></label>
+              <button type="button" class="wt-btn" id="btn-der-play">Animate stencil</button>
+              <div class="wt-stats">
+                <div class="wt-stat"><span class="wt-stat-k">True &sigma;</span><span class="wt-stat-v" id="stat-der-true">0.180</span></div>
+                <div class="wt-stat good"><span class="wt-stat-k">DER_SNR &sigma;</span><span class="wt-stat-v" id="stat-der-est">0.000</span><span class="wt-stat-s" id="stat-der-bias"></span></div>
+                <div class="wt-stat bad"><span class="wt-stat-k">continuum-scatter &sigma;</span><span class="wt-stat-v" id="stat-der-old">0.000</span><span class="wt-stat-s" id="stat-der-infl"></span></div>
+              </div>
+            </div>
+            <div class="wt-plots">
+              <div id="plot-dersnr-main" class="wt-plot wt-plot-tall"></div>
+              <div id="plot-dersnr-stencil" class="wt-plot"></div>
+            </div>
+          </div>
+          <p class="wt-note">Illustrative synthetic data, not a measured spectrum.</p>
+        </div>
+
+        <div class="wt-widget" id="widget-savgol">
+          <div class="wt-widget-head">
+            <h3>Smoothing in velocity units (Savitzky-Golay)</h3>
+            <p>Before the velocity is read, the profile is smoothed with a Savitzky-Golay filter: a local polynomial fit that preserves peak amplitude better than a boxcar mean. The window is defined in velocity (about 800 km/s), so it adapts to each grating's dispersion. Switch gratings: the window width in pixels changes while its velocity width is held fixed. Set the degree to 0 to recover the boxcar, which lowers the peak.</p>
+          </div>
+          <div class="wt-btns" id="sg-grating-btns">
+            <button type="button" class="wt-btn active" data-dv="166">STIS G230L (166 km/s)</button>
+            <button type="button" class="wt-btn" data-dv="148">STIS G230LB (148 km/s)</button>
+            <button type="button" class="wt-btn" data-dv="19">COS G140L (19 km/s)</button>
+            <button type="button" class="wt-btn" data-dv="2.5">COS G130M (2.5 km/s)</button>
+          </div>
+          <div class="wt-widget-grid">
+            <div class="wt-controls">
+              <label class="wt-slider"><span class="wt-slabel">Window <output id="val-sg-vkms">800 km/s</output></span><input type="range" id="sl-sg-vkms" min="300" max="2400" step="100" value="800"></label>
+              <label class="wt-slider"><span class="wt-slabel">Polynomial <output id="val-sg-deg">deg = 2</output></span><input type="range" id="sl-sg-deg" min="0" max="4" step="2" value="2"></label>
+              <label class="wt-slider"><span class="wt-slabel">Window centre <output id="val-sg-center">-6800 km/s</output></span><input type="range" id="sl-sg-center" min="-11000" max="6000" step="200" value="-6800"></label>
+              <div class="wt-stats">
+                <div class="wt-stat"><span class="wt-stat-k">window width</span><span class="wt-stat-v" id="stat-sg-wpx">0 px</span><span class="wt-stat-s" id="stat-sg-actualv"></span></div>
+                <div class="wt-stat"><span class="wt-stat-k">5-px span</span><span class="wt-stat-v" id="stat-sg-5pxv">0 km/s</span><span class="wt-stat-s" id="stat-sg-nfac"></span></div>
+                <div class="wt-stat good"><span class="wt-stat-k">SG peak kept</span><span class="wt-stat-v" id="stat-sg-peak">0%</span><span class="wt-stat-s" id="stat-sg-boxpeak"></span></div>
+              </div>
+            </div>
+            <div class="wt-plots"><div id="plot-savgol-main" class="wt-plot wt-plot-tall"></div></div>
+          </div>
+          <p class="wt-note">Illustrative synthetic data, not a measured spectrum.</p>
+        </div>
+      </div>
+    </details>
+
+    <p class="wt-example"><b>For SN 2023ixf.</b> Mg II emission is detected at every epoch and declines from 426 to 55 (in 10<sup>&minus;15</sup> erg cm<sup>&minus;2</sup> s<sup>&minus;1</sup>) between day 66 and day 1094, while the blue wall decelerates monotonically from &minus;8305 to &minus;6281 km/s. Lyman-alpha follows the same trend, consistent with a shell decelerating as it sweeps up circumstellar material.</p>
+  </section>
+
+  <section id="stage-5" class="wt-module">
+    <h2>Stage 5. From measurements to a mass-loss rate</h2>
+    <p class="wt-lead">The measured line fluxes and velocities are compared against published radiative-transfer models to recover the physical quantities of interest: the pre-explosion mass-loss rate and the present-day swept shell mass.</p>
+    <ul class="wt-points">
+      <li><b>Model grids.</b> Three CMFGEN grids cover the time baseline (early, intermediate, and a fine late-time grid), each integrated over a velocity window matched to the shell.</li>
+      <li><b>What each line constrains.</b> Mg II is only weakly sensitive to shell mass, so it serves as a calorimeter for the shock power. The Lyman-alpha to Mg II ratio separates a light shell from a heavy one, because a heavy shell traps Lyman-alpha.</li>
+      <li><b>Mass-loss rate.</b> Matching the shock power epoch by epoch gives a history of the reverse-shock mass-loss rate, which scales as the inverse cube of the shell velocity.</li>
+      <li><b>Cross-check.</b> A present-day momentum balance converts the swept shell mass into an independent mass-loss estimate that should agree with the model value.</li>
+    </ul>
+    <div class="wt-widget" id="widget-modeling">
+      <div class="wt-widget-head">
+        <h3>Shell mass, efficiency, and mass-loss rate</h3>
+        <p>The late-time CMFGEN grid gives the fraction of shock power that emerges as Mg II as a function of swept shell mass (the efficiency, left axis); a heavier shell radiates a smaller fraction. Dividing the observed Mg II luminosity by that efficiency gives the shock power, and the reverse-shock mass-loss rate follows (right axis), scaling as the inverse cube of the shell velocity. Vary the shell mass and the velocity.</p>
+      </div>
+      <div class="wt-widget-grid">
+        <div class="wt-controls">
+          <label class="wt-slider"><span class="wt-slabel">Swept shell mass M_CDS <output id="val-mod-mcds">0.2</output> M_sun</span><input type="range" id="sl-mod-mcds" min="0.1" max="2.0" step="0.1" value="0.2"></label>
+          <label class="wt-slider"><span class="wt-slabel">Shell velocity V_CDS <output id="val-mod-vcds">7000</output> km/s</span><input type="range" id="sl-mod-vcds" min="3000" max="10500" step="100" value="7000"></label>
+          <div class="wt-stats">
+            <div class="wt-stat"><span class="wt-stat-k">Mg II efficiency</span><span class="wt-stat-v" id="stat-mod-eff">0%</span></div>
+            <div class="wt-stat good"><span class="wt-stat-k">Mdot_rev</span><span class="wt-stat-v" id="stat-mod-mdot" style="font-size:15px">0</span></div>
+            <div class="wt-stat"><span class="wt-stat-k">snowplow</span><span class="wt-stat-v" id="stat-mod-snow" style="font-size:15px">0</span></div>
+          </div>
+        </div>
+        <div class="wt-plots"><div id="plot-modeling-csm" class="wt-plot wt-plot-tall"></div></div>
+      </div>
+      <p class="wt-note">Illustrative synthetic data, not a measured spectrum.</p>
+    </div>
+    <p class="wt-example"><b>For SN 2023ixf.</b> Both methods indicate a light shell, roughly 0.1 to 0.2 solar masses: the Lyman-alpha to Mg II ratio is 2.6 to 4.6, and the momentum balance gives 0.04 to 0.14 solar masses. The implied wind is smooth, declining from about 1&times;10<sup>&minus;4</sup> solar masses per year at day 66 to a few times 10<sup>&minus;5</sup> across day 214 to day 1094. This traces the progenitor's mass loss over its final centuries, derived from the ultraviolet spectra.</p>
+  </section>
+
+  <section id="archive" class="wt-module">
+    <h2>SN 2023ixf in context</h2>
+    <p class="wt-lead">The same pipeline is applied to every supernova in the release, which makes the sample internally comparable. Within it, SN 2023ixf is an ordinary Type II with a light shell and a modest inferred mass-loss rate.</p>
+    <ul class="wt-points">
+      <li>Strongly interacting Type IIn supernovae have inferred mass-loss rates tens of times higher than ordinary Type II events such as SN 2023ixf.</li>
+      <li>No normal Type Ia supernova is detected in UV circumstellar emission anywhere in the archive; the only Ia detection is a known circumstellar-interacting SN Ia-CSM.</li>
+    </ul>
+    <p class="wt-example">Every reduced spectrum, measurement, and figure is available in the <a href="index.html">spectra catalogue</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>Ishaan Gurazada, Wynn Jacobson-Galan, Mansi Kasliwal. BSD 3-Clause license. Unofficial data release; products and this walkthrough are updated as the survey expands.</p>
+</footer>
+</body>
+</html>
