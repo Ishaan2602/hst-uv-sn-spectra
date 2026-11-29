@@ -1,4 +1,4 @@
-# SN2011EK obnd42010 G230L MAMA z=0.005 a2center=491.5 extrsize=11 exptime=5198.0 mode=fixed flags=center_mismatch(491vs484)
+# SN2011EK obnd42010 G230L MAMA z=0.005 a2center=491.5 extrsize=11 exptime=5198.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1583.2176 1591.1337 5.306885e-15 8.449555e-15 2.800093e-03 2564 0
 1584.7536 1592.6774 5.637177e-15 8.456246e-15 3.379642e-03 2564 0

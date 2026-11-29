@@ -1,9 +1,8 @@
 {
   "sn": "ASASSN-15LH",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "absorption_ism"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -16,21 +15,17 @@
     },
     "emission": {
       "json": "ASASSN-15LH/ASASSN-15LH_emission.json",
-      "plots": [
-        "ASASSN-15LH/emission/ASASSN-15LH_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
-      "json": "ASASSN-15LH/ASASSN-15LH_absorption.json",
+      "json": null,
       "cog_csv": [],
       "line_csv": [],
       "plots": []
     },
     "fuv_aod": {
       "json": null,
-      "aod_csv": [
-        "ASASSN-15LH/absorption/ASASSN-15LH_G140L_day199_aod.csv"
-      ],
+      "aod_csv": [],
       "plots": []
     },
     "lya_nhi": {

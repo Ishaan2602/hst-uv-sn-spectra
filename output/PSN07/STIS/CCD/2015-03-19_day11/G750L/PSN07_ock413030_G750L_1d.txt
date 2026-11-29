@@ -1,4 +1,4 @@
-# PSN07 ock413030 G750L CCD z=0.0049 a2center=895.2 extrsize=23 exptime=100.0 mode=adaptive_es23@0.98 flags=no_defringe(no_flat)
+# PSN07 ock413030 G750L CCD z=0.0049 a2center=895.2 extrsize=23 exptime=100.0 mode=adaptive_es23@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5218.7655 5244.3374 1.367848e-14 1.544342e-15 4.201649e+00 512 0
 5223.6178 5249.2135 9.894586e-15 9.577494e-16 4.685966e+00 528 0

@@ -1,6 +1,6 @@
 {
   "sn": "AT2022ACKO",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
@@ -26,7 +26,6 @@
     "emission": {
       "json": "AT2022ACKO/AT2022ACKO_emission.json",
       "plots": [
-        "AT2022ACKO/emission/AT2022ACKO_G230L_day20_mgii_diag.png",
         "AT2022ACKO/emission/AT2022ACKO_G230L_day4_mgii_diag.png",
         "AT2022ACKO/emission/AT2022ACKO_G230L_day6_mgii_diag.png",
         "AT2022ACKO/emission/AT2022ACKO_emission_summary.png"

@@ -1,11 +1,10 @@
 {
   "sn": "SN2025TIS",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
-    "lya_nhi",
-    "naid_reddening"
+    "lya_nhi"
   ],
   "products": {
     "reduced_spectra": {
@@ -50,10 +49,8 @@
       ]
     },
     "naid_reddening": {
-      "json": "SN2025TIS/SN2025TIS_naid_ebv.json",
-      "plots": [
-        "SN2025TIS/reddening/SN2025TIS_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "SN2025TIS/SN2025TIS_manifest.json",

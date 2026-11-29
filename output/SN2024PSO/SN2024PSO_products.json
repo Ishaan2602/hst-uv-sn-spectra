@@ -1,9 +1,8 @@
 {
   "sn": "SN2024PSO",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "naid_reddening"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -16,9 +15,7 @@
     },
     "emission": {
       "json": "SN2024PSO/SN2024PSO_emission.json",
-      "plots": [
-        "SN2024PSO/emission/SN2024PSO_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,
@@ -36,10 +33,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "SN2024PSO/SN2024PSO_naid_ebv.json",
-      "plots": [
-        "SN2024PSO/reddening/SN2024PSO_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "SN2024PSO/SN2024PSO_manifest.json",

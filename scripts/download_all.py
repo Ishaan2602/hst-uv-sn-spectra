@@ -12,11 +12,11 @@ warnings.filterwarnings('ignore')
 # resumable (mast skips existing). runs on native windows python. cos is already downloaded+reduced.
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-from paths import CATALOG as CLEAN
+from paths import CATALOG as CLEAN, PRE_EXPL_DAYS, expl_mjd_of
 DATA = os.path.join(ROOT, 'data')
 
 
-def download_sn(name, ra, dec):
+def download_sn(name, ra, dec, expl_mjd=None):
     coord = SkyCoord(ra, dec, unit='deg')
     try:
         obs = Observations.query_criteria(coordinates=coord, radius=8 * u.arcsec,
@@ -26,9 +26,13 @@ def download_sn(name, ra, dec):
         print(f'{name}: query err {repr(e)[:100]}'); return 0
     if obs is None or len(obs) == 0:
         print(f'{name}: no STIS obs'); return 0
-    # keep spectroscopy on-target (within 5"); ccdflats share the field so they survive the cut
+    # keep spectroscopy on-target (within 5") and post-explosion (mjd >= expl_mjd - PRE_EXPL_DAYS)
     sep = coord.separation(SkyCoord(obs['s_ra'], obs['s_dec'], unit='deg'))
-    obs = obs[(sep < 5 * u.arcsec) & (obs['dataproduct_type'] == 'spectrum')]
+    keep_obs = (sep < 5 * u.arcsec) & (obs['dataproduct_type'] == 'spectrum')
+    if expl_mjd is not None and 't_min' in obs.colnames:
+        tmin = np.asarray(obs['t_min'], float)
+        keep_obs &= (~np.isfinite(tmin)) | (tmin >= expl_mjd - PRE_EXPL_DAYS)
+    obs = obs[keep_obs]
     if len(obs) == 0:
         print(f'{name}: no on-target STIS spectra'); return 0
     pl = Observations.get_product_list(obs)
@@ -59,7 +63,7 @@ def main():
         # skip cos-only targets (no stis grating listed)
         if 'STIS' not in str(r.get('instr', '')):
             print(f"{r['name']}: cos-only, skip stis download"); continue
-        download_sn(str(r['name']), float(r['ra']), float(r['dec']))
+        download_sn(str(r['name']), float(r['ra']), float(r['dec']), expl_mjd=expl_mjd_of(r['name'], r))
     print('DOWNLOADDONE')
 
 

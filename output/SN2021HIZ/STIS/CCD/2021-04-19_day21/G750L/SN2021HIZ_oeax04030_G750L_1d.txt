@@ -1,4 +1,4 @@
-# SN2021HIZ oeax04030 G750L CCD z=0.003 a2center=894.7 extrsize=25 exptime=100.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# SN2021HIZ oeax04030 G750L CCD z=0.003 a2center=894.7 extrsize=25 exptime=100.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5225.1657 5240.8412 3.589323e-14 2.952422e-15 7.156724e+00 512 0
 5230.0269 5245.7170 2.070792e-14 1.361441e-15 7.576388e+00 512 0

@@ -1,9 +1,8 @@
 {
   "sn": "2024RYV",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "naid_reddening"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -16,9 +15,7 @@
     },
     "emission": {
       "json": "2024RYV/2024RYV_emission.json",
-      "plots": [
-        "2024RYV/emission/2024RYV_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,
@@ -36,10 +33,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "2024RYV/2024RYV_naid_ebv.json",
-      "plots": [
-        "2024RYV/reddening/2024RYV_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "2024RYV/2024RYV_manifest.json",

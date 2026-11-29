@@ -1,4 +1,4 @@
-# 2025RYZ ofgd03020 G230LB CCD z=0.016201 a2center=894.1 extrsize=7 exptime=1690.8 mode=adaptive_es7@0.98 flags=none
+# 2025RYZ ofgd03020 G230LB CCD z=0.016201 a2center=894.1 extrsize=7 exptime=1690.8 mode=fixed flags=extended_host
 # rest_wvl obs_wvl flux error net dq mask
 1635.6983 1662.1983 2.320735e-14 1.162302e-14 4.637887e-02 528 0
 1637.0469 1663.5687 -4.878870e-15 8.685181e-15 -1.205489e-02 0 0

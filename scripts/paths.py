@@ -78,6 +78,63 @@ def narrow_line_object(sn):
     return False
 
 
+# Curated explosion MJDs where TNS discovery date lags or precedes explosion by >= 6 days:
+# - SN2023IXF: Zimmerman+2024 (60082.79)
+# - SN2010JL: Stoll+2011 / Fransson+2014 first-light t0 (55478.0 vs TNS IAU report 55503.0)
+# - SN2009IP: Margutti+2014 / Fraser+2013 2012B SN rise (56193.0 vs 2009 LBV eruption 55069.0)
+# - SN2014C: Margutti+2017 explosion epoch (56656.0 vs 56662.0)
+# - SN-2005IP: Smith+2009 explosion epoch (53669.0 vs 53679.0)
+EXPL_MJD = {
+    "SN2023IXF": 60082.79,
+    "SN2010JL": 55478.0,
+    "SN2009IP": 56193.0,
+    "SN2014C": 56656.0,
+    "SN-2005IP": 53669.0,
+}
+
+# Pre-explosion MJD cutoff (days before explosion/discovery): excludes archival host-galaxy visits
+# observed years prior to the transient (e.g. NGC 4414 archival STIS visit 19.7 yr before AT 2021J).
+PRE_EXPL_DAYS = 20.0
+
+# Pre-reduced early-time 1D spectra directories included by build_products.py without re-extraction.
+EARLY_SKIP = {
+    "SN2023IXF": os.path.join(ROOT, "data", "earlytime_2023ixf"),
+}
+
+
+def expl_mjd_of(sn, row=None):
+    # authoritative explosion/reference MJD for phase computation: EXPL_MJD override -> catalog tns_disc_mjd.
+    key = str(sn).upper()
+    if key in EXPL_MJD:
+        return float(EXPL_MJD[key])
+    if row is not None:
+        dm = row.get("tns_disc_mjd")
+        if dm not in (None, "", "nan", "None"):
+            try:
+                return float(dm)
+            except (TypeError, ValueError):
+                pass
+    return None
+
+
+def phase_of_path(path, cat=None):
+    # shared phase parser supporting negative/decimal day tags and EXPL_MJD-aware date fallback.
+    import re, datetime
+    import numpy as np
+    m = re.search(r"day(-?[0-9]+(?:\.[0-9]+)?)", path)
+    if m:
+        return float(m.group(1))
+    m_date = re.search(r"(\d{4}-\d{2}-\d{2})", path)
+    if m_date and cat:
+        sn = os.path.basename(path).split("_")[0].upper()
+        emjd = expl_mjd_of(sn, cat.get(sn, {}))
+        if emjd is not None:
+            obs = datetime.date.fromisoformat(m_date.group(1))
+            disc = datetime.date(1858, 11, 17) + datetime.timedelta(days=float(emjd))
+            return float((obs - disc).days)
+    return np.nan
+
+
 def host_rv_map():
     # per-SN host extinction R_V, curated from the SN's paper the same way host_ebv is. blank -> 3.1 (MW-like
     # default). only set a non-3.1 value where the literature explicitly argues one for the host screen.

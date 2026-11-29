@@ -1,10 +1,8 @@
 {
   "sn": "SN2018BSZ",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "absorption_ism",
-    "lya_nhi"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -19,37 +17,22 @@
     },
     "emission": {
       "json": "SN2018BSZ/SN2018BSZ_emission.json",
-      "plots": [
-        "SN2018BSZ/emission/SN2018BSZ_G230L_day40_mgii_diag.png",
-        "SN2018BSZ/emission/SN2018BSZ_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
-      "json": "SN2018BSZ/SN2018BSZ_absorption.json",
-      "cog_csv": [
-        "SN2018BSZ/absorption/SN2018BSZ_G230L_day40_cog.csv"
-      ],
-      "line_csv": [
-        "SN2018BSZ/absorption/SN2018BSZ_G230L_day40_lines.csv"
-      ],
-      "plots": [
-        "SN2018BSZ/absorption/SN2018BSZ_G230L_day40_cog.png",
-        "SN2018BSZ/absorption/SN2018BSZ_G230L_day40_cont.png"
-      ]
+      "json": null,
+      "cog_csv": [],
+      "line_csv": [],
+      "plots": []
     },
     "fuv_aod": {
       "json": null,
-      "aod_csv": [
-        "SN2018BSZ/absorption/SN2018BSZ_G140L_day40_aod.csv",
-        "SN2018BSZ/absorption/SN2018BSZ_G140L_day64_aod.csv"
-      ],
+      "aod_csv": [],
       "plots": []
     },
     "lya_nhi": {
-      "json": "SN2018BSZ/SN2018BSZ_lya_nhi.json",
-      "plots": [
-        "SN2018BSZ/absorption/SN2018BSZ_lya_nhi_fit.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "naid_reddening": {
       "json": null,

@@ -1,5 +1,5 @@
 ion,logN,logN_err,n_lines,limit,adopted_eligible,exclude_reason
-Fe II,15.699,0.459,6,,no,imprecise
-Mg I,13.338,0.220,1,,,
-Mg II,13.829,1.040,2,,,
-Mn II,13.794,0.109,2,,,
+Fe II,15.692,0.485,6,,no,imprecise
+Mg I,13.358,0.636,1,,,
+Mg II,14.369,,2,>,,
+Mn II,13.720,0.136,2,,,

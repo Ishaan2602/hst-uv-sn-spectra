@@ -1,6 +1,6 @@
 {
  "sn": "SN2012CG",
- "z": 0.001,
+ "z": 0.001458,
  "instrument": "STIS",
  "epochs": {
   "CCD/2012-06-04_day18": {

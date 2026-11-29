@@ -2,17 +2,17 @@
  "sn": "SN-2005IP",
  "instruments": {
   "STIS": {
-   "z": 0.007
+   "z": 0.00718
   }
  },
  "epochs": {
-  "MAMA/2014-03-28_day3065": {
+  "MAMA/2014-03-28_day3075": {
    "gratings": [
     "G140L",
     "G230L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 12,
     "exposures": [
@@ -103,13 +103,13 @@
     ]
    }
   },
-  "MAMA/2017-10-21_day4369": {
+  "MAMA/2017-10-21_day4379": {
    "gratings": [
     "G140L",
     "G230L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 20,
     "exposures": [

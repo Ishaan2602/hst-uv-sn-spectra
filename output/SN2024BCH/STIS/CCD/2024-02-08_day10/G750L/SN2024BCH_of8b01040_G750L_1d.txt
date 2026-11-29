@@ -1,4 +1,4 @@
-# SN2024BCH of8b01040 G750L CCD z=0.003839 a2center=894.7 extrsize=25 exptime=1060.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# SN2024BCH of8b01040 G750L CCD z=0.003839 a2center=894.7 extrsize=25 exptime=1060.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5221.8726 5241.9194 1.482721e-14 7.292606e-16 3.607100e+00 512 0
 5226.7300 5246.7954 8.210118e-15 1.854378e-16 3.434450e+00 512 0

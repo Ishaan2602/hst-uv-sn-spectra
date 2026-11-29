@@ -1,4 +1,4 @@
-# SN2023GFT oevi02040 G750L CCD z=0.0098 a2center=895.0 extrsize=17 exptime=200.0 mode=adaptive_es17@0.98 flags=no_defringe(no_flat)
+# SN2023GFT oevi02040 G750L CCD z=0.0098 a2center=895.0 extrsize=17 exptime=200.0 mode=adaptive_es17@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5192.1249 5243.0077 9.452949e-15 9.434874e-16 2.286750e+00 512 0
 5196.9541 5247.8843 7.402919e-15 5.193566e-16 3.021217e+00 512 0

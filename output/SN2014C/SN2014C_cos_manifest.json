@@ -1,9 +1,9 @@
 {
  "sn": "SN2014C",
- "z": 0.003,
+ "z": 0.00273,
  "instrument": "COS",
  "epochs": {
-  "FUV/2015-10-22_day655": {
+  "FUV/2015-10-22_day661": {
    "gratings": [
     "G140L"
    ],

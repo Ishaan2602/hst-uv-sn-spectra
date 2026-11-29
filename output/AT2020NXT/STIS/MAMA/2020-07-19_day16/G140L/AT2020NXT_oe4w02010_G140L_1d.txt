@@ -1,4 +1,4 @@
-# AT2020NXT oe4w02010 G140L MAMA z=0.029 a2center=63.3 extrsize=11 exptime=1800.0 mode=fixed flags=low_detect,center_mismatch(63vs405)
+# AT2020NXT oe4w02010 G140L MAMA z=0.029 a2center=63.3 extrsize=11 exptime=1800.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1089.3419 1120.9328 0.000000e+00 0.000000e+00 3.397061e-04 2580 0
 1089.9073 1121.5146 0.000000e+00 0.000000e+00 -6.849375e-05 2564 0

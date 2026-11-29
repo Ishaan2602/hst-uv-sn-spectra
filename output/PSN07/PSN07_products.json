@@ -1,6 +1,6 @@
 {
   "sn": "PSN07",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -33,9 +33,7 @@
     },
     "emission": {
       "json": "PSN07/PSN07_emission.json",
-      "plots": [
-        "PSN07/emission/PSN07_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,

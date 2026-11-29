@@ -1,6 +1,6 @@
 {
   "sn": "SN2010AL",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism"
@@ -20,9 +20,7 @@
     },
     "emission": {
       "json": "SN2010AL/SN2010AL_emission.json",
-      "plots": [
-        "SN2010AL/emission/SN2010AL_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": "SN2010AL/SN2010AL_absorption.json",

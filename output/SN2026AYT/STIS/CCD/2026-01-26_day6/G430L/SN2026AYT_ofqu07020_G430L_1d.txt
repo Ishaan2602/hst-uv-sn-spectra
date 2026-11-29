@@ -1,4 +1,4 @@
-# SN2026AYT ofqu07020 G430L CCD z=0.0036 a2center=894.5 extrsize=13 exptime=790.0 mode=adaptive_es15@0.98 flags=none
+# SN2026AYT ofqu07020 G430L CCD z=0.0036 a2center=894.5 extrsize=13 exptime=790.0 mode=adaptive_es13@0.98 flags=none
 # rest_wvl obs_wvl flux error net dq mask
 2875.3459 2885.6971 1.941356e-16 1.043609e-14 1.493776e-04 512 0
 2878.0809 2888.4420 2.680963e-15 7.237823e-15 1.561691e-02 512 0

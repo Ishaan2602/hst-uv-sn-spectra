@@ -1,4 +1,4 @@
-# ZTF24ABYMEET ofgd01020 G230LB CCD z=0.0263 a2center=894.3 extrsize=7 exptime=1794.9 mode=adaptive_es7@0.98 flags=none
+# ZTF24ABYMEET ofgd01020 G230LB CCD z=0.0263 a2center=894.3 extrsize=7 exptime=1794.9 mode=fixed flags=extended_host
 # rest_wvl obs_wvl flux error net dq mask
 1619.7482 1662.3476 -1.139488e-14 1.070498e-14 -2.568177e-02 16896 0
 1621.0836 1663.7181 3.252662e-14 1.015988e-14 6.906019e-02 0 0

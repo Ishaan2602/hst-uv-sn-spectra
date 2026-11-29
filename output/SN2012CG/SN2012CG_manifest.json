@@ -2,7 +2,7 @@
  "sn": "SN2012CG",
  "instruments": {
   "STIS": {
-   "z": 0.001
+   "z": 0.001458
   }
  },
  "epochs": {

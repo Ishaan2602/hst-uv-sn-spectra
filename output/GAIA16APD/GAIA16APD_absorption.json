@@ -1,23 +1,25 @@
 {
   "sn": "GAIA16APD",
   "sn_type": "SLSN-I",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
     "z": 0.1013,
-    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",
+    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted value",
     "screen": "foreground MW+host ISM, blended at low-res (host-dominated where noted)",
     "cog_engine": "scripts/ism.py (per-epoch EW/CoG batch)",
     "data_tier": "nhi_auto_only",
     "nhi_auto_epoch": {
-      "grating": "G140L",
+      "grating": "COS_G140L",
       "phase": 16.0
     }
   },
   "absorption": {
     "note": "foreground MW+host ISM screen, blended at low-res",
     "N_HI": {
-      "logN": 20.447,
-      "logN_HI_syst_vabs": 0.065,
+      "logN": 20.658,
+      "logN_host": 20.579,
+      "err": 0.202,
+      "logN_HI_syst_vabs": 0.035,
       "method": "automated damped Lya",
       "source": "automated"
     }

@@ -77,22 +77,32 @@ def main():
         return
 
     py = sys.executable
+    only_list = [s.strip() for s in a.only.split(',') if s.strip()] if a.only else []
     # order matters: lya_nhi writes lya_nhi_summary.csv, which ism.py reads to add the H I row
-    # to each per-epoch *_cog.csv. so lya_nhi must run BEFORE ism (NUV). ism --finalize then
-    # refreshes the adopted summary from the per-epoch csvs. emission_products and absorption_products
-    # both read lya_nhi_summary (F_ismcorr and N(HI) respectively) so they run after.
-    # ism --fuv reads the NUV ism_cog_summary for Fe II 1608 cross-check so it runs after the NUV pass.
-    # product_index runs LAST. host-sync is network-free.
-    analysis = [
-        ('lya_nhi.py',                   [py, os.path.join(HERE, 'lya_nhi.py')]),
-        ('ism.py',                       [py, os.path.join(HERE, 'ism.py')]),
-        ('ism.py --update-hi',           [py, os.path.join(HERE, 'ism.py'), '--update-hi']),
-        ('emission_products.py',         [py, os.path.join(HERE, 'emission_products.py')]),
-        ('absorption_products.py',       [py, os.path.join(HERE, 'absorption_products.py')]),
-        ('ism.py --fuv',                 [py, os.path.join(HERE, 'ism.py'), '--fuv']),
-        ('catalog_clean.py --host-sync', [py, os.path.join(HERE, 'catalog_clean.py'), '--host-sync']),
-        ('product_index.py',             [py, os.path.join(HERE, 'product_index.py')]),
-    ]
+    # to each per-epoch *_cog.csv. ism --fuv runs BEFORE absorption_products so FUV-only diagnostic_only
+    # checks see up-to-date *_aod.csv files. emission_products and absorption_products both read
+    # lya_nhi_summary. product_index runs LAST. host-sync is network-free.
+    if only_list:
+        analysis = [
+            ('lya_nhi.py',                   [py, os.path.join(HERE, 'lya_nhi.py')] + only_list),
+            ('ism.py',                       [py, os.path.join(HERE, 'ism.py'), '--sn', only_list[0]] if len(only_list) == 1 else [py, os.path.join(HERE, 'ism.py')]),
+            ('ism.py --finalize',            [py, os.path.join(HERE, 'ism.py'), '--finalize']),
+            ('ism.py --fuv',                 [py, os.path.join(HERE, 'ism.py'), '--fuv']),
+            ('emission_products.py',         [py, os.path.join(HERE, 'emission_products.py')] + only_list),
+            ('absorption_products.py',       [py, os.path.join(HERE, 'absorption_products.py')] + only_list),
+            ('product_index.py',             [py, os.path.join(HERE, 'product_index.py')] + only_list),
+        ]
+    else:
+        analysis = [
+            ('lya_nhi.py',                   [py, os.path.join(HERE, 'lya_nhi.py')]),
+            ('ism.py',                       [py, os.path.join(HERE, 'ism.py')]),
+            ('ism.py --fuv',                 [py, os.path.join(HERE, 'ism.py'), '--fuv']),
+            ('emission_products.py',         [py, os.path.join(HERE, 'emission_products.py')]),
+            ('absorption_products.py',       [py, os.path.join(HERE, 'absorption_products.py')]),
+            ('naid_ebv.py --survey',         [py, os.path.join(HERE, 'naid_ebv.py'), '--survey']),
+            ('catalog_clean.py --host-sync', [py, os.path.join(HERE, 'catalog_clean.py'), '--host-sync']),
+            ('product_index.py',             [py, os.path.join(HERE, 'product_index.py')]),
+        ]
     any_fail = False
     for name, cmd in analysis:
         slug = re.sub(r'[^A-Za-z0-9]+', '_', name.replace('.py', '')).strip('_')

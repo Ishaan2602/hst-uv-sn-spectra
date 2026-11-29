@@ -23,10 +23,12 @@ CAT = os.path.join(ROOT, 'catalog', 'uv_sn_catalog_clean.csv')
 OUT = os.path.join(ROOT, 'reference', 'sn_distances.csv')
 
 CF3 = 'J/AJ/152/50'          # Cosmicflows-3 (Tully+2016)
-CF3_MATCH_ARCMIN = 3.0       # host match radius against the SN position
+CF3_MATCH_ARCMIN = 8.0       # host match radius against the SN position (covers outskirts of nearby spirals)
+CF3_MAX_DV_KMS = 1000.0      # maximum |v_CF3 - c*z_SN| velocity difference to prevent foreground/background mis-associations
 CF3_ERR_FRAC = 0.15          # single-galaxy CF3 flow distance, typical fractional uncertainty
-# hand-curated tiers that always win (any literature-grade distance, incl. Tully-Fisher paper values)
-LIT_METHODS = {'cepheid', 'trgb', 'epm', 'snia', 'tf', 'lit'}
+C_KMS = 299792.458
+# hand-curated tiers that always win (any literature-grade distance, incl. Tully-Fisher / eclipsing binary paper values)
+LIT_METHODS = {'cepheid', 'trgb', 'epm', 'snia', 'tf', 'lit', 'deb'}
 
 HEADER = (
     "# redshift-independent luminosity distances per SN. PART CURATED, PART GENERATED.\n"
@@ -60,9 +62,9 @@ def read_curated():
     return lit
 
 
-def cf3_lookup(ra, dec):
+def cf3_lookup(ra, dec, z_sn=None):
     from astroquery.vizier import Vizier
-    v = Vizier(columns=['PGC', 'Name', 'Dist', '_r'], row_limit=10)
+    v = Vizier(columns=['PGC', 'Name', 'Dist', 'Vcm', 'Vls', 'cz', '_r'], row_limit=15)
     res = v.query_region(SkyCoord(ra, dec, unit='deg'),
                          radius=CF3_MATCH_ARCMIN * u.arcmin, catalog=CF3)
     # J/AJ/152/50 returns several sub-tables; keep the one that actually carries Dist
@@ -71,13 +73,28 @@ def cf3_lookup(ra, dec):
         return None
     if '_r' in tb.colnames:
         tb = tb[np.argsort(tb['_r'])]
-    # nearest row with a valid (unmasked, positive) distance
+    # nearest row with a valid (unmasked, positive) distance and consistent systemic velocity
     for row in tb:
         d = row['Dist']
         if d is np.ma.masked or d is None or float(d) <= 0:
             continue
-        name = str(row['Name']).strip() if 'Name' in tb.colnames else ''
         sep = float(row['_r']) if '_r' in tb.colnames else float('nan')
+        if z_sn is not None and np.isfinite(z_sn) and z_sn > 0.002:
+            v_gal = None
+            for vc in ('cz', 'Vls', 'Vcm'):
+                if vc in tb.colnames and row[vc] is not np.ma.masked and row[vc] is not None:
+                    try:
+                        v_gal = float(row[vc]); break
+                    except (TypeError, ValueError):
+                        pass
+            if v_gal is not None and abs(v_gal - C_KMS * z_sn) > CF3_MAX_DV_KMS:
+                continue
+            # beyond 3 arcmin require relatively nearby z < 0.012 so compact distant fields don't cross-match neighbors
+            if sep > 3.0 and z_sn > 0.012:
+                continue
+        elif sep > 3.0 and (z_sn is None or z_sn <= 0):
+            continue
+        name = str(row['Name']).strip() if 'Name' in tb.colnames else ''
         return dict(dist=float(d), name=name, sep=sep)
     return None
 
@@ -125,8 +142,9 @@ def main():
         ra, dec = row.get('ra'), row.get('dec')
         if not ra or not dec:
             continue
+        z_sn = float(row['z']) if row.get('z') not in (None, '', 'nan') else None
         try:
-            hit = cf3_lookup(float(ra), float(dec))
+            hit = cf3_lookup(float(ra), float(dec), z_sn=z_sn)
         except Exception as e:
             print(f'  {sn}: CF3 query error {repr(e)[:80]}')
             continue

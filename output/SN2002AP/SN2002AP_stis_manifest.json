@@ -1,6 +1,6 @@
 {
  "sn": "SN2002AP",
- "z": 0.002,
+ "z": 0.002187,
  "instrument": "STIS",
  "epochs": {
   "CCD/2002-02-01_day4": {
@@ -80,7 +80,7 @@
     "G140L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 3,
     "exposures": [
@@ -158,7 +158,7 @@
     "G140L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 3,
     "exposures": [
@@ -243,7 +243,7 @@
     "G140L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 3,
     "exposures": [

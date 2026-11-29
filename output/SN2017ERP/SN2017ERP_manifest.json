@@ -30,7 +30,7 @@
     "G230L"
    ],
    "detector": "MAMA",
-   "neg_continuum": false,
+   "neg_continuum": true,
    "provenance": {
     "n_exposures": 3,
     "exposures": [

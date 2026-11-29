@@ -1,9 +1,8 @@
 {
   "sn": "2025RYZ",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "naid_reddening"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -34,10 +33,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "2025RYZ/2025RYZ_naid_ebv.json",
-      "plots": [
-        "2025RYZ/reddening/2025RYZ_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "2025RYZ/2025RYZ_manifest.json",

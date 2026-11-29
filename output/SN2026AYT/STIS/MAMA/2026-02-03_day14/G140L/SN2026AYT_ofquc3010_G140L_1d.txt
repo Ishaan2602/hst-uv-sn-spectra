@@ -1,4 +1,4 @@
-# SN2026AYT ofquc3010 G140L MAMA z=0.0036 a2center=383.9 extrsize=11 exptime=2500.0 mode=fixed flags=low_detect
+# SN2026AYT ofquc3010 G140L MAMA z=0.0036 a2center=383.9 extrsize=11 exptime=2500.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1115.0546 1119.0688 0.000000e+00 0.000000e+00 6.359650e-04 2564 0
 1115.6363 1119.6526 0.000000e+00 0.000000e+00 -7.002368e-05 2564 0

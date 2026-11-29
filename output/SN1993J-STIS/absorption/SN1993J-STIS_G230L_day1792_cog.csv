@@ -1,4 +1,4 @@
 ion,logN,logN_err,n_lines,limit,adopted_eligible,exclude_reason
-Fe II,15.620,1.803,5,>,no,not_anchored
-Mg I,12.918,0.321,1,,,
-Mg II,16.145,0.223,2,>,,
+Fe II,15.502,1.997,5,>,no,not_anchored
+Mg I,12.926,0.439,1,,,
+Mg II,14.387,,2,>,,

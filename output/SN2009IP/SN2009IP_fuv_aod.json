@@ -1,60 +1,346 @@
 {
   "sn": "SN2009IP",
-  "grating": "G160M",
-  "phase": 1167.0,
-  "generated": "2026-10-13",
-  "method": "apparent optical depth (Savage&Sembach 1991), host rest frame",
+  "generated": "2026-11-28",
+  "method": "apparent optical depth (Savage&Sembach 1991), host rest frame, neighbor-deblended flanks",
+  "n_spectra": 2,
+  "epochs": [
+    {
+      "grating": "G130M",
+      "phase": 43.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1190.416,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -13.4,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1193.29,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -8.5,
+          "blend": false
+        },
+        {
+          "ion": "N I",
+          "lam": 1200.223,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -3.6,
+          "blend": false
+        },
+        {
+          "ion": "N I",
+          "lam": 1200.71,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -6.1,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1250.584,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -5.2,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1253.811,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -3.6,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1259.517,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -4.9,
+          "blend": true
+        },
+        {
+          "ion": "Si II",
+          "lam": 1260.422,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -6.4,
+          "blend": true
+        },
+        {
+          "ion": "O I",
+          "lam": 1302.168,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -9.8,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1304.37,
+          "logN_aod": 15.497,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 0.9,
+          "blend": true
+        },
+        {
+          "ion": "C II",
+          "lam": 1334.532,
+          "logN_aod": 14.198,
+          "logN_aod_err": 1.391,
+          "status": "detected",
+          "flag": "",
+          "sig": 3.8,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2009IP/absorption/SN2009IP_G130M_day43_aod.png"
+    },
+    {
+      "grating": "G160M",
+      "phase": 43.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1526.707,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -3.1,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1608.451,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -38.5,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1611.2,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -28.5,
+          "blend": false
+        },
+        {
+          "ion": "Al II",
+          "lam": 1670.787,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -14.7,
+          "blend": false
+        },
+        {
+          "ion": "Ni II",
+          "lam": 1751.91,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -27.2,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2009IP/absorption/SN2009IP_G160M_day43_aod.png"
+    }
+  ],
+  "grating": "G130M",
+  "phase": 43.0,
   "lines": [
     {
       "ion": "Si II",
-      "lam": 1526.707,
-      "logN_aod": 14.115,
+      "lam": 1190.416,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -13.4,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1193.29,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -8.5,
+      "blend": false
+    },
+    {
+      "ion": "N I",
+      "lam": 1200.223,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -3.6,
+      "blend": false
+    },
+    {
+      "ion": "N I",
+      "lam": 1200.71,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -6.1,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1250.584,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -5.2,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1253.811,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -3.6,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1259.517,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -4.9,
+      "blend": true
+    },
+    {
+      "ion": "Si II",
+      "lam": 1260.422,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -6.4,
+      "blend": true
+    },
+    {
+      "ion": "O I",
+      "lam": 1302.168,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -9.8,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1304.37,
+      "logN_aod": 15.497,
       "logN_aod_err": null,
       "status": "upper",
       "flag": "<",
-      "sig": -6.8,
+      "sig": 0.9,
+      "blend": true
+    },
+    {
+      "ion": "C II",
+      "lam": 1334.532,
+      "logN_aod": 14.198,
+      "logN_aod_err": 1.391,
+      "status": "detected",
+      "flag": "",
+      "sig": 3.8,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1526.707,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -3.1,
       "blend": false
     },
     {
       "ion": "Fe II",
       "lam": 1608.451,
-      "logN_aod": 14.295,
+      "logN_aod": null,
       "logN_aod_err": null,
-      "status": "upper",
-      "flag": "<",
-      "sig": -44.8,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -38.5,
       "blend": false
     },
     {
       "ion": "Fe II",
       "lam": 1611.2,
-      "logN_aod": 15.893,
+      "logN_aod": null,
       "logN_aod_err": null,
-      "status": "upper",
-      "flag": "<",
-      "sig": -31.2,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -28.5,
       "blend": false
     },
     {
       "ion": "Al II",
       "lam": 1670.787,
-      "logN_aod": 12.898,
+      "logN_aod": null,
       "logN_aod_err": null,
-      "status": "upper",
-      "flag": "<",
-      "sig": -23.4,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -14.7,
       "blend": false
     },
     {
       "ion": "Ni II",
       "lam": 1751.91,
-      "logN_aod": 14.597,
+      "logN_aod": null,
       "logN_aod_err": null,
-      "status": "upper",
-      "flag": "<",
-      "sig": -27.5,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -27.2,
       "blend": false
     }
-  ],
-  "diag_plot": "SN2009IP/absorption/SN2009IP_G160M_day1167_aod.png"
+  ]
 }

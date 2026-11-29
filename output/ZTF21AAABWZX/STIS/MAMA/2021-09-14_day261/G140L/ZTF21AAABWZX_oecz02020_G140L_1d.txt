@@ -1,4 +1,4 @@
-# ZTF21AAABWZX oecz02020 G140L MAMA z=0.046 a2center=81.7 extrsize=11 exptime=2736.2 mode=fixed flags=low_detect,center_mismatch(82vs415)
+# ZTF21AAABWZX oecz02020 G140L MAMA z=0.046 a2center=81.7 extrsize=11 exptime=2736.2 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1072.3099 1121.6362 0.000000e+00 0.000000e+00 -6.858742e-05 2564 0
 1072.8662 1122.2181 0.000000e+00 0.000000e+00 6.525782e-04 2564 0

@@ -1,4 +1,4 @@
-# NSNF4 o6mt04020 G230L MAMA z=0.0307 a2center=520.0 extrsize=11 exptime=2676.0 mode=fixed flags=center_mismatch(520vs511)
+# NSNF4 o6mt04020 G230L MAMA z=0.0307 a2center=520.0 extrsize=11 exptime=2676.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1525.1844 1572.0075 0.000000e+00 0.000000e+00 4.227897e-05 2564 0
 1526.6819 1573.5510 0.000000e+00 0.000000e+00 3.934999e-04 2564 0

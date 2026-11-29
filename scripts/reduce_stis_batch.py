@@ -33,6 +33,10 @@ p.add_argument('--skip-proposid', default=None, type=int,  # skip exposures from
                help='skip exposures whose PROPOSID equals this integer (e.g. 17205 for the early saturated 2023IXF visits)')
 p.add_argument('--sync-only', action='store_true',
                help='gather exposures + CRDS assign_bestrefs, then exit (serial cache warm-up before the parallel run)')
+p.add_argument('--no-crds-sync', action='store_true',
+               help='skip crds.assign_bestrefs when headers and oref cache are already populated (safe for parallel re-extraction)')
+p.add_argument('--reuse-clean-x1d', action='store_true',
+               help='reuse existing x1d.fits + 2d.png when echelle or |old_a2 - new_a2| <= 2.0 px with matching extrsize')
 a = p.parse_args()
 
 CAL = ('LAMP', 'FLAT', 'BIAS', 'DARK', 'WAVE')
@@ -130,10 +134,23 @@ for f in sorted(glob.glob(f'{a.base}/mastDownload/HST/*/*_crj.fits') +
         continue
     if a.skip_proposid and int(h.get('PROPOSID', 0) or 0) == a.skip_proposid:
         continue
+    h1 = fits.getheader(f, 1)
+    cp2 = h1.get('CRPIX2', None)
+    pa2 = float(h.get('POSTARG2', 0.0) or 0.0)
+    cd2_asec = float(np.hypot(float(h1.get('CD1_2', 0.0) or 0.0), float(h1.get('CD2_2', h1.get('CDELT2', 0.0)) or 0.0)) * 3600.0)
+    if cd2_asec <= 0:
+        cd2_asec = 0.05078 if detector_of(h) == 'CCD' else 0.0247
+    # CRPIX2 incorporates SHIFTA2 slit centering but NOT POSTARG2 along-slit dithers; add pa2/platescale!
+    # SN 1987A is a spatially resolved ring stepped across the slit rather than a point source at CRPIX2.
+    crpix2_0 = ((float(cp2) - 1.0) + pa2 / cd2_asec) if (cp2 is not None and np.isfinite(float(cp2)) and '1987A' not in a.sn.upper()) else None
+    nx_h = int(h1.get('NAXIS1', 1024) or 1024)
+    cv1 = h1.get('CRVAL1', None); cp1 = float(h1.get('CRPIX1', 512.0) or 512.0); cd1 = h1.get('CD1_1', h1.get('CDELT1', None))
+    w_col = (float(cv1) + (np.arange(nx_h) + 1.0 - cp1) * float(cd1)) if (cv1 is not None and cd1 is not None) else None
     seen[root] = {'root': root, 'inp': f, 'grat': str(h.get('OPT_ELEM', '?')).upper(),
                   'det': detector_of(h), 'mjd': float(h.get('TEXPSTRT', 0) or h.get('EXPSTART', 0) or 0),
                   'exptime': float(h.get('TEXPTIME', 0) or 0),
-                  'crsplit': int(h.get('CRSPLIT', 1) or 1), 'nrptexp': int(h.get('NRPTEXP', 1) or 1)}
+                  'crsplit': int(h.get('CRSPLIT', 1) or 1), 'nrptexp': int(h.get('NRPTEXP', 1) or 1),
+                  'crpix2_0': crpix2_0, 'w_col': w_col, 'visit': root[:6]}
 exps = list(seen.values())
 # drop failed guide-star-acq / aborted exposures (texptime < 5s): they are pure noise (median good
 # exposure is ~850s). record them in the manifest so nothing is silently lost. an epoch whose
@@ -141,14 +158,20 @@ exps = list(seen.values())
 FAIL_EXPTIME = 5.0
 failed = [e for e in exps if e['exptime'] < FAIL_EXPTIME]
 exps = [e for e in exps if e['exptime'] >= FAIL_EXPTIME]
-print(f'{len(exps)} STIS science exposures for {a.sn} ({len(failed)} dropped: texptime<{FAIL_EXPTIME}s)')
+# drop pre-explosion archival host observations (e.g. NGC 4414 observed 19.7 yr prior to AT 2021J)
+pre_expl = []
+if a.expl_mjd:
+    pre_expl = [e for e in exps if e['mjd'] > 0 and (e['mjd'] - a.expl_mjd) < -paths.PRE_EXPL_DAYS]
+    exps = [e for e in exps if not (e['mjd'] > 0 and (e['mjd'] - a.expl_mjd) < -paths.PRE_EXPL_DAYS)]
+print(f'{len(exps)} STIS science exposures for {a.sn} ({len(failed)} dropped: texptime<{FAIL_EXPTIME}s; {len(pre_expl)} pre-explosion skipped)')
 if not exps:
     print('BATCHDONE'); sys.exit(0)
 
 # crds bestrefs + reference sync. run the full catalog at --workers 1 (serial): a concurrent
 # sync_references=True writes a ref into the shared oref while another worker's x1d reads it
 # (FileNotFoundError, silently dropping gratings = the 2022MOX defect). serial = one writer = no race.
-crds.assign_bestrefs([e['inp'] for e in exps], sync_references=True)
+if not a.no_crds_sync:
+    crds.assign_bestrefs([e['inp'] for e in exps], sync_references=True)
 if a.sync_only:
     print('CRDS-SYNCED', len(exps), 'exposures for', a.sn); sys.exit(0)
 
@@ -156,6 +179,16 @@ if a.sync_only:
 for e in exps:
     e['defr'] = None
     if e['grat'] == 'G750L':
+        if a.reuse_clean_x1d and e.get('crpix2_0') is not None:
+            existing_x1ds = glob.glob(f"{a.outroot}/{a.sn}/STIS/CCD/*/G750L/{e['root']}_x1d.fits")
+            if existing_x1ds:
+                try:
+                    d_ex = fits.getdata(existing_x1ds[0], 1)
+                    if d_ex is not None and len(d_ex) > 0 and abs((float(d_ex['A2CENTER'][0]) - 1.0) - e['crpix2_0']) <= 10.0:
+                        e['defr'] = 'defringed'
+                        continue
+                except Exception:
+                    pass
         flat = find_fringe_flat(e['root'])
         if flat:
             drj = defringe_g750l(e['inp'], e['root'], flat, f"{a.base}/defringe_work/{e['root']}")
@@ -168,20 +201,32 @@ for e in exps:
 
 # ---- pass 1: finder on every exposure; pick a per-source extrsize per ccd grating ----
 best = {}   # grating -> (detect, extrsize)
+visit_offsets = {}   # (visit, grat) -> [a2_0 - crpix2_0] from clean detect>=4.5 exposures
 for e in exps:
     if is_echelle(e['grat']):
         e['res'] = None; e['es'] = extrsize_for(e['grat'], e['det']); e['es_mode'] = 'echelle'; continue
     sci2d = fits.getdata(e['inp'], 1)
-    res = find_trace(sci2d, e['det'], grating=e['grat'])
+    res = find_trace(sci2d, e['det'], grating=e['grat'], crpix2_0=e.get('crpix2_0'), w_col=e.get('w_col'))
     es, es_mode = adaptive_extrsize(sci2d, res['a2center'], e['grat'], e['det'], flags=res['flags'])
     e['res'] = res; e['es'] = es; e['es_mode'] = es_mode
+    if e.get('crpix2_0') is not None and res['detect'] >= 4.5 and 'crpix2_anchor' not in res['flags']:
+        visit_offsets.setdefault((e['visit'], e['grat']), []).append(res['a2center'] - e['crpix2_0'])
     if e['det'] == 'CCD' and es_mode.startswith('adaptive'):
         if e['grat'] not in best or res['detect'] > best[e['grat']][0]:
             best[e['grat']] = (res['detect'], es)
-# lock the per-source adaptive value (from the best epoch) across all epochs of that grating
+# lock the per-source adaptive value (from the best epoch) across all epochs of that grating, and share
+# same-visit grating MSM offsets onto faint sibling sub-exposures (e.g. SN2024GGI ofbx04030 -> ofbx04040).
 for e in exps:
     if e['grat'] in best:
         e['es'] = best[e['grat']][1]
+    if e.get('res') and ('crpix2_anchor' in e['res']['flags'] or 'low_detect' in e['res']['flags']):
+        offs = visit_offsets.get((e.get('visit'), e['grat']))
+        if offs and e.get('crpix2_0') is not None:
+            new_a2 = float(e['crpix2_0'] + np.median(offs))
+            e['res']['curve'] = e['res']['curve'] + (new_a2 - e['res']['a2center'])
+            e['res']['a2center'] = round(new_a2, 2)
+            if 'visit_sibling_anchor' not in e['res']['flags']:
+                e['res']['flags'].append('visit_sibling_anchor')
 
 # ---- LA-Cosmic pass: flag CRs on single-exposure CCD flt frames before x1d ----
 # only runs on _flt.fits (CRSPLIT=1 -- ocrreject never ran); _crj.fits frames are already CR-rejected.
@@ -214,7 +259,9 @@ for det in set(e['det'] for e in exps):
 # ---- pass 2: extract, write the tree ----
 manifest = {'sn': a.sn, 'z': a.z, 'instrument': 'STIS', 'epochs': {},
             'failed_exposures': [{'root': e['root'], 'grating': e['grat'], 'detector': e['det'],
-                                  'exptime': round(e['exptime'], 1)} for e in failed]}
+                                  'exptime': round(e['exptime'], 1)} for e in failed],
+            'pre_explosion_skipped': [{'root': e['root'], 'grating': e['grat'], 'detector': e['det'],
+                                       'mjd': round(e['mjd'], 3)} for e in pre_expl]}
 scaling = []
 groups = {}   # (det, epoch) -> {grating: [spec, ...]}
 gflags = {}   # (det, epoch, grating) -> set of qc flags, for the plot titles
@@ -228,22 +275,39 @@ for e in exps:
     if e['defr']: flags.append(e['defr'])
 
     x1d_out = f"{outdir}/{e['root']}_x1d.fits"
-    if is_echelle(e['grat']):
-        ok = x1d_run(e['inp'], x1d_out)   # calstis order extraction, defaults
-        a2_used = np.nan
-    else:
-        a2 = e['res']['a2center']
-        b1, b2 = adaptive_bg(fits.getdata(e['inp'], 1), int(round(a2)), es)
-        o1, o2 = b1 - int(round(a2)), b2 - int(round(a2))
-        kw = dict(extrsize=es, bk1offst=o1, bk2offst=o2, bk1size=10, bk2size=10)
-        # default-first: trust calstis' own trace search; only fall back to our finder center
-        # (maxsrch=0) when calstis returns nothing ("cannot extract"), the faint-trace case the
-        # finder was built for. the finder + flags still drive the aperture, bg and qc; this only
-        # sets which a2center x1d anchors on.
-        ok = x1d_run(e['inp'], x1d_out, **kw)                               # calstis auto-search
-        if not ok:
-            print('RETRY-FINDER', e['root'], f'a2center={a2}')
-            ok = x1d_run(e['inp'], x1d_out, a2center=a2, maxsrch=0, **kw)    # our finder center
+    sci_cur = fits.getdata(e['inp'], 1) if not is_echelle(e['grat']) else None
+    reused = False
+    if a.reuse_clean_x1d and os.path.exists(x1d_out):
+        try:
+            d_old = fits.getdata(x1d_out, 1)
+            if d_old is not None and len(d_old) > 0:
+                if is_echelle(e['grat']):
+                    reused = True; ok = True; a2_used = np.nan
+                else:
+                    old_a2 = float(d_old['A2CENTER'][0])
+                    old_es = int(round(float(d_old['EXTRSIZE'][0]))) if 'EXTRSIZE' in d_old.columns.names else es
+                    a2_fits_chk = float(e['res']['a2center']) + 1.0
+                    if abs(old_a2 - a2_fits_chk) <= 2.0 and old_es == es:
+                        reused = True; ok = True
+        except Exception:
+            reused = False
+    if not reused:
+        if is_echelle(e['grat']):
+            ok = x1d_run(e['inp'], x1d_out)   # calstis order extraction, defaults
+            a2_used = np.nan
+        else:
+            a2_0 = e['res']['a2center']
+            a2_fits = float(a2_0) + 1.0       # calstis x1d A2CENTER is 1-indexed FITS row
+            b1, b2 = adaptive_bg(sci_cur, int(round(a2_0)), es)
+            o1, o2 = b1 - int(round(a2_0)), b2 - int(round(a2_0))
+            kw = dict(extrsize=es, bk1offst=o1, bk2offst=o2, bk1size=10, bk2size=10)
+            # bound calstis tightly around our airglow-masked / CRPIX2-anchored center (never MAXSRCH=1024).
+            # lock with maxsrch=0 on faint/host-contaminated frames; allow maxsrch=7 sub-pixel refinement on strong traces.
+            lock_exact = any(fl in e['res']['flags'] for fl in ('crpix2_anchor', 'low_detect', 'finder_fail', 'visit_sibling_anchor', 'extended_host'))
+            ok = x1d_run(e['inp'], x1d_out, a2center=a2_fits, maxsrch=(0 if lock_exact else 7), **kw)
+            if not ok and not lock_exact:
+                print('RETRY-FINDER', e['root'], f'a2center={a2_fits:.2f}')
+                ok = x1d_run(e['inp'], x1d_out, a2center=a2_fits, maxsrch=0, **kw)
     if not ok:
         print('FAIL no x1d', e['root'], e['grat']); continue
 
@@ -252,8 +316,8 @@ for e in exps:
         print('FAIL empty x1d', e['root'], e['grat']); continue
     if not is_echelle(e['grat']):
         a2_used = float(dat['A2CENTER'][0]) if 'A2CENTER' in dat.columns.names and len(dat) else np.nan
-        if e['res'] and not np.isnan(a2_used) and abs(a2_used - e['res']['a2center']) > 5:
-            flags.append(f"center_mismatch({a2_used:.0f}vs{e['res']['a2center']:.0f})")
+        if e['res'] and not np.isnan(a2_used) and abs((a2_used - 1.0) - e['res']['a2center']) > 5:
+            flags.append(f"center_mismatch({a2_used:.1f}vs{e['res']['a2center']+1.0:.1f})")
 
     hdr = (f"# {a.sn} {e['root']} {e['grat']} {det} z={a.z} a2center={a2_used:.1f} "
            f"extrsize={es} exptime={e['exptime']:.1f} mode={e['es_mode']} flags={','.join(flags) or 'none'}")
@@ -261,15 +325,18 @@ for e in exps:
 
     if e['res'] is not None:
         png = f"{outdir}/{a.sn}_{e['root']}_{e['grat']}_2d.png"
-        draw_extraction(fits.getdata(e['inp'], 1), e['res'], e['det'], es,
-                        title=f"{a.sn} {e['root']} {e['grat']} {e['exptime']:.0f}s", save=png)
+        if not (reused and os.path.exists(png)):
+            draw_extraction(sci_cur, e['res'], e['det'], es,
+                            title=f"{a.sn} {e['root']} {e['grat']} {e['exptime']:.0f}s", save=png,
+                            a2_used_0=(a2_used - 1.0 if np.isfinite(a2_used) else None),
+                            extra_flags=flags, grating=e['grat'], w_col=e.get('w_col'))
 
     w = np.concatenate([r['WAVELENGTH'] for r in dat])
     fl = np.concatenate([r['FLUX'] for r in dat])
     er = np.concatenate([r['ERROR'] for r in dat])
     dq = np.concatenate([r['DQ'] for r in dat])
     # store OBSERVED-frame wavelengths throughout; redshift is applied once, at plot time.
-    groups.setdefault((det, ep), {}).setdefault(e['grat'], []).append((np.asarray(w, float), fl, er, dq))
+    groups.setdefault((det, ep), {}).setdefault(e['grat'], []).append((np.asarray(w, float), fl, er, dq, e['exptime']))
     gflags.setdefault((det, ep, e['grat']), set()).update(
         f for f in flags if f in ('finder_fail', 'extended_host', 'low_detect')
         or f.startswith('center_mismatch') or f.startswith('no_defringe'))
@@ -292,14 +359,16 @@ def _ylim(f):
     return (min(lo, 0.0) - pad, hi + pad)
 
 def _save1d(base, w, f, e, title, z):
-    # write the 1d ascii (obs-frame w,f,e) + a linear rest-frame plot for one tier (native/resel).
-    m = np.isfinite(f)
-    if m.sum() < 2:
+    # write the 1d ascii (obs-frame w,f,e) preserving internal NaN gap markers, + a linear rest-frame plot.
+    idx = np.where(np.isfinite(f))[0]
+    if len(idx) < 2:
         return
-    np.savetxt(f'{base}.txt', np.column_stack([w[m], f[m], e[m]]), header='obs_wvl flux error', comments='# ')
+    sl = slice(int(idx[0]), int(idx[-1]) + 1)
+    ws, fs, es = w[sl], f[sl], e[sl]
+    np.savetxt(f'{base}.txt', np.column_stack([ws, fs, es]), header='obs_wvl flux error', comments='# ')
     fig, axp = plt.subplots(figsize=(11, 4))
-    axp.plot(w[m] / (1 + z), f[m], lw=0.6, color='k')
-    yl = _ylim(f[m])
+    axp.plot(ws / (1 + z), fs, lw=0.6, color='k')
+    yl = _ylim(fs)
     if yl:
         axp.set_ylim(*yl)
     axp.set_xlabel('rest wavelength (A)'); axp.set_ylabel('flux (uncorrected)'); axp.set_title(title)
@@ -318,12 +387,15 @@ for (det, ep), grats in groups.items():
         gf = gflags.get((det, ep, g), set())
         tag = f'  [{",".join(sorted(gf))}]' if gf else ''
         gp = f'{epdir}/{g}'; os.makedirs(gp, exist_ok=True)
-        nw, nf, ne = co.coadd_native(specs, g, protect=protect_sn)          # raw/native 1px (the priority product)
+        if a.reuse_clean_x1d and is_echelle(g) and os.path.exists(f'{gp}/{a.sn}_{ep}_{g}_native.txt'):
+            continue
+        use_et = (det == 'MAMA')
+        nw, nf, ne = co.coadd_native(specs, g, protect=protect_sn, exptime_weight=use_et)
         if len(nw):
             _save1d(f'{gp}/{a.sn}_{ep}_{g}_native', nw, nf, ne, f'{a.sn} {ep} {g} native{tag}', a.z)
             if not is_echelle(g):                       # echelle stays a per-grating file; never merged (its R is destroyed on the low-res grid, giving a garbage/negative merge -- e.g. SN1999EM)
                 nat_legs.append((g, nw, nf, ne))
-        rw, rf, re = co.coadd_resel(specs, g, protect=protect_sn)           # resel (2 native px, near-Nyquist)
+        rw, rf, re = co.coadd_resel(specs, g, protect=protect_sn, exptime_weight=use_et)
         if len(rw):
             _save1d(f'{gp}/{a.sn}_{ep}_{g}_resel', rw, rf, re, f'{a.sn} {ep} {g} resel{tag}', a.z)
             if not is_echelle(g):

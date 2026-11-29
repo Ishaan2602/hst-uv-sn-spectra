@@ -1,4 +1,4 @@
-# ASASSN14LP ock402030 G750L CCD z=0.0051 a2center=894.9 extrsize=25 exptime=100.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# ASASSN14LP ock402030 G750L CCD z=0.0051 a2center=894.9 extrsize=25 exptime=100.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5216.3699 5242.9734 4.964791e-14 3.103455e-15 1.277967e+01 512 0
 5221.2217 5247.8499 2.840513e-14 1.288085e-15 1.219871e+01 528 0

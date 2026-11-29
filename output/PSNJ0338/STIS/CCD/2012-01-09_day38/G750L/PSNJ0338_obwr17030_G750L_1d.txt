@@ -1,4 +1,4 @@
-# PSNJ0338 obwr17030 G750L CCD z=0.006494 a2center=895.4 extrsize=25 exptime=100.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# PSNJ0338 obwr17030 G750L CCD z=0.006494 a2center=895.4 extrsize=25 exptime=100.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5207.2065 5241.0221 5.260464e-15 1.953027e-15 1.075168e+00 528 0
 5212.0508 5245.8978 2.655130e-15 1.050362e-15 9.697031e-01 512 0

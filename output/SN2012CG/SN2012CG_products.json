@@ -1,6 +1,6 @@
 {
   "sn": "SN2012CG",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism"
@@ -23,16 +23,12 @@
     "absorption_ism": {
       "json": "SN2012CG/SN2012CG_absorption.json",
       "cog_csv": [
-        "SN2012CG/absorption/SN2012CG_G230LB_day18_cog.csv",
         "SN2012CG/absorption/SN2012CG_G230LB_day32_cog.csv"
       ],
       "line_csv": [
-        "SN2012CG/absorption/SN2012CG_G230LB_day18_lines.csv",
         "SN2012CG/absorption/SN2012CG_G230LB_day32_lines.csv"
       ],
       "plots": [
-        "SN2012CG/absorption/SN2012CG_G230LB_day18_cog.png",
-        "SN2012CG/absorption/SN2012CG_G230LB_day18_cont.png",
         "SN2012CG/absorption/SN2012CG_G230LB_day32_cog.png",
         "SN2012CG/absorption/SN2012CG_G230LB_day32_cont.png"
       ]

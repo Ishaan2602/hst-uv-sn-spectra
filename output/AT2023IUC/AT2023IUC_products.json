@@ -1,11 +1,9 @@
 {
   "sn": "AT2023IUC",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
-    "absorption_ism",
-    "lya_nhi",
-    "naid_reddening"
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -37,23 +35,16 @@
     },
     "fuv_aod": {
       "json": null,
-      "aod_csv": [
-        "AT2023IUC/absorption/AT2023IUC_G140L_day12_aod.csv",
-        "AT2023IUC/absorption/AT2023IUC_G140L_day9_aod.csv"
-      ],
+      "aod_csv": [],
       "plots": []
     },
     "lya_nhi": {
-      "json": "AT2023IUC/AT2023IUC_lya_nhi.json",
-      "plots": [
-        "AT2023IUC/absorption/AT2023IUC_lya_nhi_fit.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "naid_reddening": {
-      "json": "AT2023IUC/AT2023IUC_naid_ebv.json",
-      "plots": [
-        "AT2023IUC/reddening/AT2023IUC_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "AT2023IUC/AT2023IUC_manifest.json",

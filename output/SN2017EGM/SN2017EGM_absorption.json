@@ -1,58 +1,61 @@
 {
   "sn": "SN2017EGM",
   "sn_type": "SLSN-I",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
     "z": 0.031,
-    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",
+    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted value",
     "screen": "foreground MW+host ISM, blended at low-res (host-dominated where noted)",
     "cog_engine": "scripts/ism.py (per-epoch EW/CoG batch)",
     "data_tier": "cog_plus_metallicity",
     "adopted_epoch": {
       "grating": "G230L",
       "phase": 30.0,
-      "fe_snr": 16.2,
+      "adopted_mode": "yes",
+      "n_epochs_adopted": 1,
+      "fe_snr": 4.3,
       "n_fe": 5
     },
     "metallicity_method": "N(HI) from damped Lya joint fit; [X/H] vs Asplund09 solar"
   },
   "absorption": {
     "note": "foreground MW+host ISM screen, blended at low-res",
-    "b_kms": 65.8,
-    "b_err": 2.3,
+    "b_kms": 99.7,
+    "b_err": 28.9,
+    "adopted_mode": "yes",
     "anchored": true,
     "columns": {
       "Fe II": {
-        "logN": 14.84,
-        "err": 0.04,
-        "method": "CoG",
-        "note": "day30 anchored 6 lines"
+        "logN": 14.692,
+        "logN_err": 0.221,
+        "n_lines": 5,
+        "limit": false
       },
-      "Mn II": {
-        "logN": 13.47,
-        "err": 0.07,
-        "method": "CoG",
-        "note": "day30"
+      "Mg I": {
+        "logN": 13.07,
+        "logN_err": 0.312,
+        "n_lines": 1,
+        "limit": false
+      },
+      "Mg II": {
+        "logN": 14.589,
+        "logN_err": null,
+        "n_lines": 2,
+        "limit": true
       }
     },
     "N_HI": {
-      "logN": 19.7,
+      "logN": 20.03,
       "err": 0.3,
-      "method": "damped Lya continuum-backlight fit",
-      "note": "day30 FUV continuum; narrow trough (weaker damping) -> larger N uncertainty; vabs=-225"
+      "method": "two-screen damped Lya continuum-backlight fit",
+      "note": "day30 FUV MW+host total (logN_host=19.70 at z=0.0307 + logN_MW=19.75)"
     },
     "metallicity": {
       "[Fe/H]": {
-        "value": -0.36,
-        "err": 0.3,
-        "method": "N(Fe)-N(HI)-solar",
-        "note": "iron + dust depletion (lower limit on true Z)"
-      },
-      "[Mn/H]": {
-        "value": 0.34,
-        "err": 0.3,
-        "method": "N(Mn)-N(HI)-solar",
-        "note": ""
+        "value": -0.84,
+        "err": 0.37,
+        "method": "logN(X)-logN(HI)-solar; quadrature(sigma_X, sigma_HI)",
+        "note": "MW+host sightline blend at low resolution"
       }
     }
   }

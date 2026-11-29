@@ -1,7 +1,7 @@
 ion,logN,logN_err,n_lines,limit,adopted_eligible,exclude_reason
-Cr II,13.985,0.171,2,,,
-Fe II,15.078,0.043,7,,yes,
-Mg I,12.628,0.039,1,,,
-Mg II,16.957,0.077,2,>,,
-Mn II,12.870,0.913,1,,,
+Cr II,15.298,,2,>,,
+Fe II,15.221,0.145,7,,yes,
+Mg I,12.644,0.048,1,,,
+Mg II,14.387,,2,>,,
+Mn II,13.300,0.085,1,,,
 H I,20.830,0.150,,,,

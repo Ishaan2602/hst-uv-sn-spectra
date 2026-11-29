@@ -1,6 +1,6 @@
 {
   "sn": "ZTF21AAABWZX",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -25,9 +25,6 @@
       "json": "ZTF21AAABWZX/ZTF21AAABWZX_emission.json",
       "plots": [
         "ZTF21AAABWZX/emission/ZTF21AAABWZX_G140L_day211_lya_diag.png",
-        "ZTF21AAABWZX/emission/ZTF21AAABWZX_G140L_day261_lya_diag.png",
-        "ZTF21AAABWZX/emission/ZTF21AAABWZX_G140L_day838_lya_diag.png",
-        "ZTF21AAABWZX/emission/ZTF21AAABWZX_G230L_day211_mgii_diag.png",
         "ZTF21AAABWZX/emission/ZTF21AAABWZX_G230L_day261_mgii_diag.png",
         "ZTF21AAABWZX/emission/ZTF21AAABWZX_G230L_day464_mgii_diag.png",
         "ZTF21AAABWZX/emission/ZTF21AAABWZX_emission_summary.png"

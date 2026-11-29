@@ -1,4 +1,4 @@
-# SNNGC4414 oc32030c0 G750L CCD z=0.002388 a2center=894.7 extrsize=19 exptime=58.0 mode=adaptive_es25@0.98 flags=no_defringe(no_flat)
+# SNNGC4414 oc32030c0 G750L CCD z=0.002388 a2center=894.7 extrsize=19 exptime=58.0 mode=adaptive_es25@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5228.9589 5241.4456 3.642825e-15 2.662825e-15 6.609330e-01 528 0
 5233.8229 5246.3213 1.537216e-15 1.521747e-15 4.333575e-01 528 0

@@ -1,4 +1,4 @@
-# PTF11DIJ obju01010 G230L MAMA z=0.1429 a2center=530.4 extrsize=11 exptime=2315.0 mode=fixed flags=low_detect
+# PTF11DIJ obju01010 G230L MAMA z=0.1429 a2center=530.4 extrsize=11 exptime=2315.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1371.6098 1567.6128 0.000000e+00 0.000000e+00 1.691707e-03 2564 0
 1372.9603 1569.1564 0.000000e+00 0.000000e+00 3.016017e-03 2564 0

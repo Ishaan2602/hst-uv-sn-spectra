@@ -1,4 +1,4 @@
-# SN-MRK1309 ocb302060 G750L CCD z=0.0057239598736002 a2center=507.8 extrsize=25 exptime=400.0 mode=fixed flags=extended_host,no_defringe(no_flat)
+# SN-MRK1309 ocb302060 G750L CCD z=0.0057239598736002 a2center=507.8 extrsize=25 exptime=400.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5228.0095 5257.9345 1.247732e-14 5.629597e-16 1.010875e+01 528 0
 5232.8505 5262.8031 9.933761e-15 1.776941e-16 9.766018e+00 512 0

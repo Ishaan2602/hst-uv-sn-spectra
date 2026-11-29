@@ -1,6 +1,6 @@
 {
   "sn": "SN1999EM",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
@@ -10,14 +10,10 @@
     "reduced_spectra": {
       "epoch_native": [
         "SN1999EM/epochs/1999-11-05_day8_native.txt",
-        "SN1999EM/epochs/1999-11-07_day10_native.txt",
-        "SN1999EM/epochs/1999-11-12_day15_native.txt",
         "SN1999EM/epochs/2000-01-24_day87_native.txt"
       ],
       "epoch_resel": [
         "SN1999EM/epochs/1999-11-05_day8_resel.txt",
-        "SN1999EM/epochs/1999-11-07_day10_resel.txt",
-        "SN1999EM/epochs/1999-11-12_day15_resel.txt",
         "SN1999EM/epochs/2000-01-24_day87_resel.txt"
       ]
     },

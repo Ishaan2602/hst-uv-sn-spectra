@@ -1,44 +1,65 @@
 {
   "sn": "SN1998S",
   "sn_type": "SN IIn",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
     "z": 0.002729,
-    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",
+    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted value",
     "screen": "foreground MW+host ISM, blended at low-res (host-dominated where noted)",
     "cog_engine": "scripts/ism.py (per-epoch EW/CoG batch)",
     "data_tier": "cog_plus_metallicity",
     "adopted_epoch": {
       "grating": "G230L",
       "phase": 29.0,
-      "fe_snr": 6.6,
+      "adopted_mode": "yes",
+      "n_epochs_adopted": 1,
+      "fe_snr": 8.7,
       "n_fe": 7
     },
     "metallicity_method": "N(HI) from damped Lya joint fit; [X/H] vs Asplund09 solar"
   },
   "absorption": {
     "note": "foreground MW+host ISM screen, blended at low-res",
-    "b_kms": 67.1,
-    "b_err": 3.8,
+    "b_kms": 71.4,
+    "b_err": 4.9,
+    "adopted_mode": "yes",
     "anchored": true,
     "columns": {
+      "Al III": {
+        "logN": 14.663,
+        "logN_err": null,
+        "n_lines": 2,
+        "limit": true
+      },
       "Fe II": {
-        "logN": 15.47,
-        "err": 0.11,
-        "method": "CoG",
-        "note": "day29 anchored 7 lines"
+        "logN": 15.509,
+        "logN_err": 0.125,
+        "n_lines": 7,
+        "limit": false
+      },
+      "Mg I": {
+        "logN": 13.139,
+        "logN_err": 0.068,
+        "n_lines": 1,
+        "limit": false
+      },
+      "Mg II": {
+        "logN": 14.444,
+        "logN_err": null,
+        "n_lines": 2,
+        "limit": true
       },
       "Mn II": {
-        "logN": 13.85,
-        "err": 0.12,
-        "method": "CoG",
-        "note": "day29"
+        "logN": 14.148,
+        "logN_err": 0.081,
+        "n_lines": 1,
+        "limit": false
       },
       "Zn II": {
-        "logN": 14.0,
-        "err": 1.6,
-        "method": "CoG",
-        "note": "day29 2 marginal lines - UNRELIABLE (large err)"
+        "logN": 13.567,
+        "logN_err": 0.091,
+        "n_lines": 1,
+        "limit": false
       }
     },
     "N_HI": {
@@ -49,17 +70,28 @@
     },
     "metallicity": {
       "[Fe/H]": {
-        "value": -0.36,
-        "err": 0.3,
-        "method": "N(Fe)-N(HI)-solar",
-        "note": "iron + dust depletion (lower limit on true Z)"
+        "value": -0.32,
+        "err": 0.24,
+        "method": "logN(X)-logN(HI)-solar; quadrature(sigma_X, sigma_HI)",
+        "note": "MW+host sightline blend at low resolution"
       },
       "[Mn/H]": {
-        "value": 0.1,
-        "err": 0.3,
-        "method": "N(Mn)-N(HI)-solar",
-        "note": ""
+        "value": 0.39,
+        "err": 0.22,
+        "method": "logN(X)-logN(HI)-solar; quadrature(sigma_X, sigma_HI)",
+        "note": "MW+host sightline blend at low resolution"
+      },
+      "[Zn/H]": {
+        "value": 0.68,
+        "err": 0.22,
+        "method": "logN(X)-logN(HI)-solar; quadrature(sigma_X, sigma_HI)",
+        "note": "MW+host sightline blend at low resolution"
       }
+    },
+    "depletion": {
+      "value": -1.0,
+      "method": "[Fe/H]-[Zn/H]",
+      "note": "iron dust depletion relative to undepleted Zn"
     }
   }
 }

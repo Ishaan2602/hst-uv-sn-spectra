@@ -1,4 +1,4 @@
-# SN2023IXF ofrs03030 G750M CCD z=0.00087 a2center=896.2 extrsize=15 exptime=664.0 mode=adaptive_es15@0.98 flags=none
+# SN2023IXF ofrs03030 G750M CCD z=0.00087 a2center=896.2 extrsize=15 exptime=664.0 mode=fixed flags=extended_host
 # rest_wvl obs_wvl flux error net dq mask
 6288.8043 6294.2755 -8.284371e-17 6.814679e-17 -7.136245e-02 16896 0
 6289.3602 6294.8319 -8.072552e-18 7.088104e-17 -6.955750e-03 16400 0

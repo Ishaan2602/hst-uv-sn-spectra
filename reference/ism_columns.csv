@@ -27,9 +27,9 @@ SN1998S,[Mn/H],0.10,0.3,N(Mn)-N(HI)-solar,
 SN2017EGM,b_kms,65.8,,CoG Fe II anchor,day30 anchored G230L
 SN2017EGM,logN(Fe II),14.84,0.04,CoG,day30 anchored 6 lines
 SN2017EGM,logN(Mn II),13.47,0.07,CoG,day30
-SN2017EGM,logN(HI),19.70,0.3,damped Lya continuum-backlight fit,day30 FUV continuum; narrow trough (weaker damping) -> larger N uncertainty; vabs=-225
+SN2017EGM,logN(HI),20.03,0.30,two-screen damped Lya continuum-backlight fit,day30 FUV MW+host total (logN_host=19.70 at z=0.0307 + logN_MW=19.75)
 SN2017EGM,[Fe/H],-0.36,0.3,N(Fe)-N(HI)-solar,iron + dust depletion (lower limit on true Z)
 SN2017EGM,[Mn/H],0.34,0.3,N(Mn)-N(HI)-solar,
 AT2022ACKO,b_kms,57.3,,CoG Fe II anchor,day6 anchored G230L
 AT2022ACKO,logN(Fe II),14.6,2.0,CoG,day6 3 lines - UNRELIABLE (large err); no reliable [X/H]
-AT2022ACKO,logN(HI),21.26,0.3,damped Lya continuum-backlight fit,day4 FUV; clean damped trough but vabs hit MW bound
+AT2022ACKO,logN(HI),20.51,0.64,two-screen damped Lya continuum-backlight fit,day4 FUV MW+host total (logN_host=20.24 + logN_MW=20.18; geocoronal airglow + N V masked)

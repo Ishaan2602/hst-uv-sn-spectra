@@ -1,4 +1,4 @@
-# SN2013DY ocb104030 G750L CCD z=0.004 a2center=895.3 extrsize=25 exptime=64.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# SN2013DY ocb104030 G750L CCD z=0.004 a2center=895.3 extrsize=25 exptime=64.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5222.1894 5243.0782 2.011731e-14 2.857068e-15 5.185202e+00 528 0
 5227.0463 5247.9545 2.176969e-14 1.638709e-15 9.413150e+00 528 0

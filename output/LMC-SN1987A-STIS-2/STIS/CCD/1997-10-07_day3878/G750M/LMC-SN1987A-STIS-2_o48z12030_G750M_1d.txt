@@ -1,4 +1,4 @@
-# LMC-SN1987A-STIS-2 o48z12030 G750M CCD z=0.0009 a2center=532.0 extrsize=25 exptime=2759.0 mode=fixed flags=finder_fail,extended_host
+# LMC-SN1987A-STIS-2 o48z12030 G750M CCD z=0.0009 a2center=532.0 extrsize=25 exptime=2759.0 mode=fixed flags=extended_host
 # rest_wvl obs_wvl flux error net dq mask
 6291.7005 6297.3630 5.985499e-18 8.677355e-12 4.126879e-03 24592 0
 6292.2561 6297.9192 3.001059e-17 1.844922e-17 1.966026e-02 16 0

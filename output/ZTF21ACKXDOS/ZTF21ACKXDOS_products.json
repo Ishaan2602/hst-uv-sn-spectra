@@ -1,11 +1,10 @@
 {
   "sn": "ZTF21ACKXDOS",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
-    "fuv_aod",
-    "naid_reddening"
+    "fuv_aod"
   ],
   "products": {
     "reduced_spectra": {
@@ -45,10 +44,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "ZTF21ACKXDOS/ZTF21ACKXDOS_naid_ebv.json",
-      "plots": [
-        "ZTF21ACKXDOS/reddening/ZTF21ACKXDOS_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "ZTF21ACKXDOS/ZTF21ACKXDOS_manifest.json",

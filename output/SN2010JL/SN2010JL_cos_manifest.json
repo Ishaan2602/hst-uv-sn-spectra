@@ -1,9 +1,9 @@
 {
  "sn": "SN2010JL",
- "z": 0.011,
+ "z": 0.01069,
  "instrument": "COS",
  "epochs": {
-  "FUV/2010-11-22_day19": {
+  "FUV/2010-11-22_day44": {
    "gratings": [
     "G130M",
     "G160M"
@@ -11,7 +11,7 @@
    "detector": "FUV",
    "neg_continuum": false
   },
-  "FUV/2011-01-23_day82": {
+  "FUV/2011-01-23_day107": {
    "gratings": [
     "G130M",
     "G160M"
@@ -19,7 +19,7 @@
    "detector": "FUV",
    "neg_continuum": false
   },
-  "FUV/2012-06-20_day595": {
+  "FUV/2012-06-20_day620": {
    "gratings": [
     "G130M",
     "G160M"

@@ -73,4 +73,7 @@ output/**/*.log
 # pipeline rerun logs dumped to WORK root before logs/ existed
 pipeline_rerun*.log
 
+# local interactive HTML learning explorers
+*.html
+
 SN2024ggi-HA-20240416_ap1.flm

@@ -1,4 +1,4 @@
-# AT2025JQJ ofhg10060 G750L CCD z=0.0808 a2center=894.3 extrsize=15 exptime=690.0 mode=adaptive_es15@0.98 flags=no_defringe(no_flat)
+# AT2025JQJ ofhg10060 G750L CCD z=0.0808 a2center=894.3 extrsize=15 exptime=690.0 mode=fixed flags=extended_host,defringed
 # rest_wvl obs_wvl flux error net dq mask
 4850.0593 5241.9441 -8.221802e-16 2.619376e-16 -1.869380e-01 16896 0
 4854.5713 5246.8206 -6.941637e-17 1.429205e-16 -2.935847e-02 512 0

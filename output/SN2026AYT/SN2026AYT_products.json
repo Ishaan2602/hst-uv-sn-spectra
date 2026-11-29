@@ -1,6 +1,6 @@
 {
   "sn": "SN2026AYT",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
@@ -27,7 +27,6 @@
     "emission": {
       "json": "SN2026AYT/SN2026AYT_emission.json",
       "plots": [
-        "SN2026AYT/emission/SN2026AYT_G230L_day61_mgii_diag.png",
         "SN2026AYT/emission/SN2026AYT_G230L_day6_mgii_diag.png",
         "SN2026AYT/emission/SN2026AYT_G230L_day7_mgii_diag.png",
         "SN2026AYT/emission/SN2026AYT_G230L_day8_mgii_diag.png",

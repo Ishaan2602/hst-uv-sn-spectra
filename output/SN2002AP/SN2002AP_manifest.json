@@ -2,7 +2,7 @@
  "sn": "SN2002AP",
  "instruments": {
   "STIS": {
-   "z": 0.002
+   "z": 0.002187
   }
  },
  "epochs": {
@@ -83,7 +83,7 @@
     "G140L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 3,
     "exposures": [
@@ -161,7 +161,7 @@
     "G140L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 3,
     "exposures": [
@@ -246,7 +246,7 @@
     "G140L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 3,
     "exposures": [

@@ -1,9 +1,9 @@
 {
  "sn": "SN2010JL",
- "z": 0.011,
+ "z": 0.01069,
  "instrument": "STIS",
  "epochs": {
-  "CCD/2010-11-11_day9": {
+  "CCD/2010-11-11_day34": {
    "gratings": [
     "G230LB",
     "G430L"
@@ -51,7 +51,7 @@
     ]
    }
   },
-  "CCD/2010-11-22_day19": {
+  "CCD/2010-11-22_day44": {
    "gratings": [
     "G230LB",
     "G430L"
@@ -99,7 +99,7 @@
     ]
    }
   },
-  "CCD/2011-01-23_day82": {
+  "CCD/2011-01-23_day107": {
    "gratings": [
     "G230LB",
     "G430L"
@@ -161,7 +161,7 @@
     ]
    }
   },
-  "CCD/2012-05-03_day548": {
+  "CCD/2012-05-03_day573": {
    "gratings": [
     "G430L"
    ],
@@ -180,7 +180,7 @@
     ]
    }
   },
-  "MAMA/2012-05-03_day548": {
+  "MAMA/2012-05-03_day573": {
    "gratings": [
     "G230L"
    ],
@@ -206,7 +206,7 @@
     ]
    }
   },
-  "MAMA/2014-03-11_day1225": {
+  "MAMA/2014-03-11_day1250": {
    "gratings": [
     "G140L",
     "G230L"
@@ -359,13 +359,13 @@
     ]
    }
   },
-  "MAMA/2015-04-09_day1618": {
+  "MAMA/2015-04-09_day1643": {
    "gratings": [
     "G140L",
     "G230L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 20,
     "exposures": [

@@ -1,4 +1,4 @@
-# PSN07 ock417030 G750L CCD z=0.0049 a2center=894.7 extrsize=23 exptime=100.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# PSN07 ock417030 G750L CCD z=0.0049 a2center=894.7 extrsize=23 exptime=100.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5216.9940 5242.5573 2.545069e-14 2.252302e-15 6.455595e+00 512 0
 5221.8463 5247.4333 1.671345e-14 1.141758e-15 7.079045e+00 528 0

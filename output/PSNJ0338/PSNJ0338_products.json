@@ -1,6 +1,6 @@
 {
   "sn": "PSNJ0338",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -28,9 +28,6 @@
     "emission": {
       "json": "PSNJ0338/PSNJ0338_emission.json",
       "plots": [
-        "PSNJ0338/emission/PSNJ0338_G230L_day23_mgii_diag.png",
-        "PSNJ0338/emission/PSNJ0338_G230L_day26_mgii_diag.png",
-        "PSNJ0338/emission/PSNJ0338_G230L_day30_mgii_diag.png",
         "PSNJ0338/emission/PSNJ0338_G230L_day38_mgii_diag.png",
         "PSNJ0338/emission/PSNJ0338_emission_summary.png"
       ]

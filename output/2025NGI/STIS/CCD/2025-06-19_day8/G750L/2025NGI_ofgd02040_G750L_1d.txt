@@ -1,4 +1,4 @@
-# 2025NGI ofgd02040 G750L CCD z=0.01116 a2center=894.9 extrsize=15 exptime=1080.0 mode=adaptive_es15@0.98 flags=no_defringe(no_flat)
+# 2025NGI ofgd02040 G750L CCD z=0.01116 a2center=894.9 extrsize=15 exptime=1080.0 mode=adaptive_es15@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5182.9419 5240.7836 3.846180e-16 2.093617e-16 7.117016e-02 512 0
 5187.7643 5245.6598 1.856197e-16 1.081992e-16 6.446826e-02 512 0

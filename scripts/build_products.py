@@ -46,7 +46,7 @@ def phase_num(phase_str):
 
 def gather_epochs(sndir, tier, early_dir=''):
     # collect per-(detector,epoch) <tier> cross-grating coadds (stis + cos) + the early pre-reduced
-    # 1Ds (native tier only). each carries an instrument tag (STIS CCD/MAMA, COS FUV/NUV) + date/phase.
+    # 1Ds. drops pre-explosion archival visits (phase < -PRE_EXPL_DAYS, e.g. AT2021J day -7198).
     specs = []
     for inst_dir in ('STIS', 'COS'):
         for p in glob.glob(f'{sndir}/{inst_dir}/*/*/*_epochcoadd_{tier}.txt'):
@@ -57,11 +57,13 @@ def gather_epochs(sndir, tier, early_dir=''):
             if w is None:
                 continue
             ph = m.group(2) if m and m.group(2) else ''
-            specs.append({'date': m.group(1) if m else '', 'phase': ph, 'phase_num': phase_num(ph),
+            pnum = phase_num(ph)
+            if pnum is not None and pnum < -paths.PRE_EXPL_DAYS:
+                continue
+            specs.append({'date': m.group(1) if m else '', 'phase': ph, 'phase_num': pnum,
                           'inst': f'{inst_dir} {det}', 'w': w, 'f': f, 'e': e, 'early': False})
-    # pre-reduced early-time spectra (native-resolution 1Ds, e.g. days 3-11 for SN2023IXF): native tier
-    # only. files have a text header line (not #-commented), format: WAVELENGTH FLUX ERROR ...
-    if tier == 'native' and early_dir and os.path.isdir(early_dir):
+    # pre-reduced early-time spectra (e.g. days 3-11 for SN2023IXF): format WAVELENGTH FLUX ERROR ...
+    if early_dir and os.path.isdir(early_dir):
         for p in sorted(glob.glob(f'{early_dir}/*.txt')):
             try:
                 rows = []
@@ -70,18 +72,24 @@ def gather_epochs(sndir, tier, early_dir=''):
                         parts = line.split()
                         if len(parts) >= 2:
                             try:
-                                rows.append((float(parts[0]), float(parts[1])))
+                                wv, fv = float(parts[0]), float(parts[1])
+                                ev = float(parts[2]) if len(parts) >= 3 else np.nan
+                                rows.append((wv, fv, ev))
                             except ValueError:
                                 pass
                 if len(rows) < 5:
                     continue
-                arr = np.array(rows)
-                w, f = arr[:, 0], arr[:, 1]
+                arr = np.array(rows, dtype=float)
+                w, f, e = arr[:, 0], arr[:, 1], arr[:, 2]
+                if tier == 'resel' and len(w) >= 6:
+                    grid = 0.5 * (w[:-1:2] + w[1::2])
+                    f, e = co.resample_fcr(w, f, grid, e)
+                    w = grid
                 fname = os.path.basename(p)
                 ordn = next((k for k in EARLY_PHASE if k in fname), None)
                 ph = EARLY_PHASE.get(ordn)
                 specs.append({'date': '', 'phase': f'{ph:.1f}' if ph else '', 'phase_num': ph,
-                              'inst': 'STIS CCD', 'w': w, 'f': f, 'e': None, 'early': True})
+                              'inst': 'STIS CCD', 'w': w, 'f': f, 'e': e, 'early': True})
             except Exception:
                 pass
     return specs
@@ -134,17 +142,22 @@ def cluster_epochs(specs, sndir, tier, expl_mjd=None, protect=False):
         insts = sorted({s['inst'] for s in cl})
         if not len(gw):
             continue
+        idx = np.where(np.isfinite(merged))[0]
+        if len(idx) < 2:
+            continue
         mm = np.isfinite(merged)
-        gwm, mgm, mem = gw[mm], merged[mm], merr[mm]
-        if len(mgm):
-            mgm, _ = co.despike(mgm, protect=protect)     # 1d cosmic-spike safety net; off for narrow-line objs
-        if mm.any() and rep['date']:
+        mg_clean = merged.copy()
+        mg_fin, _ = co.despike(merged[mm], protect=protect)   # 1d cosmic-spike safety net on finite px only
+        mg_clean[mm] = mg_fin
+        sl = slice(int(idx[0]), int(idx[-1]) + 1)
+        gwm, mgm, mem = gw[sl], mg_clean[sl], merr[sl]
+        if rep['date']:
             tag = f"_day{rep['phase']}" if rep['phase'] else ''
             np.savetxt(f"{epdir}/{rep['date']}{tag}_{tier}.txt",
                        np.column_stack([gwm, mgm, mem]),
                        header=f'obs_wvl flux error  |  merged epoch ({tier}): {",".join(insts)}', comments='# ')
-        # the time series figure is the one place the coarse COMMON_AXIS still lives: realign there.
-        fcommon = co.resample_fcr(gwm, mgm, co.COMMON_AXIS)[0] if mm.sum() > 2 else np.full_like(co.COMMON_AXIS, np.nan)
+        fin_sub = np.isfinite(mgm)
+        fcommon = co.resample_fcr(gwm[fin_sub], mgm[fin_sub], co.COMMON_AXIS)[0] if fin_sub.sum() > 2 else np.full_like(co.COMMON_AXIS, np.nan)
         out.append({'date': rep['date'], 'phase': rep['phase'], 'phase_num': rep['phase_num'],
                     'insts': insts, 'merged_common': fcommon})
     out.sort(key=lambda s: (0, s['phase_num']) if s['phase_num'] is not None else (1, s['date']))
@@ -184,14 +197,15 @@ def panels(sn, epochs, out, z=0.0):
         if fin.any():
             lo, hi = np.nanpercentile(y[fin], [1, 99])
             rng = (hi - lo) if hi > lo else 1.0
-            # headroom above the peak so the epoch label never sits on the line
-            ax.set_ylim(lo - 0.10 * rng, hi + 0.55 * rng)
+            # headroom above the peak so the epoch label never sits on the line or top tick marks
+            ax.set_ylim(lo - 0.10 * rng, hi + 0.62 * rng)
         ax.axhline(0, color='0.8', lw=0.4, zorder=0)
         lab = e['date'] or (f"day {e['phase']}" if e['phase'] else '?')
         if e['phase'] and e['date']:
             lab += f" (d{e['phase']})"
         lab += f" [{'+'.join(e['insts'])}]"
-        ax.text(0.008, 0.95, lab, transform=ax.transAxes, ha='left', va='top', fontsize=6.5, color=c)
+        ax.text(0.014, 0.89, lab, transform=ax.transAxes, ha='left', va='top', fontsize=6.5, color='0.15',
+                bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.82))
         ax.tick_params(labelsize=6)
         ax.locator_params(axis='y', nbins=3)
         ax.margins(x=0)
@@ -215,34 +229,63 @@ def _narrow_line_object(sn):
     return paths.narrow_line_object(sn)
 
 
+def _catalog_defaults(sn):
+    import csv
+    if not os.path.exists(paths.CATALOG):
+        return 0.0, paths.expl_mjd_of(sn)
+    with open(paths.CATALOG) as fh:
+        for row in csv.DictReader(fh):
+            if row.get('name', '').upper() == sn.upper():
+                z = float(row.get('z') or 0.0)
+                return z, paths.expl_mjd_of(sn, row)
+    return 0.0, paths.expl_mjd_of(sn)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('sn')
     ap.add_argument('--outroot', default=paths.OUT)
-    ap.add_argument('--early-skip-dir', default='', dest='early_skip_dir')
+    ap.add_argument('--early-skip-dir', default=None, dest='early_skip_dir')
     ap.add_argument('--expl-mjd', type=float, default=None, dest='expl_mjd')
-    ap.add_argument('--z', type=float, default=0.0)
+    ap.add_argument('--z', type=float, default=None)
     a = ap.parse_args()
     sndir = f'{a.outroot}/{a.sn}'
     if not os.path.isdir(sndir):
         print(f'no products dir for {a.sn}'); return
+    cat_z, cat_expl = _catalog_defaults(a.sn)
+    z_use = a.z if a.z is not None else cat_z
+    expl_use = a.expl_mjd if a.expl_mjd is not None else cat_expl
+    early_dir = a.early_skip_dir if a.early_skip_dir is not None else paths.EARLY_SKIP.get(a.sn.upper(), '')
+    # clear stale files in epochs/ before rebuilding so old phase labels or dropped visits never persist
+    for old_ep in glob.glob(f'{sndir}/epochs/*.txt'):
+        try:
+            os.remove(old_ep)
+        except OSError:
+            pass
     protect = _narrow_line_object(a.sn)                # IIn/Ibn/remnant: skip the 1d despike (keeps real narrow lines)
-    specs_n = gather_epochs(sndir, 'native', a.early_skip_dir)
-    epochs = cluster_epochs(specs_n, sndir, 'native', a.expl_mjd, protect=protect)   # native drives the time-series figure
-    cluster_epochs(gather_epochs(sndir, 'resel', a.early_skip_dir), sndir, 'resel', a.expl_mjd, protect=protect)
-    panels(a.sn, epochs, f'{sndir}/{a.sn}_timeseries.png', a.z)
+    specs_n = gather_epochs(sndir, 'native', early_dir)
+    epochs = cluster_epochs(specs_n, sndir, 'native', expl_use, protect=protect)   # native drives the time-series figure
+    cluster_epochs(gather_epochs(sndir, 'resel', early_dir), sndir, 'resel', expl_use, protect=protect)
+    panels(a.sn, epochs, f'{sndir}/{a.sn}_timeseries.png', z_use)
     # master_coadd removed: coadding epochs of an evolving SN is not physically meaningful.
 
-    # merge the stis + cos manifests
+    # merge the stis + cos manifests, excluding any pre-explosion archival visits
     manifest = {'sn': a.sn, 'instruments': {}, 'epochs': {}}
     for inst in ('stis', 'cos'):
         mp = f'{sndir}/{a.sn}_{inst}_manifest.json'
         if os.path.exists(mp):
-            m = json.load(open(mp))
-            manifest['instruments'][inst.upper()] = {'z': m.get('z')}
-            manifest['epochs'].update(m.get('epochs', {}))
+            with open(mp) as mfh:
+                m = json.load(mfh)
+            manifest['instruments'][inst.upper()] = {'z': m.get('z', z_use)}
+            for ek, ev in (m.get('epochs') or {}).items():
+                mm = DATE_RE.search(ek)
+                pn = phase_num(mm.group(2)) if (mm and mm.group(2)) else None
+                if pn is not None and pn < -paths.PRE_EXPL_DAYS:
+                    continue
+                manifest['epochs'][ek] = ev
     manifest['n_epochs'] = len(epochs)
-    json.dump(manifest, open(f'{sndir}/{a.sn}_manifest.json', 'w'), indent=1)
+    with open(f'{sndir}/{a.sn}_manifest.json', 'w') as mfh:
+        json.dump(manifest, mfh, indent=1)
 
     print(f'built products for {a.sn}: {len(epochs)} epochs')
 

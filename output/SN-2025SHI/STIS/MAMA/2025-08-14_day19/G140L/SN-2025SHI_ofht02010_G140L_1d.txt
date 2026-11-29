@@ -1,4 +1,4 @@
-# SN-2025SHI ofht02010 G140L MAMA z=0.031952 a2center=73.7 extrsize=11 exptime=2014.0 mode=fixed flags=low_detect,center_mismatch(74vs506)
+# SN-2025SHI ofht02010 G140L MAMA z=0.031952 a2center=73.7 extrsize=11 exptime=2014.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1086.4605 1121.1751 0.000000e+00 0.000000e+00 9.135532e-05 2564 0
 1087.0244 1121.7570 0.000000e+00 0.000000e+00 -6.855370e-05 2564 0

@@ -1,6 +1,6 @@
 {
   "sn": "SN2017EGM",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
@@ -37,9 +37,7 @@
     },
     "fuv_aod": {
       "json": null,
-      "aod_csv": [
-        "SN2017EGM/absorption/SN2017EGM_G140L_day30_aod.csv"
-      ],
+      "aod_csv": [],
       "plots": []
     },
     "lya_nhi": {

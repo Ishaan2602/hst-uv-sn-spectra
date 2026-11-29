@@ -1,9 +1,8 @@
 {
   "sn": "SN2013DY",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "absorption_ism"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -39,17 +38,10 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": "SN2013DY/SN2013DY_absorption.json",
-      "cog_csv": [
-        "SN2013DY/absorption/SN2013DY_G230L_day39_cog.csv"
-      ],
-      "line_csv": [
-        "SN2013DY/absorption/SN2013DY_G230L_day39_lines.csv"
-      ],
-      "plots": [
-        "SN2013DY/absorption/SN2013DY_G230L_day39_cog.png",
-        "SN2013DY/absorption/SN2013DY_G230L_day39_cont.png"
-      ]
+      "json": null,
+      "cog_csv": [],
+      "line_csv": [],
+      "plots": []
     },
     "fuv_aod": {
       "json": null,

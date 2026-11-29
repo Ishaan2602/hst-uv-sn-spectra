@@ -1,6 +1,6 @@
 {
   "sn": "AT2024WPP",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
@@ -30,9 +30,7 @@
     },
     "fuv_aod": {
       "json": null,
-      "aod_csv": [
-        "AT2024WPP/absorption/AT2024WPP_G140L_day20_aod.csv"
-      ],
+      "aod_csv": [],
       "plots": []
     },
     "lya_nhi": {

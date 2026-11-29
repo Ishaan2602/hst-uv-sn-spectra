@@ -1,9 +1,8 @@
 {
   "sn": "SNAT2018AGK",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "naid_reddening"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -36,10 +35,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "SNAT2018AGK/SNAT2018AGK_naid_ebv.json",
-      "plots": [
-        "SNAT2018AGK/reddening/SNAT2018AGK_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "SNAT2018AGK/SNAT2018AGK_manifest.json",

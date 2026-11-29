@@ -1,6 +1,6 @@
 {
   "sn": "SNNGC4414",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism"
@@ -23,7 +23,6 @@
     "emission": {
       "json": "SNNGC4414/SNNGC4414_emission.json",
       "plots": [
-        "SNNGC4414/emission/SNNGC4414_G230L_day19_mgii_diag.png",
         "SNNGC4414/emission/SNNGC4414_G230L_day23_mgii_diag.png",
         "SNNGC4414/emission/SNNGC4414_emission_summary.png"
       ]

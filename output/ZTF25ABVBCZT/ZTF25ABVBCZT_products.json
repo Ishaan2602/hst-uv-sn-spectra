@@ -1,6 +1,6 @@
 {
   "sn": "ZTF25ABVBCZT",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -15,9 +15,7 @@
     },
     "emission": {
       "json": "ZTF25ABVBCZT/ZTF25ABVBCZT_emission.json",
-      "plots": [
-        "ZTF25ABVBCZT/emission/ZTF25ABVBCZT_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,

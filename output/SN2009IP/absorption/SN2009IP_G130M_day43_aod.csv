@@ -1,0 +1,12 @@
+ion,lam,logN,logN_err,status,flag,sig,blend,tau_int,npix
+Si II,1190.416,,,emission_contam,,-13.4,,-268.32,120
+Si II,1193.290,,,emission_contam,,-8.5,,-188.17,120
+N I,1200.223,,,emission_contam,,-3.6,,-57.86,57
+N I,1200.710,,,emission_contam,,-6.1,,-65.33,53
+S II,1250.584,,,emission_contam,,-5.2,,-127.91,126
+S II,1253.811,,,emission_contam,,-3.6,,-50.09,42
+S II,1259.517,,,emission_contam,,-4.9,yes,-79.93,56
+Si II,1260.422,,,emission_contam,,-6.4,yes,-131.14,127
+O I,1302.168,,,emission_contam,,-9.8,,-187.36,132
+Si II,1304.370,15.497,,upper,<,0.9,yes,17.72,132
+C II,1334.532,14.198,1.391,detected,,3.8,,71.79,135

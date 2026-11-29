@@ -1,13 +1,21 @@
 {
   "sn": "SN1999EM",
   "sn_type": "SN II",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
-    "z": 0.002,
-    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",
+    "z": 0.002392,
+    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted value",
     "screen": "foreground MW+host ISM, blended at low-res (host-dominated where noted)",
     "cog_engine": "scripts/ism.py (per-epoch EW/CoG batch)",
-    "data_tier": "nhi_auto_only",
+    "data_tier": "cog_plus_nhi_auto",
+    "adopted_epoch": {
+      "grating": "G230L",
+      "phase": 8.0,
+      "adopted_mode": "yes",
+      "n_epochs_adopted": 1,
+      "fe_snr": 5.7,
+      "n_fe": 5
+    },
     "nhi_auto_epoch": {
       "grating": "G140L",
       "phase": 8.0
@@ -15,11 +23,63 @@
   },
   "absorption": {
     "note": "foreground MW+host ISM screen, blended at low-res",
+    "b_kms": 57.2,
+    "b_err": 8.0,
+    "adopted_mode": "yes",
+    "anchored": true,
+    "columns": {
+      "Al III": {
+        "logN": 14.566,
+        "logN_err": null,
+        "n_lines": 2,
+        "limit": true
+      },
+      "Fe II": {
+        "logN": 14.809,
+        "logN_err": 0.156,
+        "n_lines": 5,
+        "limit": false
+      },
+      "Mg I": {
+        "logN": 13.563,
+        "logN_err": null,
+        "n_lines": 1,
+        "limit": true
+      },
+      "Mg II": {
+        "logN": 14.347,
+        "logN_err": null,
+        "n_lines": 2,
+        "limit": true
+      },
+      "Zn II": {
+        "logN": 13.526,
+        "logN_err": 0.221,
+        "n_lines": 1,
+        "limit": false
+      }
+    },
     "N_HI": {
-      "logN": 20.963,
-      "logN_HI_syst_vabs": 0.238,
+      "logN": 20.709,
+      "logN_host": 20.491,
+      "err": 0.414,
+      "logN_HI_syst_vabs": 0.288,
       "method": "automated damped Lya",
       "source": "automated"
+    },
+    "metallicity": {
+      "[Fe/H]": {
+        "value": -1.4,
+        "err": 0.44,
+        "method": "logN(X)-logN(HI)-solar; quadrature(sigma_X, sigma_HI)",
+        "note": "MW+host sightline blend at low resolution"
+      },
+      "[Zn/H]": {
+        "value": 0.26,
+        "err": 0.47,
+        "method": "logN(X)-logN(HI)-solar; quadrature(sigma_X, sigma_HI)",
+        "note": "MW+host sightline blend at low resolution"
+      }
     }
   }
 }

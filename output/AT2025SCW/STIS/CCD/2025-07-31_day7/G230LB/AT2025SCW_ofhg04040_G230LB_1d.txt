@@ -1,4 +1,4 @@
-# AT2025SCW ofhg04040 G230LB CCD z=0.01 a2center=893.9 extrsize=7 exptime=2244.9 mode=adaptive_es7@0.98 flags=none
+# AT2025SCW ofhg04040 G230LB CCD z=0.01 a2center=893.9 extrsize=7 exptime=2244.9 mode=fixed flags=extended_host
 # rest_wvl obs_wvl flux error net dq mask
 1645.9188 1662.3780 -7.039762e-15 9.100195e-15 -1.595624e-02 16912 0
 1647.2757 1663.7485 -4.664972e-15 6.746409e-15 -1.095021e-02 16384 0

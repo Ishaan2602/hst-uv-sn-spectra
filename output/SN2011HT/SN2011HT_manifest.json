@@ -2,7 +2,7 @@
  "sn": "SN2011HT",
  "instruments": {
   "STIS": {
-   "z": 0.004
+   "z": 0.003646
   }
  },
  "epochs": {

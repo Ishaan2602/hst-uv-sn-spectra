@@ -1,6 +1,6 @@
 # ISM absorption line list for the UV/optical spectra pipeline.
-# Rest wavelengths are vacuum in the UV and air for optical Na I D / Ca II; oscillator strengths follow Morton 2003.
-# Fe II spans the anchor set for the curve-of-growth fit. regime = linear / saturated / anchor.
+# Rest wavelengths are vacuum (Morton 2003) except optical Na I D (air); Fe II spans the curve-of-growth anchor set.
+# regime = linear / saturated / anchor.
 ion,wavelength_A,f_osc,frame,regime,notes
 Al III,1854.716,0.559,vac,linear,doublet
 Al III,1862.790,0.278,vac,linear,doublet
@@ -23,7 +23,7 @@ Mg II,2796.352,0.615,vac,saturated,doublet
 Mg II,2803.531,0.306,vac,saturated,doublet
 Mg I,2852.964,1.83,vac,linear,
 Fe III,1122.526,0.0620,vac,linear,usually below the STIS UV cutoff - note only
-Ca II,3934.777,0.650,air,linear,K line
-Ca II,3969.591,0.322,air,linear,H line
+Ca II,3934.777,0.650,vac,linear,K line (Morton 2003 vacuum)
+Ca II,3969.591,0.322,vac,linear,H line (Morton 2003 vacuum)
 Na I,5889.951,0.641,air,linear,D2
 Na I,5895.924,0.320,air,linear,D1

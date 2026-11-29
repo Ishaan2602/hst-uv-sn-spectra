@@ -1,11 +1,10 @@
 {
   "sn": "ZTF21AAKILYD",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism",
-    "lya_nhi",
-    "naid_reddening"
+    "lya_nhi"
   ],
   "products": {
     "reduced_spectra": {
@@ -22,7 +21,11 @@
     },
     "emission": {
       "json": "ZTF21AAKILYD/ZTF21AAKILYD_emission.json",
-      "plots": []
+      "plots": [
+        "ZTF21AAKILYD/emission/ZTF21AAKILYD_G140L_day13_lya_diag.png",
+        "ZTF21AAKILYD/emission/ZTF21AAKILYD_G140L_day7_lya_diag.png",
+        "ZTF21AAKILYD/emission/ZTF21AAKILYD_emission_summary.png"
+      ]
     },
     "absorption_ism": {
       "json": "ZTF21AAKILYD/ZTF21AAKILYD_absorption.json",
@@ -32,10 +35,7 @@
     },
     "fuv_aod": {
       "json": null,
-      "aod_csv": [
-        "ZTF21AAKILYD/absorption/ZTF21AAKILYD_G140L_day13_aod.csv",
-        "ZTF21AAKILYD/absorption/ZTF21AAKILYD_G140L_day7_aod.csv"
-      ],
+      "aod_csv": [],
       "plots": []
     },
     "lya_nhi": {
@@ -45,10 +45,8 @@
       ]
     },
     "naid_reddening": {
-      "json": "ZTF21AAKILYD/ZTF21AAKILYD_naid_ebv.json",
-      "plots": [
-        "ZTF21AAKILYD/reddening/ZTF21AAKILYD_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "ZTF21AAKILYD/ZTF21AAKILYD_manifest.json",

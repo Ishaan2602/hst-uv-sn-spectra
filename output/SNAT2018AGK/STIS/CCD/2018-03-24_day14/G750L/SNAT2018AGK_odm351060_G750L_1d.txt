@@ -1,4 +1,4 @@
-# SNAT2018AGK odm351060 G750L CCD z=0.026128 a2center=904.2 extrsize=15 exptime=600.0 mode=adaptive_es15@0.98 flags=no_defringe(no_flat)
+# SNAT2018AGK odm351060 G750L CCD z=0.026128 a2center=904.2 extrsize=15 exptime=600.0 mode=adaptive_es15@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5109.0284 5242.5171 1.013171e-15 2.494041e-16 2.471756e-01 512 0
 5113.7807 5247.3936 8.065376e-16 1.498422e-16 3.303227e-01 512 0

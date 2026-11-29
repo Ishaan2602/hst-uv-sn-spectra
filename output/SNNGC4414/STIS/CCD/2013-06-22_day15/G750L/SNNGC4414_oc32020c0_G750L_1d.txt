@@ -1,4 +1,4 @@
-# SNNGC4414 oc32020c0 G750L CCD z=0.002388 a2center=895.3 extrsize=19 exptime=58.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# SNNGC4414 oc32020c0 G750L CCD z=0.002388 a2center=895.3 extrsize=19 exptime=58.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5229.2258 5241.7132 -1.295576e-15 2.491548e-15 -3.336798e-01 16912 0
 5234.0898 5246.5888 4.870607e-15 1.480988e-15 1.820804e+00 528 0

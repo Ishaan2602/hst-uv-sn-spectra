@@ -1,25 +1,16 @@
 {
   "sn": "AT2023IUC",
   "sn_type": "SN Ibn",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
     "z": 0.07676,
-    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",
-    "screen": "foreground MW+host ISM, blended at low-res (host-dominated where noted)",
-    "cog_engine": "scripts/ism.py (per-epoch EW/CoG batch)",
-    "data_tier": "nhi_auto_only",
-    "nhi_auto_epoch": {
-      "grating": "G140L",
-      "phase": 9.0
-    }
+    "data_tier": "diagnostic_only",
+    "method": "per-epoch CoG/AOD products in absorption/ dir; see individual *_cog.csv or *_aod.csv",
+    "screen": "foreground ISM diagnostics available but adoption gate not met"
   },
   "absorption": {
-    "note": "foreground MW+host ISM screen, blended at low-res",
-    "N_HI": {
-      "logN": 22.355,
-      "logN_HI_syst_vabs": 0.077,
-      "method": "automated damped Lya",
-      "source": "automated"
-    }
+    "note": "per-epoch diagnostic products in absorption/ dir; no adopted column",
+    "columns": null,
+    "b_kms": null
   }
 }

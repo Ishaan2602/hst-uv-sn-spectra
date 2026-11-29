@@ -1,0 +1,6 @@
+ion,lam,logN,logN_err,status,flag,sig,blend,tau_int,npix
+Si II,1526.707,14.556,0.260,detected,,8.4,,193.69,126
+Fe II,1608.451,14.663,0.583,detected,,4.6,,113.34,133
+Fe II,1611.200,16.852,,upper,<,1.6,,36.83,133
+Al II,1670.787,14.014,,upper,<,0.6,,12.57,139
+Ni II,1751.910,15.897,,upper,<,-1.7,,-36.88,145

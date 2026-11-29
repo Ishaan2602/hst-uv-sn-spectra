@@ -1,9 +1,8 @@
 {
   "sn": "SN2001EH",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "naid_reddening"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -18,9 +17,7 @@
     },
     "emission": {
       "json": "SN2001EH/SN2001EH_emission.json",
-      "plots": [
-        "SN2001EH/emission/SN2001EH_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,
@@ -38,10 +35,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "SN2001EH/SN2001EH_naid_ebv.json",
-      "plots": [
-        "SN2001EH/reddening/SN2001EH_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "SN2001EH/SN2001EH_manifest.json",

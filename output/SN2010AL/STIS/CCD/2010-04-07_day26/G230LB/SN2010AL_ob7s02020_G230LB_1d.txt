@@ -1,4 +1,4 @@
-# SN2010AL ob7s02020 G230LB CCD z=0.017 a2center=519.9 extrsize=15 exptime=1800.0 mode=fixed flags=extended_host
+# SN2010AL ob7s02020 G230LB CCD z=0.017 a2center=519.9 extrsize=15 exptime=1800.0 mode=adaptive_clamphi flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1638.5130 1666.3677 -1.115655e-14 8.068262e-15 -2.983940e-02 16896 0
 1639.8609 1667.7385 -1.282138e-14 7.574872e-15 -3.555904e-02 16384 0

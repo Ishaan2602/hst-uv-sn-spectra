@@ -1,4 +1,4 @@
-# AT2022EYW oetm01030 G750L CCD z=0.009 a2center=895.3 extrsize=17 exptime=100.0 mode=adaptive_es17@0.98 flags=no_defringe(no_flat)
+# AT2022EYW oetm01030 G750L CCD z=0.009 a2center=895.3 extrsize=17 exptime=100.0 mode=adaptive_es17@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5195.7086 5242.4700 5.874258e-16 1.417337e-15 8.363684e-02 512 0
 5200.5410 5247.3458 1.761853e-15 8.681094e-16 6.220418e-01 512 0

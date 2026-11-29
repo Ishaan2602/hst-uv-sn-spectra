@@ -1,4 +1,4 @@
-# PTF11KLY obnd46050 G750L CCD z=0.000804 a2center=510.0 extrsize=25 exptime=80.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# PTF11KLY obnd46050 G750L CCD z=0.000804 a2center=510.0 extrsize=25 exptime=80.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5254.0775 5258.3018 2.440990e-13 1.142304e-14 2.134255e+02 528 0
 5258.9422 5263.1704 1.922522e-13 1.563398e-15 2.034467e+02 512 0

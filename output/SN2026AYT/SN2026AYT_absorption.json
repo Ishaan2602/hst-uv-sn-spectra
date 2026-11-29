@@ -1,10 +1,10 @@
 {
   "sn": "SN2026AYT",
   "sn_type": "SN II",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
     "z": 0.0036,
-    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",
+    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted value",
     "screen": "foreground MW+host ISM, blended at low-res (host-dominated where noted)",
     "cog_engine": "scripts/ism.py (per-epoch EW/CoG batch)",
     "data_tier": "nhi_auto_only",
@@ -16,8 +16,10 @@
   "absorption": {
     "note": "foreground MW+host ISM screen, blended at low-res",
     "N_HI": {
-      "logN": 21.414,
-      "logN_HI_syst_vabs": 0.138,
+      "logN": 21.269,
+      "logN_host": 21.082,
+      "err": 0.197,
+      "logN_HI_syst_vabs": 0.183,
       "method": "automated damped Lya",
       "source": "automated"
     }

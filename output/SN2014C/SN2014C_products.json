@@ -1,18 +1,18 @@
 {
   "sn": "SN2014C",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
   "products": {
     "reduced_spectra": {
       "epoch_native": [
-        "SN2014C/epochs/2015-08-22_day595_native.txt",
-        "SN2014C/epochs/2015-10-22_day655_native.txt"
+        "SN2014C/epochs/2015-08-22_day601_native.txt",
+        "SN2014C/epochs/2015-10-22_day661_native.txt"
       ],
       "epoch_resel": [
-        "SN2014C/epochs/2015-08-22_day595_resel.txt",
-        "SN2014C/epochs/2015-10-22_day655_resel.txt"
+        "SN2014C/epochs/2015-08-22_day601_resel.txt",
+        "SN2014C/epochs/2015-10-22_day661_resel.txt"
       ]
     },
     "emission": {

@@ -1,4 +1,4 @@
-# M82-SN ocb159060 G750L CCD z=0.00068 a2center=904.8 extrsize=25 exptime=200.0 mode=adaptive_clamphi flags=no_defringe(no_flat)
+# M82-SN ocb159060 G750L CCD z=0.00068 a2center=904.8 extrsize=25 exptime=200.0 mode=adaptive_clamphi flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5237.8451 5241.4068 9.817235e-14 4.766144e-15 2.295161e+01 528 0
 5242.7179 5246.2830 5.933677e-14 9.913863e-16 2.443310e+01 512 0

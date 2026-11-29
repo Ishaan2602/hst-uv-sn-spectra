@@ -1,6 +1,6 @@
 {
   "sn": "AT2021J",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism"
@@ -8,11 +8,9 @@
   "products": {
     "reduced_spectra": {
       "epoch_native": [
-        "AT2021J/epochs/2001-04-18_day-7198_native.txt",
         "AT2021J/epochs/2021-01-20_day19_native.txt"
       ],
       "epoch_resel": [
-        "AT2021J/epochs/2001-04-18_day-7198_resel.txt",
         "AT2021J/epochs/2021-01-20_day19_resel.txt"
       ]
     },

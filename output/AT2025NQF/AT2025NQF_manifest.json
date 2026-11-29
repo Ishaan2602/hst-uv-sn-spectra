@@ -13,7 +13,7 @@
     "G750L"
    ],
    "detector": "CCD",
-   "neg_continuum": false,
+   "neg_continuum": true,
    "provenance": {
     "n_exposures": 6,
     "exposures": [

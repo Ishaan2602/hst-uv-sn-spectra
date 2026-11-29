@@ -1,9 +1,8 @@
 {
   "sn": "SN2024XRX",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "naid_reddening"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -18,9 +17,7 @@
     },
     "emission": {
       "json": "SN2024XRX/SN2024XRX_emission.json",
-      "plots": [
-        "SN2024XRX/emission/SN2024XRX_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,
@@ -38,10 +35,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "SN2024XRX/SN2024XRX_naid_ebv.json",
-      "plots": [
-        "SN2024XRX/reddening/SN2024XRX_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "SN2024XRX/SN2024XRX_manifest.json",

@@ -1,6 +1,6 @@
 {
   "sn": "SN2011DH",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -17,10 +17,7 @@
     },
     "emission": {
       "json": "SN2011DH/SN2011DH_emission.json",
-      "plots": [
-        "SN2011DH/emission/SN2011DH_G230L_day303_mgii_diag.png",
-        "SN2011DH/emission/SN2011DH_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,

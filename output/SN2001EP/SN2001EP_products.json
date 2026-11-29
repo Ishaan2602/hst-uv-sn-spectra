@@ -1,9 +1,8 @@
 {
   "sn": "SN2001EP",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "naid_reddening"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -21,6 +20,7 @@
     "emission": {
       "json": "SN2001EP/SN2001EP_emission.json",
       "plots": [
+        "SN2001EP/emission/SN2001EP_G140L_day25_lya_diag.png",
         "SN2001EP/emission/SN2001EP_emission_summary.png"
       ]
     },
@@ -40,10 +40,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "SN2001EP/SN2001EP_naid_ebv.json",
-      "plots": [
-        "SN2001EP/reddening/SN2001EP_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "SN2001EP/SN2001EP_manifest.json",

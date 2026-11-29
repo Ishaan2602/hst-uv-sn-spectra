@@ -1,9 +1,8 @@
 {
   "sn": "SN2021YJA",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "absorption_ism"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -27,17 +26,10 @@
       ]
     },
     "absorption_ism": {
-      "json": "SN2021YJA/SN2021YJA_absorption.json",
-      "cog_csv": [
-        "SN2021YJA/absorption/SN2021YJA_G230LB_day13_cog.csv"
-      ],
-      "line_csv": [
-        "SN2021YJA/absorption/SN2021YJA_G230LB_day13_lines.csv"
-      ],
-      "plots": [
-        "SN2021YJA/absorption/SN2021YJA_G230LB_day13_cog.png",
-        "SN2021YJA/absorption/SN2021YJA_G230LB_day13_cont.png"
-      ]
+      "json": null,
+      "cog_csv": [],
+      "line_csv": [],
+      "plots": []
     },
     "fuv_aod": {
       "json": null,

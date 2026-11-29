@@ -1,6 +1,6 @@
 {
   "sn": "LMC-SN1987A-STIS-2",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -128,7 +128,6 @@
       "plots": [
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G140L_day10040_lya_diag.png",
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G140L_day11294_lya_diag.png",
-        "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G140L_day3742_lya_diag.png",
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G140L_day4614_lya_diag.png",
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G140L_day5327_lya_diag.png",
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G140L_day5624_lya_diag.png",
@@ -140,6 +139,7 @@
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G230L_day3879_mgii_diag.png",
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G230L_day4589_mgii_diag.png",
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G230L_day5279_mgii_diag.png",
+        "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_G230L_day5727_mgii_diag.png",
         "LMC-SN1987A-STIS-2/emission/LMC-SN1987A-STIS-2_emission_summary.png"
       ]
     },

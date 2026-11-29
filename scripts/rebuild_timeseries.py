@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import paths
 import build_products as bp
-from run_full_catalog import EXPL_MJD, EARLY_SKIP
+from paths import EXPL_MJD, EARLY_SKIP, expl_mjd_of
 
 
 def one(row):
@@ -16,10 +16,7 @@ def one(row):
     sndir = os.path.join(paths.OUT, name)
     if not os.path.isdir(sndir):
         return name, 0
-    expl = EXPL_MJD.get(name)
-    if expl is None:
-        dm = row.get('tns_disc_mjd')
-        expl = float(dm) if pd.notna(dm) else None
+    expl = expl_mjd_of(name, row)
     specs = bp.gather_epochs(sndir, 'native', EARLY_SKIP.get(name, ''))
     epochs = bp.cluster_epochs(specs, sndir, 'native', expl, protect=bp._narrow_line_object(name))
     bp.panels(name, epochs, os.path.join(sndir, f'{name}_timeseries.png'), z)

@@ -1,4 +1,4 @@
-# 2024RYV of8b04040 G750L CCD z=0.015 a2center=894.9 extrsize=15 exptime=1072.0 mode=adaptive_es15@0.98 flags=no_defringe(no_flat)
+# 2024RYV of8b04040 G750L CCD z=0.015 a2center=894.9 extrsize=15 exptime=1072.0 mode=adaptive_es15@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5164.0725 5241.5336 2.936672e-16 1.924176e-16 5.787510e-02 512 0
 5168.8769 5246.4100 1.900371e-17 1.044332e-16 5.942164e-03 512 0

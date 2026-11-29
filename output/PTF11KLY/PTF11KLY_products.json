@@ -1,6 +1,6 @@
 {
   "sn": "PTF11KLY",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism"
@@ -41,9 +41,6 @@
     "emission": {
       "json": "PTF11KLY/PTF11KLY_emission.json",
       "plots": [
-        "PTF11KLY/emission/PTF11KLY_G230L_day38_mgii_diag.png",
-        "PTF11KLY/emission/PTF11KLY_G230L_day394_mgii_diag.png",
-        "PTF11KLY/emission/PTF11KLY_G230L_day395_mgii_diag.png",
         "PTF11KLY/emission/PTF11KLY_G230L_day44_mgii_diag.png",
         "PTF11KLY/emission/PTF11KLY_G230L_day58_mgii_diag.png",
         "PTF11KLY/emission/PTF11KLY_emission_summary.png"

@@ -1,4 +1,4 @@
-# LMC-SN1987A-STIS-2 o48z18030 G230L MAMA z=0.0009 a2center=512.3 extrsize=11 exptime=2887.0 mode=fixed flags=center_mismatch(512vs500)
+# LMC-SN1987A-STIS-2 o48z18030 G230L MAMA z=0.0009 a2center=512.3 extrsize=11 exptime=2887.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1574.0466 1575.4632 0.000000e+00 0.000000e+00 1.826720e-03 2564 0
 1575.5888 1577.0068 0.000000e+00 0.000000e+00 9.953001e-04 2564 0

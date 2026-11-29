@@ -1,4 +1,4 @@
-# 2024TVI of8b05010 G230LB CCD z=0.03 a2center=893.4 extrsize=7 exptime=1953.0 mode=adaptive_es7@0.98 flags=none
+# 2024TVI of8b05010 G230LB CCD z=0.03 a2center=893.4 extrsize=7 exptime=1953.0 mode=fixed flags=extended_host
 # rest_wvl obs_wvl flux error net dq mask
 1614.4589 1662.8926 -1.531406e-14 9.046944e-15 -3.490301e-02 16896 0
 1615.7893 1664.2630 -5.513163e-15 7.553570e-15 -1.300665e-02 16384 0

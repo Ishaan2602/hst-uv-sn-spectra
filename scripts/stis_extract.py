@@ -29,16 +29,35 @@ def extrsize_for(grating, detector='CCD'):
     return EXTRSIZE.get(str(grating).upper(), 7 if detector == 'CCD' else 11)
 
 
-def trace_window(detector, grating):
-    # spatial row window to search for the peak. ccd trace sits at E1 (~890-912) or center (~510),
-    # so keep it broad. mama splits by band: fuv ~360-435, nuv ~469-552 (tighten so host/glow at
-    # other rows can't pull the center off the source -- this is the SN2005IP G230L fix).
+def trace_window(detector, grating, crpix2_0=None, hw=18):
+    # spatial row window (0-indexed numpy row) to search for the SN trace.
+    # when FITS header CRPIX2 is valid (already includes SHIFTA2 slit centering), restrict search to
+    # crpix2_0 +- hw so calstis/finder can never jump to MAMA dark glow (row ~500) or off-slit galaxy knots,
+    # while supporting non-standard POS TARG / E1 / aperture placements (e.g. SN1998S & SN1993J CRPIX2 ~ 655).
+    if crpix2_0 is not None and np.isfinite(crpix2_0) and 5 <= crpix2_0 < 1019:
+        return (max(5, int(round(crpix2_0 - hw))), min(1019, int(round(crpix2_0 + hw))))
     g = str(grating or '').upper()
     if detector == 'CCD':
         return (100, 1000)
     if g in ('G140L', 'G140M'):
         return (320, 470)
     return (430, 590)
+
+
+def _mama_good_cols(nx, grating=None, w_col=None):
+    # mask full-slit geocoronal H I Lya (1215.67 A) and O I 1304 A airglow stripes + detector edges
+    # before collapsing MAMA 2D frames along dispersion.
+    good = np.ones(nx, dtype=bool)
+    good[:25] = False
+    good[max(0, nx - 25):] = False
+    g = str(grating or '').upper()
+    if w_col is not None and len(w_col) == nx and g in ('G140L', 'G140M'):
+        good &= ~((w_col >= 1206.0) & (w_col <= 1224.0))
+        good &= ~((w_col >= 1296.0) & (w_col <= 1312.0))
+    elif g == 'G140L' and nx == 1024:
+        good[135:205] = False
+        good[285:345] = False
+    return good
 
 
 def adaptive_extrsize(sci, center, grating, detector, target=0.98, flags=None):
@@ -62,49 +81,72 @@ def adaptive_extrsize(sci, center, grating, detector, target=0.98, flags=None):
     return es, ('adaptive_clamphi' if es == hi and 2 * hw + 1 > hi else f'adaptive_es{es}@{target:.2f}')
 
 
-def find_trace(sci, detector='CCD', extrsize=None, refcol=512, step=40, grating=None):
-    # per-band track the trace across dispersion, fit a deg-2 tilt, report a2center at col 512.
-    # ccd: median a 300-800 col band (drops warm cols). mama: sum all cols (fuv flux is line-only).
+def find_trace(sci, detector='CCD', extrsize=None, refcol=512, step=40, grating=None, crpix2_0=None, w_col=None):
+    # per-band track the trace across dispersion, fit a deg-2 tilt, report 0-indexed a2center at col 512.
+    # ccd: median a 300-800 col band (drops warm cols). mama: sum airglow-masked cols (fuv flux is line-only).
     ny, nx = sci.shape
     extrsize = extrsize or (7 if detector == 'CCD' else 11)
-    coarse = np.nanmedian(sci[:, 300:800], axis=1) if detector == 'CCD' else np.nansum(sci, axis=1)
-    slo, shi = trace_window(detector, grating)
+    mcols = _mama_good_cols(nx, grating=grating, w_col=w_col) if detector != 'CCD' else None
+    coarse = (np.nanmedian(sci[:, 300:800], axis=1) if detector == 'CCD'
+              else np.nansum(sci[:, mcols], axis=1))
+    slo, shi = trace_window(detector, grating, crpix2_0=crpix2_0)
     shi = min(shi, ny)
     c0 = int(np.argmax(coarse[slo:shi]) + slo)
-    bg = np.nanmedian(coarse); sd = np.nanstd(coarse)
+    # estimate local background/scatter inside [slo-25, shi+25] around the aperture rather than across the whole chip
+    blo, bhi = max(5, slo - 25), min(ny - 5, shi + 25)
+    c_loc = coarse[blo:bhi]
+    bg = np.nanmedian(c_loc)
+    q80 = np.nanpercentile(c_loc, 80)
+    sd = 1.4826 * np.nanmedian(np.abs(c_loc[c_loc <= q80] - np.nanmedian(c_loc[c_loc <= q80]))) if (c_loc <= q80).sum() > 5 else np.nanstd(c_loc)
     detect = (coarse[c0] - bg) / (sd + 1e-9)
-    bx, bc = [], []
-    for x0 in range(step, nx - step, step):
-        sub = (np.nanmedian(sci[:, x0 - step // 2:x0 + step // 2], axis=1) if detector == 'CCD'
-               else np.nansum(sci[:, x0 - step // 2:x0 + step // 2], axis=1))
-        lo, hi = max(0, c0 - 25), min(ny, c0 + 25)
-        p = int(np.argmax(sub[lo:hi]) + lo)
-        if (sub[p] - np.nanmedian(sub)) > 3 * np.nanstd(sub):
-            bx.append(x0); bc.append(p)
-    if len(bx) >= 4:
-        coef = np.polyfit(bx, bc, 2)
-        curve = np.polyval(coef, np.arange(nx))
+    flags = []
+    if crpix2_0 is not None and np.isfinite(crpix2_0) and detect < 4.0:
+        # faint/undetected continuum trace: anchor directly at nominal slit center CRPIX2
+        c0 = int(np.clip(round(crpix2_0), 5, ny - 6))
+        curve = np.full(nx, float(crpix2_0))
+        bx = []
+        flags.append('crpix2_anchor')
     else:
-        curve = np.full(nx, float(c0))
-    # read a2center off the trace curve at the reference column. 512 (detector centre) for a full
-    # 1024 frame, which is where x1d anchors. only if that is out of range (a narrow subarray) fall
-    # back to the subarray's OWN centre, not its last column (the edge, where the trace narrows).
+        bx, bc = [], []
+        for x0 in range(step, nx - step, step):
+            if detector == 'CCD':
+                sub = np.nanmedian(sci[:, x0 - step // 2:x0 + step // 2], axis=1)
+            else:
+                bmask = np.zeros(nx, dtype=bool)
+                bmask[x0 - step // 2:x0 + step // 2] = True
+                bmask &= mcols
+                if bmask.sum() < 5:
+                    continue
+                sub = np.nansum(sci[:, bmask], axis=1)
+            lo, hi = max(slo, c0 - 12), min(shi, c0 + 13)
+            if hi <= lo:
+                continue
+            p = int(np.argmax(sub[lo:hi]) + lo)
+            sub_loc = sub[blo:bhi]
+            if (sub[p] - np.nanmedian(sub_loc)) > 3.5 * (1.4826 * np.nanmedian(np.abs(sub_loc - np.nanmedian(sub_loc))) + 1e-9):
+                bx.append(x0); bc.append(p)
+        if len(bx) >= 4:
+            coef = np.polyfit(bx, bc, 2)
+            curve = np.polyval(coef, np.arange(nx))
+        else:
+            curve = np.full(nx, float(c0))
     if refcol >= nx:
         refcol = (nx - 1) // 2
     a2center = float(curve[refcol])
     sub = np.clip(coarse - bg, 0, None); win = 25
-    tot = sub[c0 - win:c0 + win + 1].sum()
-    encl = sub[c0 - extrsize // 2:c0 + extrsize // 2 + 1].sum() / tot if tot > 0 else 0.0
-    cc = np.cumsum(sub[c0 - win:c0 + win + 1]) / tot if tot > 0 else np.zeros(2 * win + 1)
-    rows = np.arange(c0 - win, c0 + win + 1)
-    hw90 = (rows[np.searchsorted(cc, 0.95)] - rows[np.searchsorted(cc, 0.05)]) / 2 if tot > 0 else np.nan
-    flags = []
+    wlo, whi = max(0, c0 - win), min(ny, c0 + win + 1)
+    tot = sub[wlo:whi].sum()
+    elo, ehi = max(0, c0 - extrsize // 2), min(ny, c0 + extrsize // 2 + 1)
+    encl = sub[elo:ehi].sum() / tot if tot > 0 else 0.0
+    cc = np.cumsum(sub[wlo:whi]) / tot if tot > 0 else np.zeros(whi - wlo)
+    rows = np.arange(wlo, whi)
+    hw90 = (rows[min(len(rows)-1, np.searchsorted(cc, 0.95))] - rows[min(len(rows)-1, np.searchsorted(cc, 0.05))]) / 2 if tot > 0 and len(rows) > 1 else np.nan
     if detector == 'MAMA' and detect < 4.5: flags.append('low_detect')
-    if detector == 'CCD' and encl < 0.5:    flags.append('finder_fail')
+    if detector == 'CCD' and encl < 0.5 and 'crpix2_anchor' not in flags: flags.append('finder_fail')
     if hw90 > 6 and detector == 'CCD':      flags.append('extended_host')
-    return {'a2center': round(a2center, 1), 'curve': curve, 'nbands': len(bx),
-            'detect': round(detect, 1), 'encl': round(encl, 3),
-            'hw90': round(hw90, 1) if not np.isnan(hw90) else np.nan, 'flags': flags}
+    return {'a2center': round(float(a2center), 2), 'curve': curve, 'nbands': len(bx),
+            'detect': round(float(detect), 1), 'encl': round(float(encl), 3),
+            'hw90': round(float(hw90), 1) if not np.isnan(hw90) else np.nan, 'flags': flags}
 
 
 def adaptive_bg(sci, center, extrsize, size=10, gap=8, reach=40):
@@ -126,38 +168,43 @@ def adaptive_bg(sci, center, extrsize, size=10, gap=8, reach=40):
     return side(-1), side(+1)
 
 
-def draw_extraction(sci, res, detector='CCD', extrsize=None, title='', save=None):
-    # curved trace + aperture + bg on the 2d, plus the ref-col spatial profile. saves as png.
+def draw_extraction(sci, res, detector='CCD', extrsize=None, title='', save=None, a2_used_0=None, extra_flags=None, grating=None, w_col=None):
+    # curved trace + ACTUAL extracted aperture + bg on the 2d, plus the ref-col spatial profile. saves as png.
     extrsize = extrsize or (7 if detector == 'CCD' else 11)
-    curve = res['curve']; a2 = res['a2center']; nx = sci.shape[1]; xs = np.arange(nx)
+    a2_fnd = res['a2center']
+    a2 = float(a2_used_0) if (a2_used_0 is not None and np.isfinite(a2_used_0)) else a2_fnd
+    curve = res['curve'] + (a2 - a2_fnd)
+    ny, nx = sci.shape; xs = np.arange(nx)
     b1, b2 = adaptive_bg(sci, int(round(a2)), extrsize)
     o1, o2 = b1 - int(round(a2)), b2 - int(round(a2))
     fig, axes = plt.subplots(1, 2, figsize=(15, 5), gridspec_kw={'width_ratios': [3, 1]})
     vlo, vhi = np.nanpercentile(sci, [5, 98])
     axes[0].imshow(sci, origin='lower', aspect='auto', vmin=vlo, vmax=vhi, cmap='gray')
-    axes[0].plot(xs, curve, color='crimson', lw=1.2, label=f'trace (a2c {a2:.1f})')
+    axes[0].plot(xs, curve, color='crimson', lw=1.2, label=f'extracted (a2_1idx {a2+1.0:.1f})')
     axes[0].plot(xs, curve - extrsize / 2, color='crimson', lw=0.6, ls='--')
     axes[0].plot(xs, curve + extrsize / 2, color='crimson', lw=0.6, ls='--')
+    if abs(a2 - a2_fnd) > 1.5:
+        axes[0].plot(xs, res['curve'], color='deepskyblue', lw=0.9, ls=':', label=f'finder ({a2_fnd+1.0:.1f})')
     for off, c, lab in [(o1, 'orange', f'bg1 ({o1:+d})'), (o2, 'gold', f'bg2 ({o2:+d})')]:
         axes[0].plot(xs, curve + off - 5, color=c, lw=0.6)
         axes[0].plot(xs, curve + off + 5, color=c, lw=0.6, label=lab)
-    axes[0].set_ylim(a2 - 45, a2 + 45); axes[0].set_xlim(0, nx)
-    axes[0].set_xlabel('column'); axes[0].set_ylabel('row')
-    axes[0].legend(fontsize=8, loc='upper right')
-    flagtxt = (' FLAGS: ' + ','.join(res['flags'])) if res['flags'] else ''
+    axes[0].set_ylim(max(0, a2 - 45), min(ny, a2 + 45)); axes[0].set_xlim(0, nx)
+    axes[0].set_xlabel('column'); axes[0].set_ylabel('row (0-indexed)')
+    axes[0].legend(fontsize=8, loc='upper right', frameon=True, facecolor='white', framealpha=0.82)
+    all_fl = list(dict.fromkeys(list(res['flags']) + (list(extra_flags) if extra_flags else [])))
+    flagtxt = (' FLAGS: ' + ','.join(all_fl)) if all_fl else ''
     axes[0].set_title(f'{title}  detect {res["detect"]}{flagtxt}', fontsize=9)
-    # rectify each column by the trace tilt before collapsing, otherwise a tilted trace smears the
-    # profile and its peak drifts off the a2center-drawn aperture (the collapse is over many columns).
     shifts = np.round(a2 - curve).astype(int)
     rect = np.empty_like(sci)
     for j in range(nx):
         rect[:, j] = np.roll(sci[:, j], shifts[j])
-    prof = np.nanmedian(rect[:, 300:800], axis=1) if detector == 'CCD' else np.nansum(rect, axis=1)
+    mcols = _mama_good_cols(nx, grating=grating, w_col=w_col) if detector != 'CCD' else None
+    prof = np.nanmedian(rect[:, 300:800], axis=1) if detector == 'CCD' else np.nansum(rect[:, mcols], axis=1)
     axes[1].plot(prof, np.arange(len(prof)), 'k', lw=0.7)
     axes[1].axhspan(a2 - extrsize / 2, a2 + extrsize / 2, color='crimson', alpha=0.2)
     axes[1].axhspan(a2 + o1 - 5, a2 + o1 + 5, color='orange', alpha=0.2)
     axes[1].axhspan(a2 + o2 - 5, a2 + o2 + 5, color='gold', alpha=0.2)
-    axes[1].set_ylim(a2 - 45, a2 + 45); axes[1].set_xlabel('counts'); axes[1].set_title('profile', fontsize=9)
+    axes[1].set_ylim(max(0, a2 - 45), min(ny, a2 + 45)); axes[1].set_xlabel('counts'); axes[1].set_title('profile', fontsize=9)
     plt.tight_layout()
     if save:
         os.makedirs(os.path.dirname(save), exist_ok=True)

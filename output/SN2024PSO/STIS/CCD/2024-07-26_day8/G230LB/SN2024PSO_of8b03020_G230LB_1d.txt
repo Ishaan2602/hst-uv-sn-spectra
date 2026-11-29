@@ -1,4 +1,4 @@
-# SN2024PSO of8b03020 G230LB CCD z=0.018 a2center=893.2 extrsize=7 exptime=1719.9 mode=adaptive_es7@0.98 flags=none
+# SN2024PSO of8b03020 G230LB CCD z=0.018 a2center=893.2 extrsize=7 exptime=1719.9 mode=fixed flags=extended_host
 # rest_wvl obs_wvl flux error net dq mask
 1633.0959 1662.4916 -4.567836e-15 9.812443e-15 -1.027899e-02 16896 0
 1634.4421 1663.8621 -2.687462e-14 8.359441e-15 -6.262689e-02 16384 0

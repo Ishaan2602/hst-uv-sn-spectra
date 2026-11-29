@@ -90,8 +90,10 @@ def ivar_combine(fluxes, errors, clip_k=4.0):
     # can never drop below 2 survivors, so a narrow line (in all exposures) is untouchable. STIS CCD is the main
     # beneficiary (weak CRSPLIT=1/2 rejection leaves ~4.8 spikes/1000px); the reject is detector-agnostic + safe.
     if F.shape[0] >= 3 and clip_k:
-        med = np.nanmedian(F, axis=0)
-        madp = 1.4826 * np.nanmedian(np.abs(F - med[None, :]), axis=0)
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', RuntimeWarning)
+            med = np.nanmedian(F, axis=0)
+            madp = 1.4826 * np.nanmedian(np.abs(F - med[None, :]), axis=0)
         scale = np.fmax(np.where(np.isfinite(E) & (E > 0), E, 0.0), madp[None, :])
         nfin = np.isfinite(F).sum(axis=0)
         rej = np.isfinite(F) & (scale > 0) & (np.abs(F - med[None, :]) > clip_k * scale) & (nfin[None, :] >= 3)
@@ -275,16 +277,66 @@ def resample_fcr(w, f, grid, e=None):
     return fo, eo
 
 
+def exptime_combine(fluxes, errors, exptimes, clip_k=4.0):
+    # HASP-style exposure-time weighted mean for low-count MAMA / COS spectra where Poisson 1/err^2
+    # downward-biases flux by weighting downward count fluctuations more heavily.
+    F = np.vstack(fluxes).astype(float)
+    E = np.vstack(errors).astype(float)
+    T = np.asarray(exptimes, float)[:, None]
+    T = np.where(np.isfinite(T) & (T > 0), T, 1.0)
+    if F.shape[0] >= 3 and clip_k:
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', RuntimeWarning)
+            med = np.nanmedian(F, axis=0)
+            madp = 1.4826 * np.nanmedian(np.abs(F - med[None, :]), axis=0)
+        scale = np.fmax(np.where(np.isfinite(E) & (E > 0), E, 0.0), madp[None, :])
+        nfin = np.isfinite(F).sum(axis=0)
+        rej = np.isfinite(F) & (scale > 0) & (np.abs(F - med[None, :]) > clip_k * scale) & (nfin[None, :] >= 3)
+        nrej = rej.sum(axis=0)
+        rej[:, nrej > (nfin - 2)] = False
+        F = np.where(rej, np.nan, F)
+    ok = np.isfinite(F) & np.isfinite(E) & (E >= 0)
+    wgt = np.where(ok, T, 0.0)
+    den = np.sum(wgt, axis=0)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        comb = np.where(den > 0, np.sum(np.where(ok, F * wgt, 0.0), axis=0) / den, np.nan)
+        cerr = np.where(den > 0, np.sqrt(np.sum(np.where(ok, (wgt * E) ** 2, 0.0), axis=0)) / den, np.nan)
+    return comb, cerr
+
+
+def _insert_gap_nans(w, f, e):
+    # insert explicit NaN marker rows inside internal wavelength gaps (> GAP_K * median dw)
+    # when returning a single native exposure directly without FCR regridding.
+    if len(w) < 3:
+        return w, f, e
+    dw = np.diff(w)
+    med_dw = float(np.median(dw))
+    gaps = np.where(dw > GAP_K * med_dw)[0]
+    if len(gaps) == 0:
+        return w, f, e
+    w_out, f_out, e_out = [], [], []
+    prev = 0
+    for g in gaps:
+        w_out.append(w[prev:g + 1]); f_out.append(f[prev:g + 1]); e_out.append(e[prev:g + 1])
+        n_fill = max(1, int(round((w[g + 1] - w[g]) / med_dw)) - 1)
+        wg = np.linspace(w[g] + med_dw, w[g + 1] - med_dw, n_fill)
+        w_out.append(wg); f_out.append(np.full(n_fill, np.nan)); e_out.append(np.full(n_fill, np.nan))
+        prev = g + 1
+    w_out.append(w[prev:]); f_out.append(f[prev:]); e_out.append(e[prev:])
+    return np.concatenate(w_out), np.concatenate(f_out), np.concatenate(e_out)
+
+
 def _clean_specs(specs, protect=False):
-    # clean + prep each exposure (dq/finite/sort/dedup) and give every leg a std-dev error (median
-    # |flux| placeholder where the x1d had none) so the ivar combine always has weights.
+    # clean + prep each exposure (dq/finite/sort/dedup) and preserve optional exptime (5th tuple item).
     cleaned = []
-    for w, f, e, dq in specs:
+    for sp in specs:
+        w, f, e, dq = sp[0], sp[1], sp[2], sp[3]
+        et = float(sp[4]) if len(sp) > 4 and sp[4] is not None else 1.0
         cw, cf, ce = clean_wf(w, f, e, dq, protect=protect)
         if len(cw) >= 2:
             if ce is None:
                 ce = np.full_like(cf, np.nanmedian(np.abs(cf)) or 1.0)
-            cleaned.append((cw, cf, ce))
+            cleaned.append((cw, cf, ce, et))
     return cleaned
 
 
@@ -294,36 +346,38 @@ def _native_disp(cleaned):
     return float(d) if np.isfinite(d) and d > 0 else None
 
 
-def _coadd_on_step(cleaned, step):
-    # FCR each cleaned exposure onto a uniform grid of the given step over the data range, ivar combine.
+def _coadd_on_step(cleaned, step, exptime_weight=False):
+    # FCR each cleaned exposure onto a uniform grid of the given step over the data range, combine.
     wmin = min(c[0].min() for c in cleaned); wmax = max(c[0].max() for c in cleaned)
     grid = np.arange(np.floor(wmin), np.ceil(wmax) + step, step)
-    fl, er = [], []
-    for cw, cf, ce in cleaned:
+    fl, er, ets = [], [], []
+    for cw, cf, ce, et in cleaned:
         rf, re = resample_fcr(cw, cf, grid, ce)
-        fl.append(rf); er.append(re if re is not None else np.full_like(rf, np.nan))
+        fl.append(rf); er.append(re if re is not None else np.full_like(rf, np.nan)); ets.append(et)
     if len(fl) == 1:
         return grid, fl[0], er[0]
-    comb, cerr = ivar_combine(fl, er)
+    comb, cerr = exptime_combine(fl, er, ets) if exptime_weight else ivar_combine(fl, er)
     return grid, comb, cerr
 
 
-def coadd_native(specs, grating=None, protect=False):
-    # native (raw) per-grating coadd: FCR each exposure onto a 1-native-px grid, ivar combine. the
-    # priority product (raw/native over rebinning). specs = [(w,f,e,dq), ...] observed-frame.
+def coadd_native(specs, grating=None, protect=False, exptime_weight=False):
+    # native (raw) per-grating coadd. for a single exposure, return its exact native x1d grid directly
+    # (inserting NaN gap markers if needed) so FluxConservingResampler never compresses single-exposure errors.
     cleaned = _clean_specs(specs, protect)
     if not cleaned:
         return np.array([]), np.array([]), np.array([])
+    if len(cleaned) == 1:
+        cw, cf, ce, _ = cleaned[0]
+        return _insert_gap_nans(cw, cf, ce)
     d = _native_disp(cleaned)
     if d is None:
         return np.array([]), np.array([]), np.array([])
-    return _coadd_on_step(cleaned, d)
+    return _coadd_on_step(cleaned, d, exptime_weight=exptime_weight)
 
 
-def coadd_resel(specs, grating, cos=False, protect=False):
+def coadd_resel(specs, grating, cos=False, protect=False, exptime_weight=False):
     # per-grating coadd at the resel. COS (cos=True) uses the handbook resel (6px FUV / 3px NUV) from
-    # COS_RESEL; STIS uses 2 native px (near-Nyquist). the grating names G230L/G140L exist on BOTH
-    # instruments, so only trust COS_RESEL when the caller says it's cos - else always 2x native.
+    # COS_RESEL; STIS uses 2 native px (near-Nyquist).
     cleaned = _clean_specs(specs, protect)
     if not cleaned:
         return np.array([]), np.array([]), np.array([])
@@ -331,15 +385,13 @@ def coadd_resel(specs, grating, cos=False, protect=False):
     if step is None:   # stis (any grating), or a cos grating missing from the dict: 2 native px
         d = _native_disp(cleaned)
         step = float(2 * d) if d is not None else 0.1
-    return _coadd_on_step(cleaned, step)
+    return _coadd_on_step(cleaned, step, exptime_weight=exptime_weight)
 
 
 def coadd_exposures(specs, axis=COMMON_AXIS):
-    # specs: list of (w, f, e, dq). per-exposure flux-conserving resample (FCR, like the cos
-    # path) onto the axis, then inverse-variance combine. FCR conserves flux + propagates error right
-    # (np.interp interpolated the error array, wrong); no-op on native low-res, cleans the 1.7x G140L.
     fl, er = [], []
-    for w, f, e, dq in specs:
+    for sp in specs:
+        w, f, e, dq = sp[0], sp[1], sp[2], sp[3]
         cw, cf, ce = clean_wf(w, f, e, dq)
         if len(cw) < 2:
             continue

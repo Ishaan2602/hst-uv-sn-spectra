@@ -1,4 +1,4 @@
-# AT2022ACKO oezi04040 G230L MAMA z=0.0053 a2center=514.0 extrsize=11 exptime=757.0 mode=fixed flags=center_mismatch(514vs502)
+# AT2022ACKO oezi04040 G230L MAMA z=0.0053 a2center=514.0 extrsize=11 exptime=757.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1566.0276 1574.3276 0.000000e+00 0.000000e+00 1.560358e-03 2564 0
 1567.5630 1575.8710 0.000000e+00 0.000000e+00 -1.847009e-03 2564 0

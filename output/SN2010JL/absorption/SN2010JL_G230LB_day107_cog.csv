@@ -1,0 +1,6 @@
+ion,logN,logN_err,n_lines,limit,adopted_eligible,exclude_reason
+Cr II,14.534,2.044,1,,,
+Fe II,14.301,0.627,4,,no,imprecise
+Mg I,12.302,0.437,1,,,
+Mg II,14.006,2.428,2,,,
+Mn II,13.395,0.661,1,,,

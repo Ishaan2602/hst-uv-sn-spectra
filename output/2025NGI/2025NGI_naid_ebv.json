@@ -2,10 +2,14 @@
   "sn": "2025NGI",
   "z": 0.01116,
   "status": "detected+single_epoch,saturated",
-  "ew_a": 2.712,
-  "ew_err": 0.0,
-  "ebv": 0.6825,
-  "ebv_err": 0.0,
+  "ew_a": 2.679,
+  "ew_err": 0.532,
+  "ebv": 0.6742,
+  "ebv_err": 0.1338,
+  "ebv_upper_2sig": 0.9417,
+  "r_est": 3454,
+  "d2_d1_ratio": 3.34,
+  "ebv_poz12": null,
   "n_epochs": 2,
   "n_clean": 1,
   "flags": [
@@ -13,8 +17,8 @@
     "saturated"
   ],
   "tel_inst": "ANU-2.3m / WiFeS",
-  "method": "strategy D: median EW over flat-continuum non-emission epochs -> Stritzinger+2018",
-  "caveat": "coarse ~0.15 mag indicator, +bias, saturates >0.15, NOT used for dereddening",
-  "generated": "2026-09-29",
+  "method": "resolved R >= 2500 multi-epoch flat-continuum median EW -> Stritzinger+2018 & Poznanski+2012",
+  "caveat": "diagnostic cross-check only (never patched into host_ebv.csv).",
+  "generated": "2026-11-28",
   "diag_plot": "2025NGI/reddening/2025NGI_naid_ew.png"
 }

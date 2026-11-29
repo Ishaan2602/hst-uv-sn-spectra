@@ -1,60 +1,934 @@
 {
   "sn": "SN2010JL",
-  "grating": "G160M",
-  "phase": 595.0,
-  "generated": "2026-10-13",
-  "method": "apparent optical depth (Savage&Sembach 1991), host rest frame",
+  "generated": "2026-11-28",
+  "method": "apparent optical depth (Savage&Sembach 1991), host rest frame, neighbor-deblended flanks",
+  "n_spectra": 6,
+  "epochs": [
+    {
+      "grating": "G130M",
+      "phase": 44.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1190.416,
+          "logN_aod": 14.283,
+          "logN_aod_err": 0.358,
+          "status": "detected",
+          "flag": "",
+          "sig": 9.2,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1193.29,
+          "logN_aod": 14.355,
+          "logN_aod_err": 0.22,
+          "status": "detected",
+          "flag": "",
+          "sig": 19.1,
+          "blend": false
+        },
+        {
+          "ion": "N I",
+          "lam": 1199.55,
+          "logN_aod": 15.003,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": -0.8,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1253.811,
+          "logN_aod": 15.809,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 2.0,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1259.517,
+          "logN_aod": 15.428,
+          "logN_aod_err": 0.207,
+          "status": "detected",
+          "flag": "",
+          "sig": 9.8,
+          "blend": true
+        },
+        {
+          "ion": "Si II",
+          "lam": 1260.422,
+          "logN_aod": 13.923,
+          "logN_aod_err": 0.133,
+          "status": "detected",
+          "flag": "",
+          "sig": 21.3,
+          "blend": true
+        },
+        {
+          "ion": "O I",
+          "lam": 1302.168,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -0.8,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1304.37,
+          "logN_aod": 14.352,
+          "logN_aod_err": 0.876,
+          "status": "detected",
+          "flag": "",
+          "sig": 4.4,
+          "blend": true
+        },
+        {
+          "ion": "C II",
+          "lam": 1334.532,
+          "logN_aod": 14.781,
+          "logN_aod_err": 0.41,
+          "status": "detected",
+          "flag": "",
+          "sig": 16.8,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2010JL/absorption/SN2010JL_G130M_day44_aod.png"
+    },
+    {
+      "grating": "G160M",
+      "phase": 44.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1526.707,
+          "logN_aod": 14.361,
+          "logN_aod_err": 0.472,
+          "status": "detected",
+          "flag": "",
+          "sig": 6.4,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1608.451,
+          "logN_aod": 14.394,
+          "logN_aod_err": 1.058,
+          "status": "detected",
+          "flag": "",
+          "sig": 3.0,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1611.2,
+          "logN_aod": 16.929,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 0.1,
+          "blend": false
+        },
+        {
+          "ion": "Al II",
+          "lam": 1670.787,
+          "logN_aod": 13.348,
+          "logN_aod_err": 0.46,
+          "status": "detected",
+          "flag": "",
+          "sig": 8.2,
+          "blend": false
+        },
+        {
+          "ion": "Ni II",
+          "lam": 1751.91,
+          "logN_aod": 16.567,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": -0.3,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2010JL/absorption/SN2010JL_G160M_day44_aod.png"
+    },
+    {
+      "grating": "G130M",
+      "phase": 107.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1190.416,
+          "logN_aod": 14.279,
+          "logN_aod_err": 0.345,
+          "status": "detected",
+          "flag": "",
+          "sig": 9.5,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1193.29,
+          "logN_aod": 14.387,
+          "logN_aod_err": 0.178,
+          "status": "detected",
+          "flag": "",
+          "sig": 18.8,
+          "blend": false
+        },
+        {
+          "ion": "N I",
+          "lam": 1199.55,
+          "logN_aod": 14.064,
+          "logN_aod_err": 0.566,
+          "status": "detected",
+          "flag": "",
+          "sig": 3.9,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1253.811,
+          "logN_aod": 15.008,
+          "logN_aod_err": 0.925,
+          "status": "detected",
+          "flag": "",
+          "sig": 3.6,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1259.517,
+          "logN_aod": 15.559,
+          "logN_aod_err": 0.105,
+          "status": "detected",
+          "flag": "",
+          "sig": 13.9,
+          "blend": true
+        },
+        {
+          "ion": "Si II",
+          "lam": 1260.422,
+          "logN_aod": 13.94,
+          "logN_aod_err": 0.139,
+          "status": "detected",
+          "flag": "",
+          "sig": 19.4,
+          "blend": true
+        },
+        {
+          "ion": "O I",
+          "lam": 1302.168,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -0.6,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1304.37,
+          "logN_aod": 14.536,
+          "logN_aod_err": 0.502,
+          "status": "detected",
+          "flag": "",
+          "sig": 10.2,
+          "blend": true
+        },
+        {
+          "ion": "C II",
+          "lam": 1334.532,
+          "logN_aod": 14.877,
+          "logN_aod_err": 0.226,
+          "status": "detected",
+          "flag": "",
+          "sig": 22.8,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2010JL/absorption/SN2010JL_G130M_day107_aod.png"
+    },
+    {
+      "grating": "G160M",
+      "phase": 107.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1526.707,
+          "logN_aod": 14.523,
+          "logN_aod_err": 0.197,
+          "status": "detected",
+          "flag": "",
+          "sig": 13.5,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1608.451,
+          "logN_aod": 14.435,
+          "logN_aod_err": 0.702,
+          "status": "detected",
+          "flag": "",
+          "sig": 4.3,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1611.2,
+          "logN_aod": 16.712,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 2.7,
+          "blend": false
+        },
+        {
+          "ion": "Al II",
+          "lam": 1670.787,
+          "logN_aod": 13.337,
+          "logN_aod_err": 0.423,
+          "status": "detected",
+          "flag": "",
+          "sig": 8.0,
+          "blend": false
+        },
+        {
+          "ion": "Ni II",
+          "lam": 1751.91,
+          "logN_aod": null,
+          "logN_aod_err": null,
+          "status": "emission_contam",
+          "flag": "",
+          "sig": -1.5,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2010JL/absorption/SN2010JL_G160M_day107_aod.png"
+    },
+    {
+      "grating": "G130M",
+      "phase": 620.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1190.416,
+          "logN_aod": 14.387,
+          "logN_aod_err": 0.212,
+          "status": "detected",
+          "flag": "",
+          "sig": 11.4,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1193.29,
+          "logN_aod": 14.467,
+          "logN_aod_err": 0.119,
+          "status": "detected",
+          "flag": "",
+          "sig": 21.7,
+          "blend": false
+        },
+        {
+          "ion": "N I",
+          "lam": 1199.55,
+          "logN_aod": 14.431,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 0.6,
+          "blend": false
+        },
+        {
+          "ion": "N I",
+          "lam": 1200.223,
+          "logN_aod": 14.813,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 1.2,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1250.584,
+          "logN_aod": 15.344,
+          "logN_aod_err": 0.592,
+          "status": "detected",
+          "flag": "",
+          "sig": 4.6,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1253.811,
+          "logN_aod": 14.94,
+          "logN_aod_err": 0.894,
+          "status": "detected",
+          "flag": "",
+          "sig": 3.4,
+          "blend": false
+        },
+        {
+          "ion": "S II",
+          "lam": 1259.517,
+          "logN_aod": 15.302,
+          "logN_aod_err": 0.162,
+          "status": "detected",
+          "flag": "",
+          "sig": 8.0,
+          "blend": true
+        },
+        {
+          "ion": "Si II",
+          "lam": 1260.422,
+          "logN_aod": 13.938,
+          "logN_aod_err": 0.079,
+          "status": "saturated",
+          "flag": ">",
+          "sig": 18.3,
+          "blend": true
+        },
+        {
+          "ion": "O I",
+          "lam": 1302.168,
+          "logN_aod": 14.699,
+          "logN_aod_err": 0.644,
+          "status": "detected",
+          "flag": "",
+          "sig": 5.4,
+          "blend": false
+        },
+        {
+          "ion": "Si II",
+          "lam": 1304.37,
+          "logN_aod": 14.549,
+          "logN_aod_err": 0.322,
+          "status": "detected",
+          "flag": "",
+          "sig": 10.2,
+          "blend": true
+        },
+        {
+          "ion": "C II",
+          "lam": 1334.532,
+          "logN_aod": 14.89,
+          "logN_aod_err": 0.167,
+          "status": "detected",
+          "flag": "",
+          "sig": 17.8,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2010JL/absorption/SN2010JL_G130M_day620_aod.png"
+    },
+    {
+      "grating": "G160M",
+      "phase": 620.0,
+      "lines": [
+        {
+          "ion": "Si II",
+          "lam": 1526.707,
+          "logN_aod": 14.556,
+          "logN_aod_err": 0.26,
+          "status": "detected",
+          "flag": "",
+          "sig": 8.4,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1608.451,
+          "logN_aod": 14.663,
+          "logN_aod_err": 0.583,
+          "status": "detected",
+          "flag": "",
+          "sig": 4.6,
+          "blend": false
+        },
+        {
+          "ion": "Fe II",
+          "lam": 1611.2,
+          "logN_aod": 16.852,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 1.6,
+          "blend": false
+        },
+        {
+          "ion": "Al II",
+          "lam": 1670.787,
+          "logN_aod": 14.014,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": 0.6,
+          "blend": false
+        },
+        {
+          "ion": "Ni II",
+          "lam": 1751.91,
+          "logN_aod": 15.897,
+          "logN_aod_err": null,
+          "status": "upper",
+          "flag": "<",
+          "sig": -1.7,
+          "blend": false
+        }
+      ],
+      "diag_plot": "SN2010JL/absorption/SN2010JL_G160M_day620_aod.png"
+    }
+  ],
+  "grating": "G130M",
+  "phase": 44.0,
   "lines": [
     {
       "ion": "Si II",
+      "lam": 1190.416,
+      "logN_aod": 14.283,
+      "logN_aod_err": 0.358,
+      "status": "detected",
+      "flag": "",
+      "sig": 9.2,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1193.29,
+      "logN_aod": 14.355,
+      "logN_aod_err": 0.22,
+      "status": "detected",
+      "flag": "",
+      "sig": 19.1,
+      "blend": false
+    },
+    {
+      "ion": "N I",
+      "lam": 1199.55,
+      "logN_aod": 15.003,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": -0.8,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1253.811,
+      "logN_aod": 15.809,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": 2.0,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1259.517,
+      "logN_aod": 15.428,
+      "logN_aod_err": 0.207,
+      "status": "detected",
+      "flag": "",
+      "sig": 9.8,
+      "blend": true
+    },
+    {
+      "ion": "Si II",
+      "lam": 1260.422,
+      "logN_aod": 13.923,
+      "logN_aod_err": 0.133,
+      "status": "detected",
+      "flag": "",
+      "sig": 21.3,
+      "blend": true
+    },
+    {
+      "ion": "O I",
+      "lam": 1302.168,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -0.8,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1304.37,
+      "logN_aod": 14.352,
+      "logN_aod_err": 0.876,
+      "status": "detected",
+      "flag": "",
+      "sig": 4.4,
+      "blend": true
+    },
+    {
+      "ion": "C II",
+      "lam": 1334.532,
+      "logN_aod": 14.781,
+      "logN_aod_err": 0.41,
+      "status": "detected",
+      "flag": "",
+      "sig": 16.8,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
       "lam": 1526.707,
-      "logN_aod": 14.076,
-      "logN_aod_err": 0.907,
-      "status": "saturated",
-      "flag": ">",
-      "sig": 3.1,
+      "logN_aod": 14.361,
+      "logN_aod_err": 0.472,
+      "status": "detected",
+      "flag": "",
+      "sig": 6.4,
       "blend": false
     },
     {
       "ion": "Fe II",
       "lam": 1608.451,
-      "logN_aod": 14.474,
-      "logN_aod_err": null,
-      "status": "upper",
-      "flag": "<",
-      "sig": 0.9,
+      "logN_aod": 14.394,
+      "logN_aod_err": 1.058,
+      "status": "detected",
+      "flag": "",
+      "sig": 3.0,
       "blend": false
     },
     {
       "ion": "Fe II",
       "lam": 1611.2,
-      "logN_aod": 16.092,
+      "logN_aod": 16.929,
       "logN_aod_err": null,
       "status": "upper",
       "flag": "<",
-      "sig": 0.9,
+      "sig": 0.1,
       "blend": false
     },
     {
       "ion": "Al II",
       "lam": 1670.787,
-      "logN_aod": 12.954,
-      "logN_aod_err": null,
-      "status": "upper",
-      "flag": "<",
-      "sig": -5.5,
+      "logN_aod": 13.348,
+      "logN_aod_err": 0.46,
+      "status": "detected",
+      "flag": "",
+      "sig": 8.2,
       "blend": false
     },
     {
       "ion": "Ni II",
       "lam": 1751.91,
-      "logN_aod": 14.706,
+      "logN_aod": 16.567,
       "logN_aod_err": null,
       "status": "upper",
       "flag": "<",
-      "sig": -5.0,
+      "sig": -0.3,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1190.416,
+      "logN_aod": 14.279,
+      "logN_aod_err": 0.345,
+      "status": "detected",
+      "flag": "",
+      "sig": 9.5,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1193.29,
+      "logN_aod": 14.387,
+      "logN_aod_err": 0.178,
+      "status": "detected",
+      "flag": "",
+      "sig": 18.8,
+      "blend": false
+    },
+    {
+      "ion": "N I",
+      "lam": 1199.55,
+      "logN_aod": 14.064,
+      "logN_aod_err": 0.566,
+      "status": "detected",
+      "flag": "",
+      "sig": 3.9,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1253.811,
+      "logN_aod": 15.008,
+      "logN_aod_err": 0.925,
+      "status": "detected",
+      "flag": "",
+      "sig": 3.6,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1259.517,
+      "logN_aod": 15.559,
+      "logN_aod_err": 0.105,
+      "status": "detected",
+      "flag": "",
+      "sig": 13.9,
+      "blend": true
+    },
+    {
+      "ion": "Si II",
+      "lam": 1260.422,
+      "logN_aod": 13.94,
+      "logN_aod_err": 0.139,
+      "status": "detected",
+      "flag": "",
+      "sig": 19.4,
+      "blend": true
+    },
+    {
+      "ion": "O I",
+      "lam": 1302.168,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -0.6,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1304.37,
+      "logN_aod": 14.536,
+      "logN_aod_err": 0.502,
+      "status": "detected",
+      "flag": "",
+      "sig": 10.2,
+      "blend": true
+    },
+    {
+      "ion": "C II",
+      "lam": 1334.532,
+      "logN_aod": 14.877,
+      "logN_aod_err": 0.226,
+      "status": "detected",
+      "flag": "",
+      "sig": 22.8,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1526.707,
+      "logN_aod": 14.523,
+      "logN_aod_err": 0.197,
+      "status": "detected",
+      "flag": "",
+      "sig": 13.5,
+      "blend": false
+    },
+    {
+      "ion": "Fe II",
+      "lam": 1608.451,
+      "logN_aod": 14.435,
+      "logN_aod_err": 0.702,
+      "status": "detected",
+      "flag": "",
+      "sig": 4.3,
+      "blend": false
+    },
+    {
+      "ion": "Fe II",
+      "lam": 1611.2,
+      "logN_aod": 16.712,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": 2.7,
+      "blend": false
+    },
+    {
+      "ion": "Al II",
+      "lam": 1670.787,
+      "logN_aod": 13.337,
+      "logN_aod_err": 0.423,
+      "status": "detected",
+      "flag": "",
+      "sig": 8.0,
+      "blend": false
+    },
+    {
+      "ion": "Ni II",
+      "lam": 1751.91,
+      "logN_aod": null,
+      "logN_aod_err": null,
+      "status": "emission_contam",
+      "flag": "",
+      "sig": -1.5,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1190.416,
+      "logN_aod": 14.387,
+      "logN_aod_err": 0.212,
+      "status": "detected",
+      "flag": "",
+      "sig": 11.4,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1193.29,
+      "logN_aod": 14.467,
+      "logN_aod_err": 0.119,
+      "status": "detected",
+      "flag": "",
+      "sig": 21.7,
+      "blend": false
+    },
+    {
+      "ion": "N I",
+      "lam": 1199.55,
+      "logN_aod": 14.431,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": 0.6,
+      "blend": false
+    },
+    {
+      "ion": "N I",
+      "lam": 1200.223,
+      "logN_aod": 14.813,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": 1.2,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1250.584,
+      "logN_aod": 15.344,
+      "logN_aod_err": 0.592,
+      "status": "detected",
+      "flag": "",
+      "sig": 4.6,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1253.811,
+      "logN_aod": 14.94,
+      "logN_aod_err": 0.894,
+      "status": "detected",
+      "flag": "",
+      "sig": 3.4,
+      "blend": false
+    },
+    {
+      "ion": "S II",
+      "lam": 1259.517,
+      "logN_aod": 15.302,
+      "logN_aod_err": 0.162,
+      "status": "detected",
+      "flag": "",
+      "sig": 8.0,
+      "blend": true
+    },
+    {
+      "ion": "Si II",
+      "lam": 1260.422,
+      "logN_aod": 13.938,
+      "logN_aod_err": 0.079,
+      "status": "saturated",
+      "flag": ">",
+      "sig": 18.3,
+      "blend": true
+    },
+    {
+      "ion": "O I",
+      "lam": 1302.168,
+      "logN_aod": 14.699,
+      "logN_aod_err": 0.644,
+      "status": "detected",
+      "flag": "",
+      "sig": 5.4,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1304.37,
+      "logN_aod": 14.549,
+      "logN_aod_err": 0.322,
+      "status": "detected",
+      "flag": "",
+      "sig": 10.2,
+      "blend": true
+    },
+    {
+      "ion": "C II",
+      "lam": 1334.532,
+      "logN_aod": 14.89,
+      "logN_aod_err": 0.167,
+      "status": "detected",
+      "flag": "",
+      "sig": 17.8,
+      "blend": false
+    },
+    {
+      "ion": "Si II",
+      "lam": 1526.707,
+      "logN_aod": 14.556,
+      "logN_aod_err": 0.26,
+      "status": "detected",
+      "flag": "",
+      "sig": 8.4,
+      "blend": false
+    },
+    {
+      "ion": "Fe II",
+      "lam": 1608.451,
+      "logN_aod": 14.663,
+      "logN_aod_err": 0.583,
+      "status": "detected",
+      "flag": "",
+      "sig": 4.6,
+      "blend": false
+    },
+    {
+      "ion": "Fe II",
+      "lam": 1611.2,
+      "logN_aod": 16.852,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": 1.6,
+      "blend": false
+    },
+    {
+      "ion": "Al II",
+      "lam": 1670.787,
+      "logN_aod": 14.014,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": 0.6,
+      "blend": false
+    },
+    {
+      "ion": "Ni II",
+      "lam": 1751.91,
+      "logN_aod": 15.897,
+      "logN_aod_err": null,
+      "status": "upper",
+      "flag": "<",
+      "sig": -1.7,
       "blend": false
     }
-  ],
-  "diag_plot": "SN2010JL/absorption/SN2010JL_G160M_day595_aod.png"
+  ]
 }

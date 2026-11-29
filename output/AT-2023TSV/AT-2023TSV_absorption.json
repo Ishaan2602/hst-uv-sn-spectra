@@ -1,10 +1,10 @@
 {
   "sn": "AT-2023TSV",
   "sn_type": "",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
     "z": 0.028,
-    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted epoch",
+    "method": "EW -> curve-of-growth metal columns; automated pipeline (ism.py), adopted value",
     "screen": "foreground MW+host ISM, blended at low-res (host-dominated where noted)",
     "cog_engine": "scripts/ism.py (per-epoch EW/CoG batch)",
     "data_tier": "nhi_auto_only",
@@ -16,8 +16,10 @@
   "absorption": {
     "note": "foreground MW+host ISM screen, blended at low-res",
     "N_HI": {
-      "logN": 20.019,
-      "logN_HI_syst_vabs": 0.254,
+      "logN": 20.459,
+      "logN_host": 19.899,
+      "err": 0.211,
+      "logN_HI_syst_vabs": 0.196,
       "method": "automated damped Lya",
       "source": "automated"
     }

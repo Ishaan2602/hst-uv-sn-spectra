@@ -1,10 +1,8 @@
 {
   "sn": "TESS-SN",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "absorption_ism",
-    "fuv_aod"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -23,26 +21,18 @@
     },
     "emission": {
       "json": "TESS-SN/TESS-SN_emission.json",
-      "plots": [
-        "TESS-SN/emission/TESS-SN_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
-      "json": "TESS-SN/TESS-SN_absorption.json",
+      "json": null,
       "cog_csv": [],
       "line_csv": [],
       "plots": []
     },
     "fuv_aod": {
-      "json": "TESS-SN/TESS-SN_fuv_aod.json",
-      "aod_csv": [
-        "TESS-SN/absorption/TESS-SN_G130M_day5_aod.csv",
-        "TESS-SN/absorption/TESS-SN_G160M_day5_aod.csv"
-      ],
-      "plots": [
-        "TESS-SN/absorption/TESS-SN_G130M_day5_aod.png",
-        "TESS-SN/absorption/TESS-SN_G160M_day5_aod.png"
-      ]
+      "json": null,
+      "aod_csv": [],
+      "plots": []
     },
     "lya_nhi": {
       "json": null,

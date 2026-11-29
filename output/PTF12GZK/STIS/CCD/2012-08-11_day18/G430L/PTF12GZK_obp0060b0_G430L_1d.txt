@@ -1,4 +1,4 @@
-# PTF12GZK obp0060b0 G430L CCD z=0.014 a2center=894.7 extrsize=11 exptime=402.0 mode=adaptive_es11@0.98 flags=none
+# PTF12GZK obp0060b0 G430L CCD z=0.014 a2center=894.7 extrsize=11 exptime=402.0 mode=adaptive_es9@0.98 flags=none
 # rest_wvl obs_wvl flux error net dq mask
 2845.9189 2885.7618 -7.838233e-15 1.463024e-14 -4.040995e-02 16912 0
 2848.6259 2888.5067 -1.249418e-16 1.049811e-14 -8.607339e-04 16896 0

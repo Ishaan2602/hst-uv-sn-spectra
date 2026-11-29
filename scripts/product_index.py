@@ -63,31 +63,36 @@ def index_one(sn_dir):
 
 
 def sweep_orphans(sn_dir):
-    # fix product JSONs whose SN-prefix casing does not match the directory name (old lowercase names left by
+    # fix product files whose SN-prefix casing does not match the directory name (old lowercase names left by
     # pre-uppercase reruns). the filesystem here is case-INSENSITIVE, so os.path.exists cannot tell the two
-    # casings apart; use the EXACT-case names from os.listdir instead. rule: if the correctly-cased sibling
-    # ALSO exists (exact case) the miscased one is a true orphan -> remove; otherwise it is the LIVE product
-    # -> rename via a temp name (a direct rename to a case-only-different target is a no-op on this FS).
+    # casings apart; use the EXACT-case names from os.listdir instead.
     sn = os.path.basename(sn_dir)
-    listing = set(os.listdir(sn_dir))               # exact casing as stored on disk
     removed = []; renamed = []
-    for b in list(listing):
-        if not b.endswith(".json"):
+    for sub in ("", "emission", "absorption", "reddening"):
+        tdir = os.path.join(sn_dir, sub) if sub else sn_dir
+        if not os.path.isdir(tdir):
             continue
-        if b.startswith(sn + "_") or not b.lower().startswith(sn.lower() + "_"):
-            continue                                # correctly cased, or unrelated
-        correct = sn + "_" + b[len(sn) + 1:]
-        if correct in listing:
-            os.remove(os.path.join(sn_dir, b)); removed.append(b)     # true orphan
-        else:
-            tmp = os.path.join(sn_dir, b + ".casefix")
-            os.rename(os.path.join(sn_dir, b), tmp)
-            os.rename(tmp, os.path.join(sn_dir, correct)); renamed.append((b, correct))
+        listing = set(os.listdir(tdir))
+        for b in list(listing):
+            if not b.endswith((".json", ".png", ".csv")):
+                continue
+            if b.startswith(sn + "_") or not b.lower().startswith(sn.lower() + "_"):
+                continue
+            correct = sn + "_" + b[len(sn) + 1:]
+            rel_b = f"{sub}/{b}" if sub else b
+            rel_c = f"{sub}/{correct}" if sub else correct
+            if correct in listing:
+                os.remove(os.path.join(tdir, b)); removed.append(rel_b)
+            else:
+                tmp = os.path.join(tdir, b + ".casefix")
+                os.rename(os.path.join(tdir, b), tmp)
+                os.rename(tmp, os.path.join(tdir, correct)); renamed.append((rel_b, rel_c))
     return removed, renamed
 
 
 def run(names=None, sweep=True):
-    dirs = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d)))
+    dirs = sorted(d for d in os.listdir(OUT)
+                  if os.path.isdir(os.path.join(OUT, d)) and d.lower() != "logs")
     if names:
         want = {n.upper() for n in names}
         dirs = [d for d in dirs if d.upper() in want]

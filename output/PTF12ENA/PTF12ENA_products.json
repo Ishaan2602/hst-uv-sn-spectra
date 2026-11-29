@@ -1,9 +1,8 @@
 {
   "sn": "PTF12ENA",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "absorption_ism"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -18,22 +17,13 @@
     },
     "emission": {
       "json": "PTF12ENA/PTF12ENA_emission.json",
-      "plots": [
-        "PTF12ENA/emission/PTF12ENA_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
-      "json": "PTF12ENA/PTF12ENA_absorption.json",
-      "cog_csv": [
-        "PTF12ENA/absorption/PTF12ENA_G230LB_day26_cog.csv"
-      ],
-      "line_csv": [
-        "PTF12ENA/absorption/PTF12ENA_G230LB_day26_lines.csv"
-      ],
-      "plots": [
-        "PTF12ENA/absorption/PTF12ENA_G230LB_day26_cog.png",
-        "PTF12ENA/absorption/PTF12ENA_G230LB_day26_cont.png"
-      ]
+      "json": null,
+      "cog_csv": [],
+      "line_csv": [],
+      "plots": []
     },
     "fuv_aod": {
       "json": null,

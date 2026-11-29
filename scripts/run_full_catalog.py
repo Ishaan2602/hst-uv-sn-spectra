@@ -14,18 +14,10 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 # default 4 workers keeps us under MAST's concurrent-request threshold.
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-from paths import CATALOG as CLEAN, OUT
+from paths import CATALOG as CLEAN, OUT, EXPL_MJD, EARLY_SKIP
 DATA = os.path.join(ROOT, 'data')
 COSRED = os.path.join(DATA, 'cos_catalog', 'reduced')
 PY = sys.executable
-
-# explosion-epoch override (mjd) for the day-phase labels. 2023IXF has a well-determined explosion
-# epoch (better than discovery); every other SN falls back to its TNS discovery date (tns_disc_mjd
-# from the cleaned catalog), i.e. the labels are "days since TNS discovery".
-EXPL_MJD = {'SN2023IXF': 60082.79}
-
-# SNe where early-time data is pre-reduced and should not be re-downloaded or reduced.
-EARLY_SKIP = {'SN2023IXF': os.path.join(DATA, 'earlytime_2023ixf')}
 
 
 def sh(args, log):

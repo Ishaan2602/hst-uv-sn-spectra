@@ -1,9 +1,9 @@
 {
   "sn": "SN2012CG",
   "sn_type": "SN Ia",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
-    "z": 0.001,
+    "z": 0.001458,
     "data_tier": "diagnostic_only",
     "method": "per-epoch CoG/AOD products in absorption/ dir; see individual *_cog.csv or *_aod.csv",
     "screen": "foreground ISM diagnostics available but adoption gate not met"

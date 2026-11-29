@@ -1,9 +1,9 @@
 {
  "sn": "SN2009IP",
- "z": 0.006,
+ "z": 0.00572,
  "instrument": "COS",
  "epochs": {
-  "FUV/2012-11-05_day1167": {
+  "FUV/2012-11-05_day43": {
    "gratings": [
     "G130M",
     "G160M"

@@ -1,6 +1,6 @@
 {
   "sn": "SN2002AP",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -28,8 +28,8 @@
     "emission": {
       "json": "SN2002AP/SN2002AP_emission.json",
       "plots": [
+        "SN2002AP/emission/SN2002AP_G140L_day343_lya_diag.png",
         "SN2002AP/emission/SN2002AP_G230LB_day4_mgii_diag.png",
-        "SN2002AP/emission/SN2002AP_G230L_day211_mgii_diag.png",
         "SN2002AP/emission/SN2002AP_emission_summary.png"
       ]
     },

@@ -1,4 +1,4 @@
-# M82-SN ocb156010 G230L MAMA z=0.00068 a2center=537.4 extrsize=11 exptime=2255.0 mode=fixed flags=center_mismatch(537vs524)
+# M82-SN ocb156010 G230L MAMA z=0.00068 a2center=537.4 extrsize=11 exptime=2255.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1571.0299 1572.0982 0.000000e+00 0.000000e+00 -4.200434e-04 2564 0
 1572.5725 1573.6419 0.000000e+00 0.000000e+00 -3.175688e-05 2564 0

@@ -1,5 +1,5 @@
 ion,logN,logN_err,n_lines,limit,adopted_eligible,exclude_reason
-Fe II,14.990,0.046,5,,no,type_Ia_photosphere
-Mg I,12.903,0.077,1,,,
-Mg II,15.773,0.028,2,>,,
-Mn II,13.664,0.051,3,,,
+Fe II,15.025,0.076,5,,no,type_Ia_photosphere
+Mg I,12.760,0.021,1,,,
+Mg II,14.520,,2,>,,
+Mn II,13.768,0.046,3,,,

@@ -1,4 +1,4 @@
-# SN2022WSP oemz22030 G230L MAMA z=0.007318 a2center=507.0 extrsize=11 exptime=2736.0 mode=fixed flags=low_detect
+# SN2022WSP oemz22030 G230L MAMA z=0.007318 a2center=507.0 extrsize=11 exptime=2736.0 mode=fixed flags=crpix2_anchor,low_detect,visit_sibling_anchor
 # rest_wvl obs_wvl flux error net dq mask
 1567.0763 1578.5442 0.000000e+00 0.000000e+00 -7.089434e-03 2580 0
 1568.6085 1580.0876 -2.358760e-13 1.065201e-13 -7.610201e-03 2564 0

@@ -1,0 +1,6 @@
+ion,lam,logN,logN_err,status,flag,sig,blend,tau_int,npix
+Si II,1526.707,,,emission_contam,,-3.1,,-72.85,125
+Fe II,1608.451,,,emission_contam,,-38.5,,-592.53,132
+Fe II,1611.200,,,emission_contam,,-28.5,,-465.62,132
+Al II,1670.787,,,emission_contam,,-14.7,,-305.38,138
+Ni II,1751.910,,,emission_contam,,-27.2,,-453.08,144

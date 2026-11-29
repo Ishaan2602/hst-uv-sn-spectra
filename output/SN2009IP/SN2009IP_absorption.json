@@ -1,9 +1,9 @@
 {
   "sn": "SN2009IP",
   "sn_type": "SN IIn",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "provenance": {
-    "z": 0.006,
+    "z": 0.00572,
     "data_tier": "diagnostic_only",
     "method": "per-epoch CoG/AOD products in absorption/ dir; see individual *_cog.csv or *_aod.csv",
     "screen": "foreground ISM diagnostics available but adoption gate not met"

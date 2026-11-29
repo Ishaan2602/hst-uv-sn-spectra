@@ -2,7 +2,7 @@
  "sn": "PSN2037+6607",
  "instruments": {
   "STIS": {
-   "z": 0.0
+   "z": 0.00475
   }
  },
  "epochs": {
@@ -92,7 +92,7 @@
     "G230L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 5,
     "exposures": [

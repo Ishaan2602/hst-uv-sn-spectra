@@ -1,4 +1,4 @@
-# SN2010AL ob7s03070 G750L CCD z=0.017 a2center=510.0 extrsize=15 exptime=700.0 mode=fixed flags=extended_host,no_defringe(no_flat)
+# SN2010AL ob7s03070 G750L CCD z=0.017 a2center=510.0 extrsize=15 exptime=700.0 mode=fixed flags=extended_host,defringed
 # rest_wvl obs_wvl flux error net dq mask
 5168.9542 5256.8265 -4.249997e-17 8.758798e-17 -4.503591e-02 528 0
 5173.7410 5261.6946 3.106010e-17 5.008601e-17 1.220394e-02 512 0

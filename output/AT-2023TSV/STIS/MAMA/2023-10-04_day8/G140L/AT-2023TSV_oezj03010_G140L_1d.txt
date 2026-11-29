@@ -1,4 +1,4 @@
-# AT-2023TSV oezj03010 G140L MAMA z=0.028 a2center=95.3 extrsize=11 exptime=2104.0 mode=fixed flags=low_detect,center_mismatch(95vs428)
+# AT-2023TSV oezj03010 G140L MAMA z=0.028 a2center=95.3 extrsize=11 exptime=2104.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1090.8530 1121.3968 0.000000e+00 0.000000e+00 -6.861352e-05 2564 0
 1091.4192 1121.9789 0.000000e+00 0.000000e+00 -6.861352e-05 2564 0

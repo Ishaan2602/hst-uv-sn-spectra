@@ -1,4 +1,4 @@
-# AT2025SCW ofhg04020 G750L CCD z=0.01 a2center=894.8 extrsize=15 exptime=851.0 mode=adaptive_es15@0.98 flags=no_defringe(no_flat)
+# AT2025SCW ofhg04020 G750L CCD z=0.01 a2center=894.8 extrsize=15 exptime=851.0 mode=adaptive_es15@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5189.5071 5241.4022 1.143471e-15 2.954230e-16 2.275418e-01 528 0
 5194.3351 5246.2785 5.247099e-16 1.324750e-16 1.900418e-01 512 0

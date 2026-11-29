@@ -1,4 +1,4 @@
-# ZTF25ABVBCZT ofgd05060 G750L CCD z=0.014677 a2center=894.9 extrsize=15 exptime=1040.0 mode=adaptive_es15@0.98 flags=no_defringe(no_flat)
+# ZTF25ABVBCZT ofgd05060 G750L CCD z=0.014677 a2center=894.9 extrsize=15 exptime=1040.0 mode=adaptive_es15@0.98 flags=defringed
 # rest_wvl obs_wvl flux error net dq mask
 5166.4963 5242.3250 9.303443e-18 1.719547e-16 4.495010e-04 512 0
 5171.3021 5247.2013 -7.228628e-17 1.022254e-16 -3.107998e-02 512 0

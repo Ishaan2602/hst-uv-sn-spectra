@@ -1,13 +1,17 @@
 {
   "sn": "PS15DPQ-AS-OFFSET",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
   "products": {
     "reduced_spectra": {
-      "epoch_native": [],
-      "epoch_resel": []
+      "epoch_native": [
+        "PS15DPQ-AS-OFFSET/epochs/2017-11-25_day698_native.txt"
+      ],
+      "epoch_resel": [
+        "PS15DPQ-AS-OFFSET/epochs/2017-11-25_day698_resel.txt"
+      ]
     },
     "emission": {
       "json": "PS15DPQ-AS-OFFSET/PS15DPQ-AS-OFFSET_emission.json",
@@ -37,6 +41,6 @@
       "stis": "PS15DPQ-AS-OFFSET/PS15DPQ-AS-OFFSET_stis_manifest.json",
       "cos": null
     },
-    "timeseries_plot": null
+    "timeseries_plot": "PS15DPQ-AS-OFFSET/PS15DPQ-AS-OFFSET_timeseries.png"
   }
 }

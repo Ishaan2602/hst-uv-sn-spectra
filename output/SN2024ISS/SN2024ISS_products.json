@@ -1,6 +1,6 @@
 {
   "sn": "SN2024ISS",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -15,10 +15,7 @@
     },
     "emission": {
       "json": "SN2024ISS/SN2024ISS_emission.json",
-      "plots": [
-        "SN2024ISS/emission/SN2024ISS_G230LB_day6_mgii_diag.png",
-        "SN2024ISS/emission/SN2024ISS_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,

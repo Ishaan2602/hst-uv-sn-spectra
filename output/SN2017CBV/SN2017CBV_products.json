@@ -1,9 +1,8 @@
 {
   "sn": "SN2017CBV",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
-    "emission",
-    "absorption_ism"
+    "emission"
   ],
   "products": {
     "reduced_spectra": {
@@ -25,17 +24,10 @@
       "plots": []
     },
     "absorption_ism": {
-      "json": "SN2017CBV/SN2017CBV_absorption.json",
-      "cog_csv": [
-        "SN2017CBV/absorption/SN2017CBV_G230L_day20_cog.csv"
-      ],
-      "line_csv": [
-        "SN2017CBV/absorption/SN2017CBV_G230L_day20_lines.csv"
-      ],
-      "plots": [
-        "SN2017CBV/absorption/SN2017CBV_G230L_day20_cog.png",
-        "SN2017CBV/absorption/SN2017CBV_G230L_day20_cont.png"
-      ]
+      "json": null,
+      "cog_csv": [],
+      "line_csv": [],
+      "plots": []
     },
     "fuv_aod": {
       "json": null,

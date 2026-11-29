@@ -1,6 +1,6 @@
 {
   "sn": "SN2011HT",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "naid_reddening"
@@ -16,9 +16,7 @@
     },
     "emission": {
       "json": "SN2011HT/SN2011HT_emission.json",
-      "plots": [
-        "SN2011HT/emission/SN2011HT_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,

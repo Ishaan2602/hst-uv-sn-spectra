@@ -2,7 +2,7 @@
  "sn": "SN1999EM",
  "instruments": {
   "STIS": {
-   "z": 0.002
+   "z": 0.002392
   }
  },
  "epochs": {

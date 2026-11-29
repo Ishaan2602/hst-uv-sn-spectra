@@ -1,6 +1,6 @@
 {
   "sn": "SN2023IXF",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
     "absorption_ism"
@@ -32,6 +32,11 @@
         "SN2023IXF/epochs/2026-05-16_day1094_native.txt"
       ],
       "epoch_resel": [
+        "SN2023IXF/epochs/2023-05-22_day3.2_resel.txt",
+        "SN2023IXF/epochs/2023-05-23_day4.2_resel.txt",
+        "SN2023IXF/epochs/2023-05-24_day5.2_resel.txt",
+        "SN2023IXF/epochs/2023-05-27_day8.2_resel.txt",
+        "SN2023IXF/epochs/2023-05-30_day11.2_resel.txt",
         "SN2023IXF/epochs/2023-06-02_day14_resel.txt",
         "SN2023IXF/epochs/2023-06-07_day20_resel.txt",
         "SN2023IXF/epochs/2023-06-12_day25_resel.txt",
@@ -72,7 +77,7 @@
         "SN2023IXF/emission/SN2023IXF_G230L_day723_mgii_diag.png",
         "SN2023IXF/emission/SN2023IXF_G230L_day913_mgii_diag.png",
         "SN2023IXF/emission/SN2023IXF_G230L_day924_mgii_diag.png",
-        "SN2023IXF/emission/SN2023ixf_emission_summary.png"
+        "SN2023IXF/emission/SN2023IXF_emission_summary.png"
       ]
     },
     "absorption_ism": {

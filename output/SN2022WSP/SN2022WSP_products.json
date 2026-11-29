@@ -1,10 +1,9 @@
 {
   "sn": "SN2022WSP",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission",
-    "absorption_ism",
-    "naid_reddening"
+    "absorption_ism"
   ],
   "products": {
     "reduced_spectra": {
@@ -21,9 +20,7 @@
     },
     "emission": {
       "json": "SN2022WSP/SN2022WSP_emission.json",
-      "plots": [
-        "SN2022WSP/emission/SN2022WSP_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": "SN2022WSP/SN2022WSP_absorption.json",
@@ -52,10 +49,8 @@
       "plots": []
     },
     "naid_reddening": {
-      "json": "SN2022WSP/SN2022WSP_naid_ebv.json",
-      "plots": [
-        "SN2022WSP/reddening/SN2022WSP_naid_ew.png"
-      ]
+      "json": null,
+      "plots": []
     },
     "manifest": {
       "combined": "SN2022WSP/SN2022WSP_manifest.json",

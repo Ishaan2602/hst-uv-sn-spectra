@@ -2,14 +2,14 @@
  "sn": "SN2009IP",
  "instruments": {
   "STIS": {
-   "z": 0.006
+   "z": 0.00572
   },
   "COS": {
-   "z": 0.006
+   "z": 0.00572
   }
  },
  "epochs": {
-  "CCD/2012-10-29_day1160": {
+  "CCD/2012-10-29_day36": {
    "gratings": [
     "G230LB",
     "G430L",
@@ -51,13 +51,13 @@
     ]
    }
   },
-  "MAMA/2014-10-02_day1863": {
+  "MAMA/2014-10-02_day739": {
    "gratings": [
     "G140L",
     "G230L"
    ],
    "detector": "MAMA",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 12,
     "exposures": [
@@ -148,7 +148,7 @@
     ]
    }
   },
-  "FUV/2012-11-05_day1167": {
+  "FUV/2012-11-05_day43": {
    "gratings": [
     "G130M",
     "G160M"

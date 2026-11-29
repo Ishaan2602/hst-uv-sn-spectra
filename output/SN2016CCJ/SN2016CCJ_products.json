@@ -1,6 +1,6 @@
 {
   "sn": "SN2016CCJ",
-  "generated": "2026-10-13",
+  "generated": "2026-11-28",
   "available_threads": [
     "emission"
   ],
@@ -19,9 +19,7 @@
     },
     "emission": {
       "json": "SN2016CCJ/SN2016CCJ_emission.json",
-      "plots": [
-        "SN2016CCJ/emission/SN2016CCJ_emission_summary.png"
-      ]
+      "plots": []
     },
     "absorption_ism": {
       "json": null,

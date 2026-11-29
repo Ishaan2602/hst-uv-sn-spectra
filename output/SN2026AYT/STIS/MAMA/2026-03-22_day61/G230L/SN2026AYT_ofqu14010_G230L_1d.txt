@@ -1,4 +1,4 @@
-# SN2026AYT ofqu14010 G230L MAMA z=0.0036 a2center=522.0 extrsize=11 exptime=1710.0 mode=fixed flags=center_mismatch(522vs505)
+# SN2026AYT ofqu14010 G230L MAMA z=0.0036 a2center=522.0 extrsize=11 exptime=1710.0 mode=fixed flags=none
 # rest_wvl obs_wvl flux error net dq mask
 1563.2436 1568.8713 0.000000e+00 0.000000e+00 -3.711188e-04 2564 0
 1564.7816 1570.4149 0.000000e+00 0.000000e+00 -4.407427e-03 2564 0

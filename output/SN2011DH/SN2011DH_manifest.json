@@ -2,7 +2,7 @@
  "sn": "SN2011DH",
  "instruments": {
   "STIS": {
-   "z": 0.002
+   "z": 0.001544
   }
  },
  "epochs": {
@@ -67,7 +67,7 @@
     "G430L"
    ],
    "detector": "CCD",
-   "neg_continuum": true,
+   "neg_continuum": false,
    "provenance": {
     "n_exposures": 1,
     "exposures": [

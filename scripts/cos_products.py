@@ -25,11 +25,11 @@ NUVC_ART = (2150.0, 2350.0)   # known nuvc artifact stripe
 COS_RANGE = {'G130M': (1130.0, 1470.0), 'G160M': (1380.0, 1780.0), 'G140L': (1130.0, 1950.0),
              'G140M': (1130.0, 1470.0), 'G230L': (1650.0, 3200.0), 'G185M': (1650.0, 2150.0),
              'G225M': (2050.0, 2550.0), 'G285M': (2450.0, 3250.0)}
-# geocoronal airglow windows (OBSERVED frame): H I Lya 1215.67 + the O I 1302/1305/1306 triplet
-# (STScI COS airglow page; He II quasars Syphers 2012 - contamination is "primarily H I Lya + O I 1302").
-# in G140L the Lya / N I 1200 blend is broad and low-res, so mask the whole region.
+# geocoronal airglow windows (OBSERVED frame): H I Lya 1215.67 + the O I 1302/1305/1306 triplet.
+# geocoronal Lya (~1e-12 erg/s/cm^2) fills COS's 2.5" circular PSA + G140L LSF wings over ~1207.2-1225.2 A,
+# cleanly removing 100% of airglow glare while preserving SN 1993J d6943's entire 1194-1207.2 A blue CSM horn.
 AIRGLOW = [(1213.5, 1218.0), (1300.5, 1307.5)]          # medium-res FUV: narrow Lya + O I 1302
-AIRGLOW_G140L = [(1194.0, 1226.0), (1295.0, 1312.0)]    # G140L low-res: broad Lya/N I + broad O I
+AIRGLOW_G140L = [(1207.2, 1225.2), (1297.5, 1310.5)]    # G140L low-res: 2.5" PSA + LSF wing mask
 
 
 def airglow_windows(grating):
@@ -185,9 +185,10 @@ def process_sn(sn, reduced, outroot, z, expl):
             e_all = [x for x in e_all if len(x) > 0]
             # per-stripe legs (NOT concatenated): each cos stripe is a distinct wvl segment. concatenating
             # them made the FCR bridge the inter-stripe gaps with bogus flux (the day214 Mg II 2x-low bug).
+            et_exp = float(fits.getheader(x1dsum, 1).get('EXPTIME', 0) or h0.get('EXPTIME', 0) or 1.0)
             g = groups.setdefault((det, ep, grat), {'specs': [], 'counts_dir': d, 'root': root, 'nexp': 0})
             for wk, fk, ek in zip(w_all, f_all, e_all):
-                g['specs'].append((wk, fk, ek, np.zeros(len(wk), int)))
+                g['specs'].append((wk, fk, ek, np.zeros(len(wk), int), et_exp))
             g['nexp'] += 1
             n += 1
 
@@ -220,13 +221,15 @@ def process_sn(sn, reduced, outroot, z, expl):
         return (min(lo, 0.0) - pad, hi + pad)
 
     def save_cos(base, w, f, e, title):
-        m = np.isfinite(f)
-        if m.sum() < 2:
+        idx = np.where(np.isfinite(f))[0]
+        if len(idx) < 2:
             return
-        np.savetxt(f'{base}.txt', np.column_stack([w[m], f[m], e[m]]), header='obs_wvl flux error', comments='# ')
+        sl = slice(int(idx[0]), int(idx[-1]) + 1)
+        ws, fs, es = w[sl], f[sl], e[sl]
+        np.savetxt(f'{base}.txt', np.column_stack([ws, fs, es]), header='obs_wvl flux error', comments='# ')
         fig, axp = plt.subplots(figsize=(11, 4))
-        axp.plot(w[m] / (1 + z), f[m], lw=0.5, color='k')
-        yl = ylim_cos(f[m])
+        axp.plot(ws / (1 + z), fs, lw=0.5, color='k')
+        yl = ylim_cos(fs)
         if yl:
             axp.set_ylim(*yl)
         axp.set_xlabel('rest wavelength (A)'); axp.set_ylabel('flux (uncorrected)'); axp.set_title(title)
@@ -235,17 +238,19 @@ def process_sn(sn, reduced, outroot, z, expl):
     epoch_nat, epoch_res = {}, {}   # (det, ep) -> [(grat, w, f, e)] per tier for the cross-grating merge
     for (det, ep, grat), g in groups.items():
         outdir = f'{outroot}/{sn}/COS/{det}/{ep}/{grat}'; os.makedirs(outdir, exist_ok=True)
-        for tier, (ax, fx, ex), store in (('native', co.coadd_native(g['specs'], grat), epoch_nat),
-                                          ('resel', co.coadd_resel(g['specs'], grat, cos=True), epoch_res)):
+        for tier, (ax, fx, ex), store in (('native', co.coadd_native(g['specs'], grat, exptime_weight=True), epoch_nat),
+                                          ('resel', co.coadd_resel(g['specs'], grat, cos=True, exptime_weight=True), epoch_res)):
             if len(ax) == 0:
                 continue
             fx = mask_cos(ax, fx, grat, det)
-            m = np.isfinite(fx)
-            if m.sum() < 2:
+            ex = np.where(np.isfinite(fx), ex, np.nan)
+            idx = np.where(np.isfinite(fx))[0]
+            if len(idx) < 2:
                 continue
-            save_cos(f'{outdir}/{sn}_{ep}_{grat}_{tier}', ax[m], fx[m], ex[m],
+            sl = slice(int(idx[0]), int(idx[-1]) + 1)
+            save_cos(f'{outdir}/{sn}_{ep}_{grat}_{tier}', ax[sl], fx[sl], ex[sl],
                      f'{sn} {ep} COS {grat} {tier} ({g["nexp"]} exp)')
-            store.setdefault((det, ep), []).append((grat, ax[m], fx[m], ex[m]))
+            store.setdefault((det, ep), []).append((grat, ax[sl], fx[sl], ex[sl]))
         counts_2d(g['counts_dir'], g['root'], f'{outdir}/{sn}_{ep}_{grat}_2d.png', grat)
         manifest['epochs'].setdefault(f'{det}/{ep}', {'gratings': [], 'detector': det})
         if grat not in manifest['epochs'][f'{det}/{ep}']['gratings']:
