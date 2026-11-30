@@ -114,7 +114,3 @@ Output lands in the directory pointed to by `CANONICAL` in `scripts/paths.py`; a
 ## Authors
 
 Ishaan Gurazada, Wynn Jacobson-Galan, Mansi Kasliwal
-
-## License
-
-BSD 3-Clause; see [LICENSE](LICENSE).
